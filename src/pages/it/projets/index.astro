@@ -1,0 +1,93 @@
+---
+/**
+ * Page Projets — Portfolio complet avec filtres (IT)
+ */
+import Layout from '@layouts/Layout.astro';
+import Section from '@components/ui/Section.astro';
+import Container from '@components/ui/Container.astro';
+import ProjectGrid from '@components/react/ProjectGrid';
+import HeroInner from '@components/react/HeroInner';
+import { projects } from '../../../data/projects';
+import { t, tArray } from '@i18n/index';
+import type { Locale } from '@i18n/languages';
+
+const lang: Locale = 'it';
+const p = 'projetsPage' as const;
+
+// Schema.org — ItemList du portfolio (Pb 5 SEO)
+const projectsBase = Astro.url.pathname.replace(/\/$/, '');
+const projectsListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: t(p, 'metaTitle', lang),
+  numberOfItems: projects.length,
+  itemListElement: projects.map((proj, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(`${projectsBase}/${proj.slug}/`, Astro.site).href,
+    name: proj.title,
+  })),
+};
+---
+
+<Layout
+  lang={lang}
+  title={t(p, 'metaTitle', lang)}
+  description={t(p, 'metaDesc', lang)}
+  schema={projectsListSchema}
+>
+
+  <div class="-mt-[var(--header-h)]">
+    <HeroInner
+      client:load
+      imageAlt="Giardino terrazzato e piscina a sfioro sul mare, Villa Azur a Rayol-Canadel"
+      images={[
+        '/images/projets/villa-azur-4.jpeg',
+        '/images/projets/villa-azur-11.jpeg',
+        '/images/projets/villa-azur-7.jpeg',
+      ]}
+      label={t(p, 'heroLabel', lang)}
+      title=""
+      titlePrefix={t(p, 'heroPrefix', lang)}
+      titleMorphWords={tArray(p, 'heroMorphWords', lang)}
+      subtitle={t(p, 'heroSubtitle', lang)}
+    />
+  </div>
+
+  <!-- Intro editoriale (stile Manifeste) -->
+  <Section background="warm" padding="md">
+    <Container>
+      <div class="relative mb-8 md:mb-10" data-reveal>
+        <span class="section-number-xl">01</span>
+        <span class="section-number">{t(p, 'introNumber', lang)}</span>
+        <h2 class="editorial-breadcrumb font-display text-section uppercase text-primary-dark mt-3 cursor-default">
+          <span class="editorial-nav-item font-light text-primary-dark/10">{t(p, 'introTitle1', lang)}</span>
+          <span class="font-extralight text-primary-dark/15 mx-1 select-none">/</span>
+          <span class="editorial-nav-item font-bold">{t(p, 'introTitle2', lang)}</span>
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-5" data-reveal data-reveal-delay="0.1">
+        <div class="space-y-4">
+          <p class="font-display text-lg md:text-xl font-light text-primary-dark leading-[1.75]" set:html={t(p, 'introP1', lang)} />
+        </div>
+        <div class="space-y-4">
+          <p class="font-body text-base font-light text-[var(--color-text-light)] leading-[1.8]">{t(p, 'introP2', lang)}</p>
+        </div>
+      </div>
+      <blockquote class="mt-10 md:mt-14 pt-8 border-t border-accent-gold/20 text-center" data-reveal data-reveal-delay="0.15">
+        <p class="font-display text-xl md:text-2xl italic font-normal text-accent-brown leading-relaxed max-w-2xl mx-auto">
+          &laquo; {t(p, 'introQuote', lang)} &raquo;
+        </p>
+      </blockquote>
+    </Container>
+  </Section>
+
+  <Section padding="lg">
+    <Container>
+      <div data-reveal>
+        <ProjectGrid projects={projects} basePath="/it/projets" client:load />
+      </div>
+    </Container>
+  </Section>
+
+</Layout>

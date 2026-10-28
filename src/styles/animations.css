@@ -1,0 +1,135 @@
+/* ═══════════════════════════════════════════════
+   ANIMATIONS — Minimalist architectural effects
+   Page loader, button sweep, marquee
+   ═══════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────
+   PAGE LOADER
+   ───────────────────────────────────────────── */
+body.is-loading {
+  overflow: hidden;
+}
+
+/* ─────────────────────────────────────────────
+   BUTTON HOVER SWEEP — Background fill from left
+   ───────────────────────────────────────────── */
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition:
+    transform 600ms cubic-bezier(0.25, 1, 0.5, 1),
+    opacity 600ms cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.btn-sweep:hover::before {
+  transform: scaleX(1);
+  opacity: 0.1;
+}
+
+/* ─────────────────────────────────────────────
+   MARQUEE — Infinite horizontal scroll text
+   ───────────────────────────────────────────── */
+.marquee-track {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ─────────────────────────────────────────────
+   HERO GLOW — Smooth brightness pulse on logo & baseline
+   ───────────────────────────────────────────── */
+@keyframes hero-glow {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+.hero-glow {
+  animation: hero-glow 7s ease-in-out infinite;
+}
+
+/* ─────────────────────────────────────────────
+   HAMBURGER SHIMMER — Subtle light sweep on bars
+   ───────────────────────────────────────────── */
+@keyframes bar-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.burger-bar {
+  background-size: 200% 100%;
+  animation: bar-shimmer 4s ease-in-out infinite;
+}
+
+/* Dark background (hero visible) → white shimmer */
+.burger-bar--light {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-primary-dark) 0%,
+    var(--color-primary-dark) 35%,
+    rgba(255,255,255,0.6) 50%,
+    var(--color-primary-dark) 65%,
+    var(--color-primary-dark) 100%
+  );
+}
+
+/* Light background (scrolled) → gold shimmer */
+.burger-bar--dark {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-primary-dark) 0%,
+    var(--color-primary-dark) 35%,
+    var(--color-accent-gold) 50%,
+    var(--color-primary-dark) 65%,
+    var(--color-primary-dark) 100%
+  );
+}
+
+/* ─────────────────────────────────────────────
+   PREFERS REDUCED MOTION — Disable visual effects
+   ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .btn-sweep::before {
+    display: none;
+  }
+
+  [data-reveal],
+  [data-reveal-child] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  [data-clip-reveal] {
+    clip-path: none !important;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .hero-glow {
+    animation: none;
+    opacity: 1 !important;
+  }
+
+  .burger-bar {
+    animation: none;
+    background-image: none !important;
+    background-color: var(--color-primary-dark);
+  }
+}
