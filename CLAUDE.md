@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Astro 5 static site with React integration, Tailwind CSS v3, and TypeScript strict mode. Deployment target: Cloudflare Pages.
+Astro 5 static site with React integration, Tailwind CSS v3, and TypeScript strict mode. Deployment target: Netlify (`netlify.toml`).
 
 ## Commands
 
@@ -67,7 +67,7 @@ Configured in `tsconfig.json`:
 - Trois langues : FR (racine), EN (`/en/`), IT (`/it/`). Traductions naturelles, pas de mot à mot.
 
 ## Technique (précisions)
-- Le dépôt contient `netlify.toml` et un formulaire Netlify Forms ; la partie technique ci-dessus mentionne Cloudflare Pages : **hébergement réel à confirmer avec Sébastien**.
+- Hébergement : Netlify, géré par Sébastien (`netlify.toml`, Netlify Forms).
 - Optimisation des images : `npm run images` (`scripts/optimize-images.mjs`). Le site est très visuel : surveiller le poids des galeries.
 
 ## SEO — règles
