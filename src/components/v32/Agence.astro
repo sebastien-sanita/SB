@@ -1,0 +1,84 @@
+---
+/**
+ * Page L'Agence V3.2 SB, FR/EN/IT : textes de strings.ts (agencePage), mot pour mot et dans le même ordre ; photos et alts
+ * des pages d'origine. Retirés (§1) : bandeaux défilants (mots répétés), numéros décoratifs, photos en double sur la page
+ * (villa-azur-38, 5, 22, 49, 32 apparaissaient deux fois, dont un jardin légendé « Boutique RS.D Lyon »).
+ */
+import V32 from '@layouts/V32.astro';
+import PageTete from './PageTete.astro';
+import Photo from './Photo.astro';
+import Invitation from './Invitation.astro';
+import { t, tArray } from '@i18n/index';
+import type { Locale } from '@i18n/languages';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const p = 'agencePage' as const;
+const k = (x: string) => t(p, x as any, lang);
+const phrase = (x: string) => x.charAt(0) + x.slice(1).toLowerCase();
+const I = (n: number) => `/images/projets/villa-azur-${n}.jpeg`;
+const A = {
+  fr: { hero: 'Salon de la Villa Azur au Rayol-Canadel : table basse en marbre veiné et niches murales éclairées', 39: 'Intérieur luxe transformation', 1: 'Conception architecturale villa', 35: 'Salon design haut de gamme', 9: 'Terrasse villa Côte d\'Azur', 32: 'Jardin en terrasses et murets en pierre naturelle, Villa Azur au Rayol-Canadel', 37: 'Cuisine sur-mesure haut de gamme', 5: 'Architecture villa premium', 49: 'Suite parentale luxe', 22: 'Salle de bains d\'exception' },
+  en: { hero: 'Living room at Villa Azur, Rayol-Canadel: veined marble coffee table and lit wall niches', 39: 'Luxury interior transformation', 1: 'Architectural villa design', 35: 'High-end living room design', 9: 'Villa terrace French Riviera', 32: 'Terraced garden and natural stone walls, Villa Azur in Rayol-Canadel', 37: 'Bespoke luxury kitchen', 5: 'Premium villa architecture', 49: 'Luxury master suite', 22: 'Exceptional bathroom design' },
+  it: { hero: 'Soggiorno di Villa Azur a Rayol-Canadel: tavolino in marmo venato e nicchie illuminate', 39: 'Trasformazione interiore di lusso', 1: 'Progettazione architettonica villa', 35: 'Design salone di lusso', 9: 'Terrazza villa Costa Azzurra', 32: 'Giardino terrazzato e muretti in pietra naturale, Villa Azur a Rayol-Canadel', 37: 'Cucina su misura di lusso', 5: 'Architettura villa premium', 49: 'Suite padronale di lusso', 22: 'Bagno d\'eccezione' },
+}[lang] as Record<string | number, string>;
+type Sec = { id: string; titre: string; label?: string; paras: string[]; quote?: string; tags?: string[]; items?: string[]; photos?: number[]; pano?: number };
+const S: Sec[] = [
+  { id: 'vision', label: k('visionLabel'), titre: `${k('visionTitle1')} ${k('visionTitle2')} ${k('visionTitle3')}`, paras: [k('visionP1'), k('visionP2')], quote: k('visionQuote'), photos: [39] },
+  { id: 'positionnement', titre: `${k('posTitle1')} ${k('posTitle2')}`, paras: [k('posP1'), k('posP2'), k('posP3')], tags: [k('posTag1'), k('posTag2'), k('posTag3')], photos: [1, 35, 9], pano: 32 },
+  { id: 'structure', titre: phrase(`${k('modeTitle1')} ${k('modeTitle2')}`), paras: [k('modeP1'), k('modeP2')], items: [1, 2, 3, 4].map((i) => k(`modeItem${i}`)), photos: [37, 5, 49, 22] },
+  { id: 'architectes', titre: `${k('archiTitle1')} ${k('archiTitle2')}`, paras: [1, 2, 3, 4].map((i) => k(`archiP${i}`)), tags: [1, 2, 3].map((i) => k(`archiTag${i}`)) },
+  { id: 'presence', titre: `${k('rsdTitle1')} ${k('rsdTitle2')}`, paras: [k('rsdP1'), k('rsdP2')], items: [1, 2, 3, 4].map((i) => k(`rsdItem${i}`)) },
+];
+---
+<V32 lang={lang} title={k('metaTitle')} description={k('metaDesc')} rubrique="agence">
+  <PageTete lang={lang} label={k('heroLabel')} h1={`${k('heroPrefix')} ${tArray(p, 'heroMorphWords', lang)[0]}`} sous={k('heroSubtitle')} photo={I(38)} alt={A.hero} />
+
+  {S.map((s, i) => (
+    <>
+      <section class:list={['section', { 'bg-lin': i % 2 === 1 }]} id={s.id} aria-labelledby={`t-${s.id}`}>
+        <div class="wrap">
+          {s.label && <p class="label" data-reveal>{s.label}</p>}
+          <div class="grid intro-projet" data-reveal-group>
+            <h2 class="filet" id={`t-${s.id}`} data-reveal>{s.titre}</h2>
+            <div class="prose prose-encre lead-prose" data-reveal>
+              {s.paras.map((x) => <p>{x}</p>)}
+              {s.items && <ul class="pts">{s.items.map((x) => <li>{x}</li>)}</ul>}
+              {s.tags && <ul class="tags">{s.tags.map((x) => <li class="label">{x}</li>)}</ul>}
+              {s.quote && <blockquote><p>«&nbsp;{s.quote}&nbsp;»</p></blockquote>}
+            </div>
+          </div>
+          {s.photos && (
+            <ul class:list={['grid ex-photos', `ex-${s.photos.length}`]} data-reveal-group>
+              {s.photos.map((n) => <li class="media r-4-3" data-reveal><Photo src={I(n)} alt={A[n]} sizes={s.photos!.length > 1 ? '(min-width: 900px) 31vw, 46vw' : '(min-width: 1440px) 1360px, 92vw'} /></li>)}
+            </ul>
+          )}
+        </div>
+      </section>
+      {s.pano && <div class:list={['ex-pano', { 'bg-lin': i % 2 === 1 }]}><div class="wrap"><div class="media mx-pano" data-reveal><Photo src={I(s.pano)} alt={A[s.pano]} sizes="(min-width: 1440px) 1360px, 100vw" /></div></div></div>}
+    </>
+  ))}
+
+  <section class="section bg-lin" id="avantage" aria-labelledby="t-avantage">
+    <div class="wrap">
+      <p class="label" data-reveal>{k('benefLabel')}</p>
+      <div class="sec-tete" data-reveal-group>
+        <h2 class="filet" id="t-avantage" data-reveal>{k('benefTitle1')} {k('benefTitle2')}</h2>
+        <p class="sec-aside" data-reveal>{k('benefSubtitle')}</p>
+      </div>
+      <ol class="grid blocs etapes" data-reveal-group>
+        {[1, 2, 3, 4].map((i) => <li data-reveal><span class="t-num">{k(`benef${i}Number`)}</span><h3>{k(`benef${i}Title`)}</h3><p>{k(`benef${i}Desc`)}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="agences" aria-label={k('agencesLabel')}>
+    <div class="wrap">
+      <div class="grid intro-projet" data-reveal-group>
+        <p class="label" data-reveal>{k('agencesLabel')}</p>
+        <blockquote class="prose prose-encre lead-prose citation" data-reveal><p class="lead">«&nbsp;{k('agencesQuote')}&nbsp;»</p></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <Invitation lang={lang} titre={`${k('ctaTitle1')} ${k('ctaTitle2')} ${k('ctaTitle3')}`} texte={k('ctaDesc')} fond="pt-0" />
+</V32>

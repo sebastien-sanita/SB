@@ -1,0 +1,56 @@
+---
+/**
+ * Page Contact V3.2 SB (modèle commun/modeles/contact.html, comme Agencements) : le formulaire du panneau sur la page
+ * (FormContact page : Netlify Form « contact », champs identiques), puis « Nos coordonnées » de la page d'origine
+ * (adresse de Chassieu inchangée, deux téléphones, e-mail, horaires, réseaux) et sa photo.
+ */
+import V32 from '@layouts/V32.astro';
+import PageTete from './PageTete.astro';
+import Photo from './Photo.astro';
+import FormContact from './FormContact.astro';
+import { t, tArray } from '@i18n/index';
+import type { Locale } from '@i18n/languages';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const p = 'contactPage' as const;
+const k = (x: string) => t(p, x as any, lang);
+const A = {
+  fr: { hero: 'Villa Azur au Rayol-Canadel : piscine à débordement, pin parasol et murets en pierre', photo: 'Coucher de soleil sur la Méditerranée depuis la terrasse et la piscine de la Villa Azur' },
+  en: { hero: 'Villa Azur in Rayol-Canadel: infinity pool, umbrella pine and stone walls', photo: 'Sunset over the Mediterranean from the terrace and pool of Villa Azur' },
+  it: { hero: 'Villa Azur a Rayol-Canadel: piscina a sfioro, pino domestico e muretti in pietra', photo: 'Tramonto sul Mediterraneo dalla terrazza e dalla piscina di Villa Azur' },
+}[lang];
+---
+<V32 lang={lang} title={k('metaTitle')} description={k('metaDesc')} bodyClass="page-contact">
+  <PageTete lang={lang} label={k('heroLabel')} h1={`${k('heroPrefix')} ${tArray(p, 'heroMorphWords', lang)[0]}`} sous={k('heroSubtitle')} photo="/images/projets/villa-azur-24.jpeg" alt={A.hero} />
+
+  <section class="section" aria-labelledby="t-form">
+    <div class="wrap">
+      <div class="contact contact-page" data-form-page>
+        <FormContact lang={lang} page titre={`${k('formTitle1')} ${k('formTitle2')}`} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-lin" id="coordonnees" aria-labelledby="t-coord">
+    <div class="wrap">
+      <div class="grid invite" data-reveal-group>
+        <div class="inv-media media r-4-3" data-reveal><Photo src="/images/projets/villa-azur-20.jpeg" alt={A.photo} sizes="(min-width: 900px) 56vw, 92vw" /></div>
+        <div class="inv-txt" data-reveal>
+          <h2 id="t-coord">{k('coordTitle1')} {k('coordTitle2')}</h2>
+          <dl class="infos-lignes empile coord">
+            <div><dt><h3 class="label">{k('labelAddress')}</h3></dt><dd><address>8 rue Pierre et Marie Curie<br />69680 Chassieu, France</address></dd></div>
+            <div><dt><h3 class="label">{k('labelPhone')}</h3></dt><dd><a data-suivi="click_tel" href="tel:+33609459245">06 09 45 92 45</a><br /><a data-suivi="click_tel" href="tel:+33699142214">06 99 14 22 14</a></dd></div>
+            <div><dt><h3 class="label">{k('labelEmail')}</h3></dt><dd><a data-suivi="click_email" href="mailto:info@sbdesign.fr">info@sbdesign.fr</a></dd></div>
+            <div><dt><h3 class="label">{k('labelHours')}</h3></dt><dd set:html={k('hours').replace('\n', '<br />')} /></div>
+            <div><dt><h3 class="label">{k('followUs')}</h3></dt><dd><a href="https://www.instagram.com/sbdesignriviera/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.linkedin.com/company/sbdesignriviera/" target="_blank" rel="noopener noreferrer">LinkedIn</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</V32>
+<script>
+  import { initPanneau } from '@/scripts/contact-form';
+  const f = document.querySelector<HTMLFormElement>('[data-form-page] form');
+  if (f) initPanneau(f);
+</script>

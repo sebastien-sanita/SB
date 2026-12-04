@@ -1,0 +1,55 @@
+---
+/**
+ * Page À propos V3.2 SB, FR/EN/IT : textes de strings.ts (aproposPage), mot pour mot et dans le même ordre ; photos et alts
+ * des pages d'origine (sans la photo du salon, déjà en ouverture). Bandeaux défilants et numéros décoratifs retirés (§1).
+ */
+import V32 from '@layouts/V32.astro';
+import PageTete from './PageTete.astro';
+import Photo from './Photo.astro';
+import Invitation from './Invitation.astro';
+import { t, tArray } from '@i18n/index';
+import type { Locale } from '@i18n/languages';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const p = 'aproposPage' as const;
+const k = (x: string) => t(p, x as any, lang);
+const I = (n: number) => `/images/projets/villa-azur-${n}.jpeg`;
+const A = {
+  fr: { hero: 'Salon de la Villa Azur au Rayol-Canadel : table basse en marbre veiné et niches murales éclairées', 40: 'Cuisine sur mesure de la Villa Azur : îlot en marbre et étagères en noyer éclairées', 14: 'Piscine à débordement et transats au coucher du soleil, Villa Azur au Rayol-Canadel', 2: 'Façade de la Villa Azur et piscine à débordement dans la végétation du Rayol-Canadel', 49: 'Hammam en pierre avec douche à chromothérapie, Villa Azur' },
+  en: { hero: 'Living room at Villa Azur, Rayol-Canadel: veined marble coffee table and lit wall niches', 40: 'Villa Azur bespoke kitchen: marble island and lit walnut shelving', 14: 'Infinity pool and sun loungers at sunset, Villa Azur in Rayol-Canadel', 2: 'Villa Azur façade and infinity pool set in the greenery of Rayol-Canadel', 49: 'Stone hammam with chromotherapy shower, Villa Azur' },
+  it: { hero: 'Soggiorno di Villa Azur a Rayol-Canadel: tavolino in marmo venato e nicchie illuminate', 40: 'Cucina su misura di Villa Azur: isola in marmo e mensole in noce illuminate', 14: 'Piscina a sfioro e lettini al tramonto, Villa Azur a Rayol-Canadel', 2: 'Facciata di Villa Azur e piscina a sfioro nel verde di Rayol-Canadel', 49: 'Hammam in pietra con doccia cromoterapica, Villa Azur' },
+}[lang] as Record<string | number, string>;
+---
+<V32 lang={lang} title={k('metaTitle')} description={k('metaDesc')} rubrique="a-propos">
+  <PageTete lang={lang} label={k('heroLabel')} h1={`${k('heroPrefix')} ${tArray(p, 'heroMorphWords', lang)[0]}`} sous={k('heroSubtitle')} photo={I(38)} alt={A.hero} />
+
+  <section class="section" id="histoire" aria-labelledby="t-histoire">
+    <div class="wrap">
+      <p class="label" data-reveal>{k('historyLabel')}</p>
+      <div class="grid intro-projet" data-reveal-group>
+        <h2 class="filet" id="t-histoire" data-reveal>{k('historyTitle1')} {k('historyTitle2')} {k('historyTitle3')}</h2>
+        <div class="prose prose-encre lead-prose" data-reveal>
+          {[1, 2, 3].map((i) => <p>{k(`historyP${i}`)}</p>)}
+          <blockquote><p>«&nbsp;{k('historyQuote')}&nbsp;»</p></blockquote>
+        </div>
+      </div>
+      <ul class="grid ex-photos ex-1" data-reveal-group><li class="media" data-reveal><Photo src={I(40)} alt={A[40]} sizes="(min-width: 1440px) 1360px, 92vw" /></li></ul>
+    </div>
+  </section>
+  <div class="ex-pano"><div class="wrap"><div class="media mx-pano" data-reveal><Photo src={I(14)} alt={A[14]} sizes="(min-width: 1440px) 1360px, 100vw" /></div></div></div>
+
+  <section class="section bg-lin" id="valeurs" aria-labelledby="t-valeurs">
+    <div class="wrap">
+      <p class="label" data-reveal>{k('valuesLabel')}</p>
+      <div class="sec-tete" data-reveal-group><h2 class="filet" id="t-valeurs" data-reveal>{k('valuesTitle1')} {k('valuesTitle2')}</h2></div>
+      <ol class="grid blocs etapes" data-reveal-group>
+        {[1, 2, 3, 4].map((i) => <li data-reveal><span class="t-num">{`0${i}`}</span><h3>{k(`value${i}Title`)}</h3><p>{k(`value${i}Desc`)}</p></li>)}
+      </ol>
+      <ul class="grid ex-photos ex-2" data-reveal-group>
+        {[2, 49].map((n) => <li class="media r-4-3" data-reveal><Photo src={I(n)} alt={A[n]} sizes="(min-width: 900px) 46vw, 92vw" /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Invitation lang={lang} titre={`${k('ctaTitle1')} ${k('ctaTitle2')} ${k('ctaTitle3')}`} texte={k('ctaDesc')} />
+</V32>
