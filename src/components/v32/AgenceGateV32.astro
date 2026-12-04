@@ -39,6 +39,7 @@ const nb = (s: string) => (lang === 'fr' ? s.replace(/ \?/g, '\u00a0?') : s);
       gate.classList.add('hidden');
       gate.classList.remove('flex');
       document.documentElement.style.overflow = '';
+      var h = document.querySelector('main h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     });
     gate.addEventListener('keydown', function (e) {
       if (e.key !== 'Tab') return;

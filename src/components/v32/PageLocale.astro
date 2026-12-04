@@ -21,7 +21,7 @@ interface Props {
   fin: { titre: string; texte?: string };
 }
 const { lang, tete, sections, fin } = Astro.props;
-const L = (p: string) => (p.startsWith('/') ? getLocalizedPath(p, lang) : p);
+const L = (p: string) => (p.startsWith('/') && !/^\/(en|it)\//.test(p) ? getLocalizedPath(p, lang) : p);  // chemin déjà localisé (climPaths, agencesPaths) : tel quel
 const NB = '\u00a0';
 const nb = (s: string) => s.replace(/ ([:;!?»])/g, lang === 'fr' ? `${NB}$1` : ' $1').replace(/« /g, `«${NB}`).replace(/(\d) (m²)/g, `$1${NB}$2`);
 const pad = (n: number) => String(n + 1).padStart(2, '0');

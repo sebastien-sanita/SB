@@ -47,7 +47,7 @@ type P = Record<string, { w: number; h: number; l: number[]; b: string }>;
 const info = (s: string) => (photos as P)[decodeURI(s)];
 const zoom = (s: string) => { const m = info(s); return m ? `${encodeURI(m.b)}-${m.l[m.l.length - 1]}.webp` : s; };
 const pays = (s: string) => { const m = info(s); return m ? m.w > m.h * 1.1 : true; };
-/* Galerie : la photo d'ouverture n'est pas répétée ; 1 grande (horizontale) puis des paires, par groupes de 5 */
+/* Galerie : la photo d'ouverture n'est pas répétée ; 1 grande (horizontale) puis une paire, en alternance */
 const source = project.slug === 'villa-azur'
   ? Array.from({ length: 68 }, (_, i) => `/images/projets/villa-azur-shooting/villa-azur-shooting-${String(i + 1).padStart(2, '0')}.jpg`)
   : project.images.filter((s) => s !== project.coverImage);
@@ -58,7 +58,7 @@ while (reste.length) {
 }
 /* Numéro de photo = rang dans l'ancienne galerie (mêmes textes alternatifs pour les mêmes images) */
 const num = (src: string) => (project.slug === 'villa-azur' ? Number(src.match(/(\d+)\.jpg$/)![1]) : project.images.indexOf(src) + 1);
-const grande = (i: number) => i % 5 === 0 || (i === galerie.length - 1 && (galerie.length - 1) % 5 % 2 === 1);
+const grande = (i: number) => i % 3 === 0 || (i === galerie.length - 1 && i % 3 === 1);  // 04/12 (Dino) : 1 grande puis 2, en alternance
 const H2 = { about: h2('aboutTitle1', 'aboutTitle2'), philo: h2('philosophyTitle1', 'philosophyTitle2'), forts: h2('highlightsTitle1', 'highlightsTitle2'), galerie: h2('galleryTitle1', 'galleryTitle2'), mat: h2('materialsTitle1', 'materialsTitle2'), autres: h2('relatedTitle1', 'relatedTitle2') };
 const sommaire = [['projet', H2.about], ...(galerie.length ? [['galerie', H2.galerie]] : []), ['materiaux', H2.mat]];
 const preSrc = info(project.coverImage);

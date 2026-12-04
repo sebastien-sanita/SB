@@ -49,12 +49,12 @@ const S: Sec[] = [
           </div>
           {s.photos && (
             <ul class:list={['grid ex-photos', `ex-${s.photos.length}`]} data-reveal-group>
-              {s.photos.map((n) => <li class="media r-4-3" data-reveal><Photo src={I(n)} alt={A[n]} sizes={s.photos!.length > 1 ? '(min-width: 900px) 31vw, 46vw' : '(min-width: 1440px) 1360px, 92vw'} /></li>)}
+              {s.photos.map((n) => <li class="media r-4-3" data-reveal><Photo src={I(n)} alt={A[n]} sizes="(min-width: 1100px) 1040px, 92vw" /></li>)}
             </ul>
           )}
         </div>
       </section>
-      {s.pano && <div class:list={['ex-pano', { 'bg-lin': i % 2 === 1 }]}><div class="wrap"><div class="media mx-pano" data-reveal><Photo src={I(s.pano)} alt={A[s.pano]} sizes="(min-width: 1440px) 1360px, 100vw" /></div></div></div>}
+      {s.pano && <div class:list={['ex-pano', { 'bg-lin': i % 2 === 1 }]}><div class="wrap"><div class="media mx-pano" data-reveal><Photo src={I(s.pano)} alt={A[s.pano]} sizes="(min-width: 1100px) 1040px, 92vw" /></div></div></div>}
     </>
   ))}
 

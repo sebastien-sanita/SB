@@ -70,13 +70,13 @@ const k = (n: number, s: string) => t(p, `s${n}${s}` as any, lang);
             <div class="ex-groupe">
               {g.label && <p class="label" data-reveal>{g.label}</p>}
               <ul class:list={['grid ex-photos', `ex-${g.photos.length}`]} data-reveal-group>
-                {g.photos.map(([src, alt]) => <li class="media r-4-3" data-reveal><Photo src={src} alt={alt} sizes={g.photos.length === 4 ? '(min-width: 900px) 23vw, 46vw' : '(min-width: 900px) 31vw, 92vw'} /></li>)}
+                {g.photos.map(([src, alt]) => <li class="media r-4-3" data-reveal><Photo src={src} alt={alt} sizes="(min-width: 1100px) 1040px, 92vw" /></li>)}
               </ul>
             </div>
           ))}
         </div>
       </section>
-      {s.pano && <div class:list={['ex-pano', { 'bg-lin': i % 2 === 0 }]}><div class="wrap"><div class="media mx-pano" data-reveal><Photo src={s.pano[0]} alt={s.pano[1]} sizes="(min-width: 1440px) 1360px, 100vw" /></div></div></div>}
+      {s.pano && <div class:list={['ex-pano', { 'bg-lin': i % 2 === 0 }]}><div class="wrap"><div class="media mx-pano" data-reveal><Photo src={s.pano[0]} alt={s.pano[1]} sizes="(min-width: 1100px) 1040px, 92vw" /></div></div></div>}
     </>
   ))}
 

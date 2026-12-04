@@ -4,6 +4,7 @@
  */
 import { getBasePathname, getLocalizedPath } from '@i18n/utils';
 import type { Locale } from '@i18n/languages';
+import { projects } from '@/data/projects';
 
 export const homeLabel: Record<Locale, string> = { fr: 'Accueil', en: 'Home', it: 'Home' };
 export const breadcrumbLabels: Record<string, Record<Locale, string>> = {
@@ -86,7 +87,8 @@ export function filAriane(pathname: string, lang: Locale): { nom: string; chemin
   let acc = '';
   for (const seg of segs) {
     acc += `/${seg}`;
-    out.push({ nom: breadcrumbLabels[seg]?.[lang] ?? titleCase(seg), chemin: getLocalizedPath(acc, lang) });
+    const projet = segs[0] === 'projets' && seg !== 'projets' ? projects.find((x) => x.slug === seg) : undefined;  // 04/12 : titre réel du projet (« Bormes-les-Mimosas » et non « Bormes Les Mimosas »)
+    out.push({ nom: breadcrumbLabels[seg]?.[lang] ?? projet?.title ?? titleCase(seg), chemin: getLocalizedPath(acc, lang) });
   }
   return out;
 }
