@@ -41,7 +41,7 @@ const etapes = [1, 2, 3, 4].map((n) => ({ t: t('processus', `step${n}Title` as a
 <div class="contact-body contact-grille" data-step="form">
   <div class="contact-form">
     <h2 id={page ? 't-form' : 'contact-titre'} class="contact-h">{titre ?? TX.titre}</h2>
-    <p class="contact-intro">{nb(t(p, 'heroSubtitle', lang))}</p>
+    {!page && <p class="contact-intro">{nb(t(p, 'heroSubtitle', lang))}</p>}{/* 04/12 (vérif Fable) : sur la page Contact, accroche déjà dans la tête de page */}
     <div class="contact-direct">
       <a data-suivi="click_tel" href="tel:+33609459245"><span class="t-label">{TX.appeler}</span><Fragment set:html={tel} /></a>
       <a data-suivi="click_email" href="mailto:info@sbdesign.fr"><span class="t-label">{TX.ecrire}</span>info@sbdesign.fr</a>
@@ -87,6 +87,7 @@ const etapes = [1, 2, 3, 4].map((n) => ({ t: t('processus', `step${n}Title` as a
       <p class="form-note">{TX.note}</p>
     </form>
   </div>
+  {!page && (/* 04/12 (vérif Fable) : sur la page Contact, coordonnées dans « Nos coordonnées » plus bas (pas deux blocs contradictoires) */
   <aside class="contact-infos" aria-labelledby={P + 'contact-infos-titre'}>
     <h3 id={P + 'contact-infos-titre'} class="t-label">{TX.infos}</h3>
     <dl class="infos-lignes empile">
@@ -96,6 +97,7 @@ const etapes = [1, 2, 3, 4].map((n) => ({ t: t('processus', `step${n}Title` as a
       <div><dt>{nb(t(p, 'labelEmail', lang))}</dt><dd><a data-suivi="click_email" href="mailto:info@sbdesign.fr">info@sbdesign.fr</a></dd></div>
     </dl>
   </aside>
+  )}
 </div>
 <div class="contact-body contact-ok" data-step="ok" hidden tabindex="-1">
   <p class="ok-mark" aria-hidden="true">✓</p>

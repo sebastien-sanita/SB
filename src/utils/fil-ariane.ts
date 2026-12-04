@@ -10,7 +10,7 @@ export const homeLabel: Record<Locale, string> = { fr: 'Accueil', en: 'Home', it
 export const breadcrumbLabels: Record<string, Record<Locale, string>> = {
   projets: { fr: 'Projets', en: 'Projects', it: 'Progetti' },
   expertise: { fr: 'Expertise', en: 'Expertise', it: 'Competenze' },
-  contact: { fr: 'Contact', en: 'Contact', it: 'Contatto' },
+  contact: { fr: 'Contact', en: 'Contact', it: 'Contatti' },
   'a-propos': { fr: 'À propos', en: 'About', it: 'Chi siamo' },
   agence: { fr: 'Bureau d’études', en: 'Design office', it: 'Studio di progettazione' },
   'partenaires-agences-var': { fr: 'Partenaires agences', en: 'Estate agent partners', it: 'Partner agenzie' },

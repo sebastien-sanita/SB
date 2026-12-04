@@ -490,7 +490,7 @@ const strings = {
     formTitle2: { fr: 'un devis', en: 'quote', it: 'preventivo' },
     labelFirstname: { fr: 'Prénom', en: 'First Name', it: 'Nome' },
     labelLastname: { fr: 'Nom', en: 'Last Name', it: 'Cognome' },
-    labelEmail: { fr: 'Email', en: 'Email', it: 'Email' },
+    labelEmail: { fr: 'E-mail', en: 'Email', it: 'Email' },
     labelPhone: { fr: 'Téléphone', en: 'Phone', it: 'Telefono' },
     labelMessage: { fr: 'Votre message', en: 'Your Message', it: 'Il vostro messaggio' },
     placeholderFirstname: { fr: 'Votre prénom', en: 'Your first name', it: 'Il vostro nome' },
@@ -498,7 +498,7 @@ const strings = {
     placeholderEmail: { fr: 'votre@email.fr', en: 'your@email.com', it: 'vostra@email.it' },
     placeholderPhone: { fr: '06 00 00 00 00', en: '+33 6 00 00 00 00', it: '+33 6 00 00 00 00' },
     placeholderMessage: { fr: 'Décrivez votre projet...', en: 'Describe your project...', it: 'Descrivete il vostro progetto...' },
-    selectDefault: { fr: 'Sélectionnez...', en: 'Select...', it: 'Selezionate...' },
+    selectDefault: { fr: 'Sélectionnez…', en: 'Select…', it: 'Selezionate…' },
     /* Qualification commerciale (Pipedrive : Nature des travaux, Statut propriété, Budget déclaré,
        Timeline projet). La valeur envoyée est toujours le libellé FR de même index — cf. docs/formulaire-pipedrive.md. */
     labelNatureTravaux: { fr: 'Nature des travaux', en: 'Type of works', it: 'Tipo di lavori' },
