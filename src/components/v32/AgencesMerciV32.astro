@@ -1,0 +1,33 @@
+---
+/** Remerciement du formulaire agences V3.2 SB (noindex, hors sitemap) : mêmes textes et même suivi `agence_lead` que sections/AgencesMerci.astro. */
+import V32 from '@layouts/V32.astro';
+import { agencesContent, agencesEmail, agencesPaths, agencesMerciPaths, type AgencesLang } from '@/data/partenaires-agences';
+import type { Locale } from '@i18n/languages';
+interface Props { lang: AgencesLang }
+const { lang } = Astro.props;
+const m = agencesContent[lang].merci;
+---
+<V32 lang={lang as Locale} title={m.metaTitle} description={m.metaDescription} alternates={agencesMerciPaths} noindex bodyClass="page-merci">
+  <section class="section merci-sec">
+    <div class="wrap">
+      <div class="merci-boite">
+        <p class="ok-mark" aria-hidden="true">✓</p>
+        <p class="label">{m.label}</p>
+        <h1>{m.title}</h1>
+        <p class="lead-merci">{m.text}</p>
+        <p class="muted">{m.more} <a href={`mailto:${agencesEmail}`}>{agencesEmail}</a>.</p>
+        <a class="btn" href={agencesPaths[lang]}>{m.back} <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</V32>
+<script is:inline>
+  (function () {
+    try {
+      if (sessionStorage.getItem('rsd_agence_envoi') !== '1') return;
+      sessionStorage.removeItem('rsd_agence_envoi');
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'agence_lead', form_id: 'agence-var' });
+    } catch (e) {}
+  })();
+</script>

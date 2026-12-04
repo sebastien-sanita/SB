@@ -1,0 +1,51 @@
+---
+/**
+ * Porte d'accès de l'espace agences, V3.2 SB : mêmes textes, ids et comportement que sections/AgenceGate.astro
+ * (deux choix, choix non mémorisé, focus gardé dans la fenêtre). Seul l'habillage change.
+ */
+import { getLocalizedPath } from '@i18n/index';
+import type { AgencesLang } from '@/data/partenaires-agences';
+interface Props { lang: AgencesLang }
+const { lang } = Astro.props;
+const txt = {
+  fr: { kicker: 'Espace professionnel', title: 'Réservé aux agences immobilières', proTag: 'Agence immobilière', proText: 'Soumettez un bien à valoriser et recevez notre dossier d’inspection.', proBtn: 'Accès professionnel', ownerTag: 'Propriétaire', ownerText: 'Vous vendez, achetez ou rénovez une villa ? Parlons de votre projet.', ownerBtn: 'Accès particulier', note: 'Accès réservé aux titulaires de la carte professionnelle (carte T).' },
+  en: { kicker: 'Professional area', title: 'For real estate agencies', proTag: 'Estate agency', proText: 'Submit a property to enhance and receive our inspection report.', proBtn: 'Professional access', ownerTag: 'Owner', ownerText: 'Selling, buying or renovating a villa? Let’s talk about your project.', ownerBtn: 'Private client access', note: 'Access reserved for licensed estate agents (French carte T).' },
+  it: { kicker: 'Area professionisti', title: 'Riservato alle agenzie immobiliari', proTag: 'Agenzia immobiliare', proText: 'Sottoponeteci un immobile da valorizzare e ricevete il nostro dossier di ispezione.', proBtn: 'Accesso professionisti', ownerTag: 'Proprietario', ownerText: 'Vendete, acquistate o ristrutturate una villa? Parliamo del vostro progetto.', ownerBtn: 'Accesso privati', note: 'Accesso riservato agli agenti immobiliari abilitati (carte T francese).' },
+}[lang];
+const nb = (s: string) => (lang === 'fr' ? s.replace(/ \?/g, ' ?') : s);
+---
+<div id="agence-gate" role="dialog" aria-modal="true" aria-labelledby="agence-gate-title" class="agence-gate hidden">
+  <div class="ag-boite">
+    <p class="label">{txt.kicker}</p>
+    <h2 id="agence-gate-title">{txt.title}</h2>
+    <div class="ag-choix">
+      <div class="ag-carte"><p class="label">{txt.proTag}</p><p>{txt.proText}</p><button type="button" id="agence-gate-ok" class="btn btn-wide">{txt.proBtn}&nbsp;→</button></div>
+      <div class="ag-carte"><p class="label">{txt.ownerTag}</p><p set:html={nb(txt.ownerText)} /><a href={getLocalizedPath('/contact', lang)} id="agence-gate-owner" class="btn btn-ghost btn-wide">{txt.ownerBtn}&nbsp;→</a></div>
+    </div>
+    <p class="form-note">{txt.note}</p>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var gate = document.getElementById('agence-gate');
+    if (!gate) return;
+    document.body.appendChild(gate);
+    gate.classList.remove('hidden');
+    gate.classList.add('flex');
+    document.documentElement.style.overflow = 'hidden';
+    var btn = document.getElementById('agence-gate-ok');
+    btn.focus({ preventScroll: true });
+    btn.addEventListener('click', function () {
+      gate.classList.add('hidden');
+      gate.classList.remove('flex');
+      document.documentElement.style.overflow = '';
+    });
+    gate.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = gate.querySelectorAll('button, a[href]');
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  })();
+</script>
