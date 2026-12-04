@@ -18,7 +18,7 @@ const NB = '\u00a0';
 const PH = {
   'niche-marbre': ['villa-azur-niche-marbre', [800, 1200], 1535, 2302, ['Niche en marbre veiné éclairée dans une salle de bains de la Villa Azur', 'Illuminated veined marble niche in a Villa Azur bathroom', 'Nicchia in marmo venato illuminata in un bagno di Villa Azur']],
   'piscine-facade': ['villa-azur-piscine-facade', [800, 1600], 2306, 1536, ['Villa Azur au Rayol-Canadel-sur-Mer : façade contemporaine et piscine dans la lumière du soir', 'Villa Azur in Rayol-Canadel-sur-Mer: contemporary façade and pool in the evening light', 'Villa Azur a Rayol-Canadel-sur-Mer: facciata contemporanea e piscina nella luce della sera']],
-  'terrasse-baie': ['villa-azur-terrasse-baie', [800, 1600], 2302, 1535, ['Terrasse couverte de la Villa Azur : table de repas, pilier en pierre et vue sur la baie', 'Villa Azur covered terrace: dining table, stone pillar and view over the bay', 'Terrazza coperta di Villa Azur: tavolo da pranzo, pilastro in pietra e vista sulla baia']],
+  'villa-entiere': ['villa-azur-villa-entiere', [800, 1600], 2400, 1600, ['Villa Azur au Rayol-Canadel-sur-Mer : la villa entière, ses terrasses et sa piscine sous les pins parasols', 'Villa Azur in Rayol-Canadel-sur-Mer: the whole villa, its terraces and pool beneath the umbrella pines', 'Villa Azur a Rayol-Canadel-sur-Mer: la villa intera, le terrazze e la piscina sotto i pini marittimi']],
   'chambre-mer': ['villa-azur-chambre-mer', [800, 1600], 2303, 1536, ['Chambre de la Villa Azur : lit en bois, coussins terre cuite et baie vitrée sur la mer', 'Villa Azur bedroom: wooden bed, terracotta cushions and a picture window onto the sea', 'Camera di Villa Azur: letto in legno, cuscini color terracotta e vetrata sul mare']],
   'piscine-horizon': ['villa-azur-piscine-horizon', [800, 1600, 2306], 2306, 1536, ['Villa Azur au soleil couchant : pins parasols, piscine et mer jusqu’à l’horizon', 'Villa Azur at sunset: umbrella pines, pool and sea stretching to the horizon', 'Villa Azur al tramonto: pini marittimi, piscina e mare fino all’orizzonte']],
   'piscine-baie': ['villa-azur-piscine-baie', [800, 1600], 2302, 1535, ['Piscine de la Villa Azur et ses transats, au-dessus de la baie du Rayol-Canadel', 'Villa Azur pool and sun loungers above the bay of Rayol-Canadel', 'Piscina di Villa Azur con le sdraio, sopra la baia di Rayol-Canadel']],
@@ -151,7 +151,7 @@ const TX = {
 
 /* Index des villas (projects.ts : titre, lieu, surface, type) ; photo du cadre : Pramousquier et La Croix-Valmer sans photo (choix 03/12) */
 const VILLAS: [string, string, number, 'renovation' | 'construction', string, K | null][] = [
-  ['Villa Azur', 'Rayol-Canadel-sur-Mer', 450, 'renovation', 'villa-azur', 'terrasse-baie'],
+  ['Villa Azur', 'Rayol-Canadel-sur-Mer', 450, 'renovation', 'villa-azur', 'villa-entiere'],  // 04/12 (Dino) : photo où l'on voit la villa entière
   ['Villas Bormes-les-Mimosas', 'Bormes-les-Mimosas', 320, 'construction', 'bormes-les-mimosas', 'bormes-t'],
   ['Villa Aiguebelle', 'Aiguebelle, Lavandou', 220, 'renovation', 'villa-aiguebelle', 'aig'],
   ['Villa Pramousquier', 'Pramousquier, Lavandou', 280, 'construction', 'villa-pramousquier', null],
