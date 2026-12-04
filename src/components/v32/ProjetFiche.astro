@@ -1,0 +1,146 @@
+---
+/**
+ * Fiche projet V3.2 SB (modèle commun/modeles/chantier.html, comme les fiches d'Agencements), FR/EN/IT.
+ * Textes et ordre de l'ancienne fiche (projects.ts + projects-i18n.ts + strings.ts projetDetail) : à propos, philosophie,
+ * points forts, galerie, matériaux, autres réalisations, appel final. Rubans et bandeaux défilants retirés (§1) : leurs mots
+ * (titre, catégorie, style, lieu, matériaux) restent sur la page. Villa Azur : galerie = shooting pro (68 photos,
+ * public/images/projets/villa-azur-shooting) avec les mêmes textes alternatifs ; les anciennes images restent servies.
+ */
+import V32 from '@layouts/V32.astro';
+import Photo from './Photo.astro';
+import Ariane from './Ariane.astro';
+import CartesProjets from './CartesProjets.astro';
+import Invitation from './Invitation.astro';
+import Visionneuse from './Visionneuse.astro';
+import { projects, type Project } from '@/data/projects';
+import { localizeProject } from '@/data/projects-i18n';
+import { t, getLocalizedPath } from '@i18n/index';
+import type { Locale } from '@i18n/languages';
+import photos from '@/data/photos.json';
+interface Props { project: Project; lang: Locale }
+const { lang } = Astro.props;
+const project = localizeProject(Astro.props.project, lang);
+const d = 'projetDetail' as const;
+const L = (p: string) => getLocalizedPath(p, lang);
+const NB = ' ';
+const categoryLabels: Record<string, string> = { appartement: t(d, 'catAppartement', lang), residence: t(d, 'catResidence', lang), maison: t(d, 'catMaison', lang), 'salle-de-bains': t(d, 'catSalleDeBains', lang) };
+const styleLabels: Record<string, string> = { moderne: t(d, 'styleModerne', lang), classique: t(d, 'styleClassique', lang), contemporain: t(d, 'styleContemporain', lang) };
+const related = [
+  ...projects.filter((p) => p.id !== project.id && p.category === project.category),
+  ...projects.filter((p) => p.id !== project.id && p.category !== project.category),
+].slice(0, 3);
+const projectSchema = {
+  '@context': 'https://schema.org', '@type': 'CreativeWork', name: project.title, description: project.description,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  image: Array.from(new Set([project.coverImage, ...project.images])).slice(0, 10).map((src) => new URL(src, Astro.site).href),
+  dateCreated: String(project.year), creator: { '@id': 'https://www.sbdesign.fr/#business' },
+  locationCreated: { '@type': 'Place', name: project.location },
+  keywords: [categoryLabels[project.category], styleLabels[project.style], ...project.materials].join(', '),
+};
+const h2 = (a: string, b: string) => { const s = `${t(d, a as any, lang)} ${t(d, b as any, lang)}`.replace(/’ /g, '’').replace(/' /g, "'"); return s.charAt(0) + s.slice(1).toLowerCase(); };
+const T = {
+  fr: { sommaire: 'Sur cette page', agrandir: 'Agrandir', detailsTxt: 'Touchez une photo pour l’agrandir et zoomer.' },
+  en: { sommaire: 'On this page', agrandir: 'Enlarge', detailsTxt: 'Tap a photo to enlarge it and zoom in.' },
+  it: { sommaire: 'In questa pagina', agrandir: 'Ingrandisci', detailsTxt: 'Toccate una foto per ingrandirla.' },
+}[lang];
+type P = Record<string, { w: number; h: number; l: number[]; b: string }>;
+const info = (s: string) => (photos as P)[decodeURI(s)];
+const zoom = (s: string) => { const m = info(s); return m ? `${encodeURI(m.b)}-${m.l[m.l.length - 1]}.webp` : s; };
+const pays = (s: string) => { const m = info(s); return m ? m.w > m.h * 1.1 : true; };
+/* Galerie : la photo d'ouverture n'est pas répétée ; 1 grande (horizontale) puis des paires, par groupes de 5 */
+const source = project.slug === 'villa-azur'
+  ? Array.from({ length: 68 }, (_, i) => `/images/projets/villa-azur-shooting/villa-azur-shooting-${String(i + 1).padStart(2, '0')}.jpg`)
+  : project.images.filter((s) => s !== project.coverImage);
+const galerie: string[] = []; const reste = [...source];
+while (reste.length) {
+  const k = reste.findIndex(pays); galerie.push(...reste.splice(k < 0 ? 0 : k, 1));
+  galerie.push(...reste.splice(0, Math.min(4, reste.length - (reste.length === 5 ? 1 : 0))));
+}
+/* Numéro de photo = rang dans l'ancienne galerie (mêmes textes alternatifs pour les mêmes images) */
+const num = (src: string) => (project.slug === 'villa-azur' ? Number(src.match(/(\d+)\.jpg$/)![1]) : project.images.indexOf(src) + 1);
+const grande = (i: number) => i % 5 === 0 || (i === galerie.length - 1 && (galerie.length - 1) % 5 % 2 === 1);
+const H2 = { about: h2('aboutTitle1', 'aboutTitle2'), philo: h2('philosophyTitle1', 'philosophyTitle2'), forts: h2('highlightsTitle1', 'highlightsTitle2'), galerie: h2('galleryTitle1', 'galleryTitle2'), mat: h2('materialsTitle1', 'materialsTitle2'), autres: h2('relatedTitle1', 'relatedTitle2') };
+const sommaire = [['projet', H2.about], ...(galerie.length ? [['galerie', H2.galerie]] : []), ['materiaux', H2.mat]];
+const preSrc = info(project.coverImage);
+const preload = preSrc ? { srcset: preSrc.l.map((l) => `${encodeURI(preSrc.b)}-${l}.avif ${l}w`).join(', '), sizes: '100vw' } : undefined;
+---
+<V32 lang={lang} title={`${project.seoTitle[lang]} | SB Design Riviera`} description={project.seoDescription[lang]} ogImage={project.coverImage} schema={projectSchema} bodyClass="has-hero page-chantier" rubrique="projets" preload={preload}>
+  <section class="hero hero-chantier">
+    <div class="hero-media" id="photo-ouverture" style={`view-transition-name: photo-${project.slug}; view-transition-class: photo-projet`}>
+      <Photo src={project.coverImage} alt={project.title} sizes="100vw" eager />
+    </div>
+    <div class="wrap hero-txt">
+      <h1 class="h-hero">{project.title}</h1>
+    </div>
+  </section>
+
+  <div class="wrap ch-intro">
+    <Ariane lang={lang} />
+    <dl class="grid fiche">
+      <div><dt class="label">{t(d, 'labelLieu', lang)}</dt><dd>{project.location}</dd></div>
+      <div><dt class="label">{t(d, 'labelSurface', lang)}</dt><dd set:html={`${project.surface}${NB}m²`} /></div>
+      <div><dt class="label">{t(d, 'labelAnnee', lang)}</dt><dd>{project.year}</dd></div>
+      <div><dt class="label">{t(d, 'labelStyle', lang)}</dt><dd>{styleLabels[project.style]}</dd></div>
+      <div><dt class="label">{t(d, 'labelCategorie', lang)}</dt><dd>{categoryLabels[project.category]}</dd></div>
+    </dl>
+    <nav class="sommaire" aria-label={T.sommaire}>
+      <p class="label">{T.sommaire}</p>
+      <ul>{sommaire.map(([id, txt]) => <li><a href={`#${id}`}>{txt}</a></li>)}</ul>
+    </nav>
+  </div>
+
+  <section class="section projet" id="projet" aria-labelledby="t-projet">
+    <div class="wrap">
+      <div class="grid intro-projet" data-reveal-group>
+        <h2 class="filet" id="t-projet" data-reveal>{H2.about}</h2>
+        <p class="lead" data-reveal>{project.description}</p>
+      </div>
+      <div class="grid projet-cols" data-reveal-group>
+        <div class="pc pc-2" data-reveal>
+          <h2 class="label label-encre">{H2.philo}</h2>
+          <div class="prose prose-encre"><p>{project.philosophy}</p></div>
+        </div>
+      </div>
+      <h2 class="label label-encre forts-titre" data-reveal>{H2.forts}</h2>
+      <ul class="grid forts" data-reveal-group>{project.highlights.map((h) => <li data-reveal>{h}</li>)}</ul>
+    </div>
+  </section>
+
+  {galerie.length > 0 && (
+    <section class="section pt-0" id="galerie" aria-labelledby="t-galerie">
+      <div class="wrap">
+        <div class="seq-tete"><h2 class="label-h label-encre" id="t-galerie">{H2.galerie}</h2><p class="muted">{T.detailsTxt}</p></div>
+        <div class="grid seq" data-reveal-group>
+          {galerie.map((s, i) => (
+            <figure class={grande(i) ? 'seul' : undefined} data-reveal>
+              <a class="zoomable" href={zoom(s)} data-lb aria-label={`${T.agrandir} : ${project.title} — Photo ${num(s)}`}>
+                <Photo src={s} alt={`${project.title} — Photo ${num(s)}`} sizes={grande(i) ? '(min-width: 1440px) 1360px, 92vw' : '46vw'} />
+                <span class="zoom-hint" aria-hidden="true">+</span>
+              </a>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section bg-lin" id="materiaux" aria-labelledby="t-mat">
+    <div class="wrap grid materiaux" data-reveal-group>
+      <div class="mat-tete" data-reveal><h2 class="filet" id="t-mat">{H2.mat}</h2></div>
+      <ul class="mat mat-liste" data-reveal>{project.materials.map((m) => <li>{m}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section" id="autres" aria-labelledby="t-autres">
+    <div class="wrap">
+      <div class="sec-tete" data-reveal-group>
+        <h2 class="filet" id="t-autres" data-reveal>{H2.autres}</h2>
+        <a class="btn-link" href={L('/projets/')} data-liste data-reveal><span class="btn-txt">{t(d, 'viewAll', lang)}</span> <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <CartesProjets lang={lang} cartes={related.map((p) => ({ slug: p.slug, alt: p.title }))} texte={false} />
+    </div>
+  </section>
+
+  <Invitation lang={lang} titre={`${t(d, 'ctaTitle1', lang)} ${t(d, 'ctaTitle2', lang)}`} texte={t(d, 'ctaDesc', lang)} fond="pt-0" />
+  <Visionneuse slot="apres" />
+</V32>

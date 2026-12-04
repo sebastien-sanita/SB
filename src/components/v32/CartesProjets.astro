@@ -5,8 +5,8 @@ import { getLocalizedPath } from '@i18n/utils';
 import { projects } from '@/data/projects';
 import { localizeProject } from '@/data/projects-i18n';
 import Photo from './Photo.astro';
-interface Props { lang: Locale; cartes: { slug: string; alt: string }[]; texte?: boolean }
-const { lang, cartes, texte = true } = Astro.props;
+interface Props { lang: Locale; cartes: { slug: string; alt: string }[]; texte?: boolean; filtres?: boolean; eager?: number }
+const { lang, cartes, texte = true, filtres = false, eager = 0 } = Astro.props;
 const VOIR = { fr: 'Voir le projet', en: 'View project', it: 'Vedi il progetto' }[lang];
 const TYPE = { fr: { renovation: 'Rénovation', construction: 'Construction' }, en: { renovation: 'Renovation', construction: 'Construction' }, it: { renovation: 'Ristrutturazione', construction: 'Costruzione' } }[lang];
 const NB = ' ';
@@ -14,14 +14,14 @@ const rond = '<span class="pr-rond" aria-hidden="true"><svg viewBox="0 0 24 24" 
 const liste = cartes.map((c) => ({ ...c, p: projects.find((p) => p.slug === c.slug) })).filter((c) => c.p);
 ---
 <div class:list={['reals pa-grille', { 'pa-seul': liste.length === 1 }]} data-reveal-group>
-  {liste.map(({ p, alt }) => {
+  {liste.map(({ p, alt }, i) => {
     const lp = localizeProject(p!, lang);
     return (
-      <article class="real pa-card" data-reveal>
+      <article class="real pa-card" data-filtres={filtres ? p!.type : undefined} data-reveal>
         <a class="real-lien pa-lien" href={getLocalizedPath(`/projets/${p!.slug}/`, lang)}>
-          <div class="media r-4-3" style={`view-transition-name: photo-${p!.slug}; view-transition-class: photo-projet`}><Photo src={p!.coverImage} alt={alt} sizes="(min-width: 900px) 46vw, 92vw" /><Fragment set:html={rond} /></div>
+          <div class="media r-4-3" style={`view-transition-name: photo-${p!.slug}; view-transition-class: photo-projet`}><Photo src={p!.coverImage} alt={alt} sizes="(min-width: 900px) 46vw, 92vw" eager={i < eager} /><Fragment set:html={rond} /></div>
           <div class="pa-corps">
-            <div class="real-tete"><h3 class="real-titre">{p!.title}</h3><p class="real-meta label" set:html={`${p!.location}<span aria-hidden="true">${NB}· </span>${p!.surface}${NB}m²<span aria-hidden="true">${NB}· </span>${TYPE[p!.type]}`} /></div>
+            <div class="real-tete"><h3 class="real-titre">{p!.title}</h3><p class="real-meta label" set:html={`${p!.surface}${NB}m²<span aria-hidden="true">${NB}· </span>${p!.location}<span aria-hidden="true">${NB}· </span>${TYPE[p!.type]}`} /></div>
             {texte && <p class="real-txt">{lp.description.split(/(?<=\.)\s/)[0]}</p>}
             <span class="pa-cta">{VOIR} <span class="arr" aria-hidden="true">→</span></span>
           </div>
