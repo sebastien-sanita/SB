@@ -6,7 +6,7 @@ const NB = ' ';
 // 04/12 (vérif Fable) : toutes langues — apostrophes typographiques, tiret cadratin jamais en début de ligne, majuscules des titres en casse de phrase.
 const CASSE = [['Nos Réalisations','Nos réalisations'],['Notre Méthode','Notre méthode'],['Climatisation Invisible','Climatisation invisible'],['Excellence Architecturale','Excellence architecturale'],['Performance Patrimoniale','Performance patrimoniale'],['Villas À ','Villas à '],['Our Projects','Our projects'],['Le Nostre Realizzazioni','Le nostre realizzazioni'],['Il Nostro Metodo','Il nostro metodo'],['Architectural Excellence','Architectural excellence'],['Eccellenza Architettonica','Eccellenza architettonica'],['Asset Performance','Asset performance'],['Écoute &amp; Analyse','Écoute &amp; analyse'],['Réalisation &amp; Raffinement','Réalisation &amp; raffinement'],['Valorisation &amp; Livraison','Valorisation &amp; livraison'],['Listen &amp; Analyse','Listen &amp; analyse'],['Build &amp; Refinement','Build &amp; refinement'],['Enhancement &amp; Delivery','Enhancement &amp; delivery'],['Ascolto &amp; Analisi','Ascolto &amp; analisi'],['Realizzazione &amp; Refinement','Realizzazione &amp; rifinitura'],['Valorizzazione &amp; Consegna','Valorizzazione &amp; consegna'],['Interior refinement','Rifinitura degli interni'],['il refinement interiore','la rifinitura degli interni'],['SBDesign Riviera','SB Design Riviera']];
 export function typoTous(t, lang) {
-  let r = t.replace(/(\p{L})'(\p{L})/gu, '$1’$2').replace(/ — /g, `${NB}— `);
+  let r = t.replace(/(\p{L})(?:'|&#39;|&apos;|&#x27;)(\p{L})/gu, '$1’$2').replace(/ — /g, `${NB}— `);
   for (const [a, b] of CASSE) if (lang !== 'it' && a.startsWith('Interior') || lang !== 'it' && a.startsWith('il refinement')) continue; else r = r.split(a).join(b);
   return r;
 }
@@ -14,7 +14,9 @@ export function typoTexte(t) { return t.replace(/(\S) ([:;?!»])/g, `$1${NB}$2`)
 export function typoHtml(html, lang = 'fr') {
   const i = html.indexOf('</head>'); if (i < 0) return html;
   const corps = html.slice(i).split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>)/);
-  return html.slice(0, i) + corps.map((p) => (p.startsWith('<') ? p : (lang === 'fr' ? typoTexte(typoTous(p, lang)) : typoTous(p, lang)))).join('');
+  // attributs lus par les personnes (alt, title, aria-label, placeholder) : apostrophes typographiques seulement
+  const attr = (b) => b.replace(/ (alt|title|aria-label|placeholder)="([^"]*)"/g, (m, n, v) => ` ${n}="${v.replace(/(\p{L})(?:'|&#39;|&apos;|&#x27;)(\p{L})/gu, '$1’$2')}"`);
+  return html.slice(0, i) + corps.map((p) => (p.startsWith('<') ? attr(p) : (lang === 'fr' ? typoTexte(typoTous(p, lang)) : typoTous(p, lang)))).join('');
 }
 export default function typoFr() {
   return { name: 'typo-fr', hooks: { 'astro:build:done': ({ dir }) => {
