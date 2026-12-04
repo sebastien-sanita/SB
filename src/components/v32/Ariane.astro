@@ -1,0 +1,17 @@
+---
+/** Fil d'Ariane visible (refonte §19). Par défaut, mêmes étapes que le BreadcrumbList de SeoHead (src/utils/fil-ariane.ts). */
+import type { Locale } from '@i18n/languages';
+import { tv } from '@i18n/v32';
+import { filAriane } from '@/utils/fil-ariane';
+export interface Etape { nom: string; href?: string }
+interface Props { lang: Locale; fil?: Etape[] }
+const { lang } = Astro.props;
+const fil: Etape[] = Astro.props.fil ?? filAriane(Astro.url.pathname, lang).map((e) => ({ nom: e.nom, href: e.chemin }));
+---
+<nav class="ariane" aria-label={tv('ariane', lang)}>
+  <ol>
+    {fil.map((e, i) => i < fil.length - 1
+      ? <li><a href={e.href}>{e.nom}</a></li>
+      : <li aria-current="page">{e.nom}</li>)}
+  </ol>
+</nav>

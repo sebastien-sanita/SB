@@ -1,0 +1,206 @@
+---
+/**
+ * SeoHead (refonte V3.2, 04/12) — copie conforme du <head> SEO de Layout.astro (icônes, suivi first-party, GTM, title,
+ * description, canonical, robots, hreflang, JSON-LD LocalBusiness + BreadcrumbList + schéma de page, Open Graph, Twitter).
+ * Layout.astro n'est pas modifié (pages pas encore rhabillées) : toute correction SEO se fait aux deux endroits
+ * jusqu'à la fin de la refonte, où Layout.astro disparaît.
+ */
+import { getLangFromUrl, getHreflangAlternates, getBasePathname, getLocalizedPath } from '@i18n/utils';
+import type { Locale } from '@i18n/languages';
+import imageManifest from '@/data/image-manifest.json';
+import { filAriane } from '@/utils/fil-ariane';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  lang?: Locale;
+  /** Image LCP (hero) à précharger en WebP responsive. */
+  preloadImage?: string;
+  /** Schema.org JSON-LD additionnel propre à la page (objet ou tableau). */
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  /**
+   * Versions linguistiques réelles de la page (chemins avec slash final), quand elles ne suivent
+   * pas le schéma /{lang}/même-slug/ : page sans version IT, slug différent en anglais…
+   * Sert aux balises hreflang et au sélecteur de langue du Header. Absent = comportement habituel.
+   */
+  alternates?: Partial<Record<Locale, string>>;
+  /** Page hors index (remerciement de formulaire…) : meta robots noindex, pas de hreflang. */
+  noindex?: boolean;
+}
+
+const defaultDescriptions: Record<Locale, string> = {
+  fr: "SB Design Riviera, architecte d'intérieur sur la Côte d'Azur : conception, rénovation et valorisation de résidences secondaires haut de gamme dans le Var et les Alpes-Maritimes.",
+  en: "SB Design Riviera, interior architect on the French Riviera: design, renovation and enhancement of high-end second homes across the Var and Alpes-Maritimes.",
+  it: "SB Design Riviera, architetto d'interni sulla Costa Azzurra: progettazione, ristrutturazione e valorizzazione di residenze secondarie di lusso nel Var e nelle Alpi Marittime.",
+};
+
+const currentLang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const {
+  title,
+  description = defaultDescriptions[currentLang],
+  ogImage,
+  preloadImage,
+  schema,
+  alternates,
+  noindex = false,
+} = Astro.props;
+
+// Schema.org propre à la page → normalisé en tableau
+const pageSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+
+// Preload responsive WebP de l'image LCP (hero) si la page en fournit une
+type ImgEntry = { w: number; h: number; widths: number[] };
+let preloadSrcset: string | null = null;
+if (preloadImage) {
+  const e = (imageManifest as Record<string, ImgEntry>)[preloadImage];
+  if (e) {
+    const base = preloadImage.slice(0, preloadImage.lastIndexOf('.'));
+    preloadSrcset = e.widths.map((w) => `${base}-${w}.webp ${w}w`).join(', ');
+  }
+}
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const hreflangAlternates = alternates
+  ? (Object.entries(alternates) as Array<[Locale, string]>).map(([lang, path]) => ({
+      lang,
+      href: new URL(path, Astro.site).href,
+    }))
+  : getHreflangAlternates(Astro.url.pathname, Astro.site?.toString().replace(/\/$/, '') ?? '');
+
+// Open Graph — image absolue (fallback global si la page n'en fournit pas)
+const ogImageURL = new URL(ogImage ?? '/images/projets/villa-azur-11.jpeg', Astro.site);
+const ogLocales: Record<Locale, string> = { fr: 'fr_FR', en: 'en_GB', it: 'it_IT' };
+
+// Schema.org BreadcrumbList — généré depuis le chemin de la page (Problème 5 SEO)
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const breadcrumbItems = filAriane(Astro.url.pathname, currentLang).map((e) => ({ name: e.nom, url: `${siteBase}${e.chemin}` }));
+const gtm = process.env.SB_LOCAL !== '1';
+---
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/SB-icone-32x32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/images/SB-icone-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/SB-icone-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/SB-icone-180x180.png" />
+    <meta name="generator" content={Astro.generator} />
+
+    {/* Preload de l'image LCP (hero) — WebP responsive */}
+    {preloadSrcset && (
+      <link
+        rel="preload"
+        as="image"
+        type="image/webp"
+        imagesrcset={preloadSrcset}
+        imagesizes="100vw"
+        fetchpriority="high"
+      />
+    )}
+
+    <!-- Tracking capture — runs BEFORE GTM so dataLayer is pre-populated -->
+    <script is:inline>
+      (function(){try{
+        var K='sbd_tracking',N=Date.now(),SESSION_MS=30*60*1000;
+        var PARAMS=['gclid','gbraid','wbraid','dclid','fbclid','msclkid','ttclid','li_fat_id','twclid','epik','irclickid','yclid','utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id'];
+        var s={};try{s=JSON.parse(localStorage.getItem(K))||{};}catch(e){}
+        var u=new URL(location.href),q=u.searchParams;
+        if(!s.first_seen_at)s.first_seen_at=N;
+        if(!s.landing_page)s.landing_page=u.pathname+u.search;
+        if(!s.page_referrer)s.page_referrer=document.referrer||'';
+        if(!s.last_session_at||(N-s.last_session_at)>SESSION_MS)s.session_count=(s.session_count||0)+1;
+        s.last_session_at=N;s.last_seen_at=N;s.page_views_count=(s.page_views_count||0)+1;
+        PARAMS.forEach(function(k){var v=q.get(k);if(v){if(!s['first_'+k])s['first_'+k]=v;s['last_'+k]=v;s[k]=v;}});
+        try{localStorage.setItem(K,JSON.stringify(s));}catch(e){}
+        window.dataLayer=window.dataLayer||[];
+        window.dataLayer.push({event:'tracking_ready',tracking:s});
+      }catch(e){if(console&&console.error)console.error('[tracking-capture]',e);}})();
+    </script>
+
+    <!-- Google Tag Manager (coupé en aperçu local : SB_LOCAL=1) -->
+    {gtm && <script is:inline>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-MGLL3J66');
+    </script>}
+    <!-- End Google Tag Manager -->
+
+    <!-- SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL.href} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <!-- Hreflang alternates for i18n SEO -->
+    {!noindex && hreflangAlternates.map(({ lang, href }) => (
+      <link rel="alternate" hreflang={lang} href={href} />
+    ))}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={hreflangAlternates.find(a => a.lang === 'fr')?.href ?? canonicalURL.href} />}
+
+    <!-- Schema.org LocalBusiness -->
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "@id": "https://www.sbdesign.fr/#business",
+      "name": "SB Design Riviera",
+      "alternateName": ["SB Design"],
+      "description": "Architecte d'intérieur sur la Côte d'Azur : conception, rénovation et valorisation de résidences secondaires haut de gamme dans le Var et les Alpes-Maritimes.",
+      "url": "https://www.sbdesign.fr",
+      "logo": "https://www.sbdesign.fr/images/logo-sb.png",
+      "image": "https://www.sbdesign.fr/images/projets/villa-azur-11.jpeg",
+      "sameAs": [
+        "https://www.instagram.com/sbdesignriviera/",
+        "https://www.linkedin.com/company/sbdesignriviera/"
+      ],
+      "telephone": ["+33609459245"],
+      "email": "info@sbdesign.fr",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Chassieu",
+        "addressRegion": "Auvergne-Rhône-Alpes",
+        "addressCountry": "FR"
+      },
+      "areaServed": [
+        {"@type": "AdministrativeArea", "name": "Côte d'Azur"},
+        {"@type": "AdministrativeArea", "name": "Var"},
+        {"@type": "AdministrativeArea", "name": "Alpes-Maritimes"}
+      ],
+      "priceRange": "€€€€",
+      "openingHours": "Mo-Fr 09:00-18:00",
+      "knowsLanguage": ["fr", "en", "it"]
+    })} />
+
+    <!-- Schema.org BreadcrumbList -->
+    {breadcrumbItems.length > 1 && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": breadcrumbItems.map((item, i) => ({
+          "@type": "ListItem",
+          "position": i + 1,
+          "name": item.name,
+          "item": item.url,
+        })),
+      })} />
+    )}
+
+    <!-- Schema.org spécifique à la page (CreativeWork, ItemList…) -->
+    {pageSchemas.map((s) => (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(s)} />
+    ))}
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SB Design Riviera" />
+    <meta property="og:locale" content={ogLocales[currentLang]} />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL.href} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL.href} />
+

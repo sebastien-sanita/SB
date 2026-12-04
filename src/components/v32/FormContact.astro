@@ -1,0 +1,106 @@
+---
+/**
+ * Formulaire de contact V3.2 SB (04/12), partagé par le panneau (PanneauContact.astro) et la page Contact (page=true). FR/EN/IT.
+ * CHAMPS IDENTIQUES au formulaire actuel (docs/formulaire-pipedrive.md, src/pages/contact.astro) : Netlify Form « contact »,
+ * firstname, lastname, email, phone, nature_travaux, statut_propriete, budget_travaux, code_postal (5 chiffres), echeance, message,
+ * champs cachés lang / marque / source_lead / pipeline, honeypot bot-field, TrackingFields. Valeurs envoyées = libellés FR (strings.ts).
+ * Seul l'habillage change (V3.2). Aucun champ ajouté ni retiré : rien à changer côté Pipedrive.
+ */
+import type { Locale } from '@i18n/languages';
+import { t, tArray } from '@i18n/utils';
+import TrackingFields from '@components/TrackingFields.astro';
+interface Props { lang: Locale; sourceLead?: string; page?: boolean; titre?: string }
+const { lang, sourceLead = 'Site web', page = false, titre } = Astro.props;
+const p = 'contactPage' as const;
+type OK = 'optionsNatureTravaux' | 'optionsStatut' | 'optionsBudget' | 'optionsEcheance';
+const opts = (k: OK) => { const fr = tArray(p, k, 'fr'); return tArray(p, k, lang).map((label, i) => ({ value: fr[i] ?? label, label })); };
+const TX = {
+  fr: { titre: 'Parlons de votre projet', appeler: 'Appeler', ecrire: 'Écrire', pasRemplir: 'Ne pas remplir :', coord: 'Vos coordonnées', projet: 'Votre projet',
+    note: 'Vos coordonnées servent uniquement à vous recontacter au sujet de votre projet.', infos: 'Nos coordonnées', zone: 'Zone',
+    erreurEnvoi: 'Une erreur est survenue lors de l’envoi. Merci de réessayer ou de nous écrire à info@sbdesign.fr.',
+    eNature: 'Choisissez la nature des travaux.|la nature des travaux', eBudget: 'Choisissez un budget.|votre budget', eCp: 'Indiquez un code postal à 5 chiffres.|le code postal du bien',
+    ok: 'Voici comment se déroule un projet :', urgence: 'Une question ?', fermer: 'Fermer' },
+  en: { titre: 'Let’s discuss your project', appeler: 'Call', ecrire: 'Write', pasRemplir: 'Do not fill in:', coord: 'Your details', projet: 'Your project',
+    note: 'Your details are only used to contact you about your project.', infos: 'Our details', zone: 'Area',
+    erreurEnvoi: 'An error occurred while sending. Please try again or write to us at info@sbdesign.fr.',
+    eNature: 'Choose the type of works.|the type of works', eBudget: 'Choose a budget.|your budget', eCp: 'Enter a 5-digit postcode.|the property postcode',
+    ok: 'Here is how a project unfolds:', urgence: 'A question?', fermer: 'Close' },
+  it: { titre: 'Parliamo del vostro progetto', appeler: 'Chiamateci', ecrire: 'Scriveteci', pasRemplir: 'Non compilare:', coord: 'I vostri dati', projet: 'Il vostro progetto',
+    note: 'I vostri dati servono solo a ricontattarvi riguardo al vostro progetto.', infos: 'I nostri contatti', zone: 'Zona',
+    erreurEnvoi: 'Si è verificato un errore durante l’invio. Riprovate o scriveteci a info@sbdesign.fr.',
+    eNature: 'Scegliete il tipo di lavori.|il tipo di lavori', eBudget: 'Scegliete un budget.|il budget', eCp: 'Indicate un CAP di 5 cifre.|il CAP dell’immobile',
+    ok: 'Ecco come si svolge un progetto:', urgence: 'Una domanda?', fermer: 'Chiudi' },
+}[lang];
+const P = page ? 'p-' : '';
+const tel = '+33&nbsp;6&nbsp;09&nbsp;45&nbsp;92&nbsp;45';
+const [okT, okS = ''] = t(p, 'formSuccess', lang).split(' — ');
+const okSuite = okS.charAt(0).toUpperCase() + okS.slice(1).replace(/\.$/, '');
+const etapes = [1, 2, 3, 4].map((n) => ({ t: t('processus', `step${n}Title` as any, lang), d: t('processus', `step${n}Desc` as any, lang) }));
+---
+<div class="contact-body contact-grille" data-step="form">
+  <div class="contact-form">
+    <h2 id={page ? 't-form' : 'contact-titre'} class="contact-h">{titre ?? TX.titre}</h2>
+    <p class="contact-intro">{t(p, 'heroSubtitle', lang)}</p>
+    <div class="contact-direct">
+      <a data-suivi="click_tel" href="tel:+33609459245"><span class="t-label">{TX.appeler}</span><Fragment set:html={tel} /></a>
+      <a data-suivi="click_email" href="mailto:info@sbdesign.fr"><span class="t-label">{TX.ecrire}</span>info@sbdesign.fr</a>
+    </div>
+    <form data-suivi="generate_lead" class="cform" novalidate name="contact" action="/" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-panneau-contact={page ? undefined : ''} data-erreur-envoi={TX.erreurEnvoi} data-lang={lang}>
+      <input type="hidden" name="form-name" value="contact" />
+      <input type="hidden" name="lang" value={lang} />
+      <input type="hidden" name="marque" value="SB Design" />
+      <input type="hidden" name="source_lead" value={sourceLead} />
+      <input type="hidden" name="pipeline" value="SB Design" />
+      <p hidden aria-hidden="true"><label>{TX.pasRemplir} <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+      <TrackingFields />
+      <div class="cbloc">
+        <p class="cform-titre t-label">{TX.coord}</p>
+        <div class="field-duo">
+          <div class="field"><label for={P + 'f-lastname'}>{t(p, 'labelLastname', lang)}</label><input id={P + 'f-lastname'} name="lastname" autocomplete="family-name" required placeholder={t(p, 'placeholderLastname', lang)}></div>
+          <div class="field"><label for={P + 'f-firstname'}>{t(p, 'labelFirstname', lang)}</label><input id={P + 'f-firstname'} name="firstname" autocomplete="given-name" required placeholder={t(p, 'placeholderFirstname', lang)}></div>
+        </div>
+        <div class="field-duo">
+          <div class="field"><label for={P + 'f-phone'}>{t(p, 'labelPhone', lang)}</label><input id={P + 'f-phone'} name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder={t(p, 'placeholderPhone', lang)}></div>
+          <div class="field"><label for={P + 'f-email'}>{t(p, 'labelEmail', lang)}</label><input id={P + 'f-email'} name="email" type="email" autocomplete="email" required placeholder={t(p, 'placeholderEmail', lang)}></div>
+        </div>
+      </div>
+      <div class="cbloc">
+        <p class="cform-titre t-label">{TX.projet}</p>
+        <div class="field"><label for={P + 'f-nature'}>{t(p, 'labelNatureTravaux', lang)}</label>
+          <select id={P + 'f-nature'} name="nature_travaux" required data-err={TX.eNature}><option value="">{t(p, 'selectDefault', lang)}</option>{opts('optionsNatureTravaux').map((o) => <option value={o.value}>{o.label}</option>)}</select></div>
+        <div class="field-duo">
+          <div class="field"><label for={P + 'f-statut'}>{t(p, 'labelStatut', lang)}</label>
+            <select id={P + 'f-statut'} name="statut_propriete" required><option value="">{t(p, 'selectDefault', lang)}</option>{opts('optionsStatut').map((o) => <option value={o.value}>{o.label}</option>)}</select></div>
+          <div class="field"><label for={P + 'f-budget'}>{t(p, 'labelBudget', lang)}</label>
+            <select id={P + 'f-budget'} name="budget_travaux" required data-err={TX.eBudget}><option value="">{t(p, 'selectDefault', lang)}</option>{opts('optionsBudget').map((o) => <option value={o.value}>{o.label}</option>)}</select></div>
+        </div>
+        <div class="field-duo">
+          <div class="field"><label for={P + 'f-cp'}>{t(p, 'labelCodePostal', lang)}</label><input id={P + 'f-cp'} name="code_postal" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" title={t(p, 'titleCodePostal', lang)} placeholder={t(p, 'placeholderCodePostal', lang)} data-err={TX.eCp}></div>
+          <div class="field"><label for={P + 'f-echeance'}>{t(p, 'labelEcheance', lang)}</label>
+            <select id={P + 'f-echeance'} name="echeance" required><option value="">{t(p, 'selectDefault', lang)}</option>{opts('optionsEcheance').map((o) => <option value={o.value}>{o.label}</option>)}</select></div>
+        </div>
+        <div class="field"><label for={P + 'f-msg'}>{t(p, 'labelMessage', lang)}</label><textarea id={P + 'f-msg'} name="message" rows="4" required placeholder={t(p, 'placeholderMessage', lang)}></textarea></div>
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+      <button class="btn btn-wide" type="submit">{t(p, 'submitBtn', lang)} <span class="arr" aria-hidden="true">→</span></button>
+      <p class="form-note">{TX.note}</p>
+    </form>
+  </div>
+  <aside class="contact-infos" aria-labelledby={P + 'contact-infos-titre'}>
+    <h3 id={P + 'contact-infos-titre'} class="t-label">{TX.infos}</h3>
+    <dl class="infos-lignes empile">
+      <div><dt>{TX.zone}</dt><dd>{t('common', 'location', lang)}</dd></div>
+      <div><dt>{t(p, 'labelHours', lang)}</dt><dd set:html={t(p, 'hours', lang).split('\n')[0].replace(' : ', '<br>').replace(': ', '<br>')} /></div>
+      <div><dt>{t(p, 'labelPhone', lang)}</dt><dd><a data-suivi="click_tel" href="tel:+33609459245" set:html={tel} /></dd></div>
+      <div><dt>{t(p, 'labelEmail', lang)}</dt><dd><a data-suivi="click_email" href="mailto:info@sbdesign.fr">info@sbdesign.fr</a></dd></div>
+    </dl>
+  </aside>
+</div>
+<div class="contact-body contact-ok" data-step="ok" hidden tabindex="-1">
+  <p class="ok-mark" aria-hidden="true">✓</p>
+  <h2 class="contact-h">{okT}.</h2>
+  <p class="ok-lead" data-ok="devis">{okSuite}. {TX.ok}</p>
+  <ol class="ok-steps">{etapes.map((e) => <li><b>{e.t}</b> — {e.d}</li>)}</ol>
+  <p class="ok-call">{TX.urgence} <a data-suivi="click_tel" href="tel:+33609459245" set:html={tel} /></p>
+  {!page && <button class="btn" type="button" data-contact-close>{TX.fermer}</button>}
+</div>

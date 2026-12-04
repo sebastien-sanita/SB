@@ -1,0 +1,22 @@
+---
+/** Panneau Contact V3.2 SB : même formulaire Netlify « contact » que la page Contact (FormContact.astro, champs inchangés). */
+import type { Locale } from '@i18n/languages';
+import { tv } from '@i18n/v32';
+import FormContact from './FormContact.astro';
+interface Props { lang: Locale; sourceLead?: string }
+const { lang, sourceLead = 'Site web' } = Astro.props;
+---
+<dialog class="contact contact-large" id="contact" aria-labelledby="contact-titre">
+  <div class="contact-in">
+    <div class="contact-top">
+      <p class="t-label">{tv('contact', lang)}</p>
+      <button type="button" class="icon-btn" data-contact-close aria-label={tv('fermer', lang)}>×</button>
+    </div>
+    <FormContact lang={lang} sourceLead={sourceLead} />
+  </div>
+</dialog>
+<script>
+  import { initPanneau } from '@/scripts/contact-form';
+  const f = document.querySelector<HTMLFormElement>('form[data-panneau-contact]');
+  if (f) initPanneau(f);
+</script>

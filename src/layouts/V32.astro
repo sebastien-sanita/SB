@@ -1,0 +1,67 @@
+---
+/**
+ * Habillage V3.2 de SB Design (refonte 12/2026, refonte/CLAUDE.md §22) : système commun + couche SB « Sable pastel »
+ * (public/refonte, copié par refonte/outils/sync-sb.sh, ne pas modifier sur place), en-tête 4 liens + 1 bouton,
+ * pied de page avec langues, panneau Contact. <head> SEO : SeoHead.astro (copie conforme de Layout.astro).
+ * Aucun Tailwind, React, GSAP ni Lenis. GTM coupé en aperçu local (SB_LOCAL=1).
+ */
+import SeoHead from '@components/SeoHead.astro';
+import Entete from '@components/v32/Entete.astro';
+import Pied from '@components/v32/Pied.astro';
+import PanneauContact from '@components/v32/PanneauContact.astro';
+import { getLangFromUrl, getLocalizedPath, getBasePathname } from '@i18n/utils';
+import { locales, type Locale } from '@i18n/languages';
+import version from '../v32-version.txt?raw';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  lang?: Locale;
+  /** Image (ancien format WebP du manifeste) à précharger, comme Layout.astro */
+  preloadImage?: string;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  /** Versions linguistiques réelles (slug traduit, langue manquante) : comme Layout.astro */
+  alternates?: Partial<Record<Locale, string>>;
+  noindex?: boolean;
+  /** Rubrique du menu à marquer (projets, expertise, agence, a-propos) */
+  rubrique?: string | null;
+  bodyClass?: string;
+  sourceLead?: string;
+  /** Photo d'ouverture AVIF à précharger */
+  preload?: { srcset: string; sizes: string };
+}
+const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const { rubrique, bodyClass, preload, sourceLead, ...seo } = Astro.props;
+// Liens de langue (en-tête mobile + pied) : même règle que le sélecteur de l'ancien Header.astro
+const base = getBasePathname(Astro.url.pathname);
+const langues = locales.map((l) => ({
+  lang: l,
+  href: seo.alternates ? seo.alternates[l] ?? getLocalizedPath('/', l) : getLocalizedPath(base || '/', l),
+}));
+const v = version.trim();
+---
+<!doctype html>
+<html lang={lang} data-sb>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script is:inline>(function(){var h=document.documentElement;h.classList.add('js');if(location.hash){h.style.scrollBehavior='auto';addEventListener('load',function(){setTimeout(function(){h.style.scrollBehavior=''},100)})}})();</script>
+  <link rel="stylesheet" href={`/refonte/commun/site.min.css?v=${v}`}>
+  <link rel="preload" href="/refonte/commun/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="speculationrules" is:inline>{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"a[href^='#'], a[data-lb], a[download]"}}]},"eagerness":"moderate"}]}</script>
+  {preload && <link rel="preload" as="image" type="image/avif" imagesrcset={preload.srcset} imagesizes={preload.sizes} fetchpriority="high">}
+  <SeoHead {...seo} lang={lang} />
+</head>
+<body class={['site-sb', bodyClass].filter(Boolean).join(' ')}>
+  {process.env.SB_LOCAL !== '1' && <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MGLL3J66" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>}
+  <Entete lang={lang} rubrique={rubrique} langues={langues} />
+  <main id="contenu">
+    <slot />
+  </main>
+  <Pied lang={lang} langues={langues} />
+  <PanneauContact lang={lang} sourceLead={sourceLead} />
+  <slot name="apres" />
+  <script is:inline src={`/refonte/commun/js/site.min.js?v=${v}`} defer></script>
+</body>
+</html>
