@@ -1,0 +1,31 @@
+---
+/** Pages communes V3.2 SB : contenu src/data/communes/*.ts (inchangé), rendu par PageLocale. Même ordre que CommunePage.astro. */
+import V32 from '@layouts/V32.astro';
+import PageLocale from './PageLocale.astro';
+import type { SecLocale } from './page-locale';
+import type { Locale } from '@i18n/languages';
+import type { Commune } from '@/data/communes/types';
+import { faqSchema } from '@utils/seo';
+import { climPaths, type ClimLang } from '@/data/climatisation-villa';
+import { agencesPaths, type AgencesLang } from '@/data/partenaires-agences';
+import publication from '@/data/publication.json';
+interface Props { commune: Commune; lang: Locale }
+const { commune, lang } = Astro.props;
+const c = commune.content[lang];
+const liens = [
+  ...(c.biens.climLink && climPaths[lang as ClimLang] ? [{ texte: c.biens.climLink.text, label: c.biens.climLink.label, href: climPaths[lang as ClimLang] }] : []),
+  ...(publication.agencesClimPubliees && c.biens.agencesLink && agencesPaths[lang as AgencesLang] ? [{ texte: c.biens.agencesLink.text, label: c.biens.agencesLink.label, href: agencesPaths[lang as AgencesLang] }] : []),
+];
+const sections: SecLocale[] = [
+  { t: 'texte', titre: `${c.commune.title1} ${c.commune.title2}`, paras: c.commune.paragraphs, sous: { titre: c.commune.quartiersTitle, blocs: c.commune.quartiers.map((q) => ({ titre: q.name, texte: q.text })) } },
+  { t: 'texte', titre: `${c.biens.title1} ${c.biens.title2}`, paras: c.biens.paragraphs, listes: [{ items: c.biens.items }, { titre: c.biens.prestationsTitle, items: c.biens.prestations }], liens },
+  { t: 'blocs', titre: `${c.contraintes.title1} ${c.contraintes.title2}`, intro: c.contraintes.intro, items: c.contraintes.items.map((x) => ({ titre: x.title, texte: x.text })), note: c.contraintes.note },
+  { t: 'blocs', titre: `${c.methode.title1} ${c.methode.title2}`, intro: c.methode.intro, num: true, items: c.methode.steps.map((x) => ({ titre: x.title, texte: x.text })) },
+  ...(c.realisations.cards.length ? [{ t: 'projets', titre: `${c.realisations.title1} ${c.realisations.title2}`, intro: c.realisations.intro, cartes: c.realisations.cards } as SecLocale] : []),
+  { t: 'faq', titre: `${c.faq.title1} ${c.faq.title2}`, items: c.faq.items },
+  { t: 'liens', titre: c.voisins.title, liens: c.voisins.links.map((l) => ({ href: l.path, label: l.label })) },
+];
+---
+<V32 lang={lang} title={c.meta.title} description={c.meta.description} ogImage={commune.ogImage} schema={faqSchema(c.faq.items)}>
+  <PageLocale lang={lang} tete={{ label: c.hero.label, h1: `${c.hero.titleLine1} ${c.hero.titleLine2}`, sous: c.hero.subtitle, photo: commune.heroImages[0], alt: c.hero.imageAlt }} sections={sections} fin={{ titre: `${c.cta.title1} ${c.cta.title2}`, texte: c.cta.text }} />
+</V32>

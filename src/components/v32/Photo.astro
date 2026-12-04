@@ -1,0 +1,21 @@
+---
+/**
+ * Photo V3.2 : <picture> AVIF + WebP en plusieurs largeurs (outils/variantes-photos.mjs, src/data/photos.json).
+ * `src` = adresse d'origine (/images/…), qui reste servie et sert de secours si la photo n'a pas de variantes.
+ */
+import photos from '@/data/photos.json';
+interface Props { src: string; alt: string; sizes?: string; eager?: boolean; class?: string; style?: string }
+const { src, alt, sizes = '100vw', eager = false, class: cls, style } = Astro.props;
+const m = (photos as Record<string, { w: number; h: number; l: number[]; b: string }>)[decodeURI(src)];
+const set = (ext: string) => m!.l.map((l) => `${encodeURI(m!.b)}-${l}.${ext} ${l}w`).join(', ');
+---
+{m ? (
+  <picture>
+    <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+    <source type="image/webp" srcset={set('webp')} sizes={sizes} />
+    <img src={`${encodeURI(m.b)}-${m.l[0]}.webp`} width={m.w} height={m.h} alt={alt} class={cls} style={style}
+      loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+  </picture>
+) : (
+  <img src={src} alt={alt} class={cls} style={style} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+)}
