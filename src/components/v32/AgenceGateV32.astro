@@ -20,7 +20,7 @@ const nb = (s: string) => (lang === 'fr' ? s.replace(/ \?/g, '\u00a0?') : s);
     <h2 id="agence-gate-title">{txt.title}</h2>
     <div class="ag-choix">
       <div class="ag-carte"><p class="label">{txt.proTag}</p><p>{txt.proText}</p><button type="button" id="agence-gate-ok" class="btn btn-wide">{txt.proBtn}&nbsp;→</button></div>
-      <div class="ag-carte"><p class="label">{txt.ownerTag}</p><p set:html={nb(txt.ownerText)} /><a href={getLocalizedPath('/contact', lang)} id="agence-gate-owner" class="btn btn-ghost btn-wide">{txt.ownerBtn}&nbsp;→</a></div>
+      <div class="ag-carte"><p class="label">{txt.ownerTag}</p><p set:html={nb(txt.ownerText)} /><a href={getLocalizedPath('/contact', lang)} id="agence-gate-owner" data-contact-open="devis" class="btn btn-ghost btn-wide">{txt.ownerBtn}&nbsp;→</a></div>
     </div>
     <p class="form-note">{txt.note}</p>
   </div>
