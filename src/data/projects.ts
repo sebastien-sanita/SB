@@ -63,8 +63,7 @@ export const projects: Project[] = [
       'Escalier en pierre naturelle rétroéclairé',
       'Terrasse panoramique avec cuisine extérieure',
     ],
-    coverImage: '/images/projets/villa-azur-11.jpeg',
-    carteImage: '/images/projets/villa-azur-shooting/villa-azur-shooting-57.jpg',  // la villa entière
+    coverImage: '/images/projets/villa-azur-shooting/villa-azur-shooting-57.jpg',  // 04/12 (Dino) : la villa entière, carte et ouverture de la fiche
     images: [
       // Ordre original 1-52 (équipe) + nouvelles photos LE RAYOL (53-68) regroupées par catégorie
       '/images/projets/villa-azur-1.jpeg',
@@ -139,8 +138,7 @@ export const projects: Project[] = [
       'Terrasses panoramiques en bois',
       'Larges baies vitrées ouvrant sur la végétation',
     ],
-    coverImage: '/images/projets/bormes-les-mimosas-1.jpg',
-    carteImage: '/images/projets/bormes-les-mimosas-7.jpg',  // 04/12 (Dino) : photo 6/19 de la galerie
+    coverImage: '/images/projets/bormes-les-mimosas-7.jpg',  // 04/12 (Dino) : photo 6/19 de l'ancienne galerie, carte et ouverture de la fiche
     images: [
       // Extérieur (vue drone cover en 1er)
       '/images/projets/bormes-les-mimosas-1.jpg',

@@ -50,7 +50,7 @@ const zoom = (s: string) => { const m = info(s); return m ? `${encodeURI(m.b)}-$
 const pays = (s: string) => { const m = info(s); return m ? m.w > m.h * 1.1 : true; };
 /* Galerie : la photo d'ouverture n'est pas répétée ; 1 grande (horizontale) puis une paire, en alternance */
 const source = project.slug === 'villa-azur'
-  ? Array.from({ length: 68 }, (_, i) => `/images/projets/villa-azur-shooting/villa-azur-shooting-${String(i + 1).padStart(2, '0')}.jpg`)
+  ? Array.from({ length: 68 }, (_, i) => `/images/projets/villa-azur-shooting/villa-azur-shooting-${String(i + 1).padStart(2, '0')}.jpg`).filter((s) => s !== project.coverImage)
   : project.images.filter((s) => s !== project.coverImage);
 const galerie: string[] = []; const reste = [...source];
 while (reste.length) {
