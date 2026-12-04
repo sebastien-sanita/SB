@@ -288,7 +288,6 @@ export const projects: Project[] = [
       // Avant rénovation
       '/images/projets/aiguebelle-25.jpeg',
       '/images/projets/aiguebelle-26.jpeg',
-      '/images/projets/aiguebelle-27.jpeg',
       '/images/projets/aiguebelle-28.jpeg',
     ],
     featured: true,

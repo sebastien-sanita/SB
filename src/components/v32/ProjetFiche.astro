@@ -113,7 +113,7 @@ const preload = preSrc ? { srcset: preSrc.l.map((l) => `${encodeURI(preSrc.b)}-$
         <div class="grid seq" data-reveal-group>
           {galerie.map((s, i) => (
             <figure class={grande(i) ? 'seul' : undefined} data-reveal>
-              <a class="zoomable" href={zoom(s)} data-lb aria-label={`${T.agrandir} : ${project.title} — Photo ${num(s)}`}>
+              <a class="zoomable" href={zoom(s)} data-lb aria-label={`${T.agrandir}${lang === 'fr' ? '\u00a0:' : ':'} ${project.title} — Photo ${num(s)}`}>
                 <Photo src={s} alt={`${project.title} — Photo ${num(s)}`} sizes={grande(i) ? '(min-width: 1440px) 1360px, 92vw' : '46vw'} />
                 <span class="zoom-hint" aria-hidden="true">+</span>
               </a>

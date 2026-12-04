@@ -3,18 +3,25 @@
 // (jamais dans les balises, attributs, <head>, <script>, <style>). Évite un « ? » ou un « : » seul en début de ligne.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const NB = ' ';
+// 04/12 (vérif Fable) : toutes langues — apostrophes typographiques, tiret cadratin jamais en début de ligne, majuscules des titres en casse de phrase.
+const CASSE = [['Nos Réalisations','Nos réalisations'],['Notre Méthode','Notre méthode'],['Climatisation Invisible','Climatisation invisible'],['Excellence Architecturale','Excellence architecturale'],['Performance Patrimoniale','Performance patrimoniale'],['Villas À ','Villas à '],['Our Projects','Our projects'],['Le Nostre Realizzazioni','Le nostre realizzazioni'],['Il Nostro Metodo','Il nostro metodo'],['Architectural Excellence','Architectural excellence'],['Eccellenza Architettonica','Eccellenza architettonica'],['Asset Performance','Asset performance'],['Écoute &amp; Analyse','Écoute &amp; analyse'],['Réalisation &amp; Raffinement','Réalisation &amp; raffinement'],['Valorisation &amp; Livraison','Valorisation &amp; livraison'],['Listen &amp; Analyse','Listen &amp; analyse'],['Build &amp; Refinement','Build &amp; refinement'],['Enhancement &amp; Delivery','Enhancement &amp; delivery'],['Ascolto &amp; Analisi','Ascolto &amp; analisi'],['Realizzazione &amp; Refinement','Realizzazione &amp; rifinitura'],['Valorizzazione &amp; Consegna','Valorizzazione &amp; consegna'],['Interior refinement','Rifinitura degli interni'],['il refinement interiore','la rifinitura degli interni'],['SBDesign Riviera','SB Design Riviera']];
+export function typoTous(t, lang) {
+  let r = t.replace(/(\p{L})'(\p{L})/gu, '$1’$2').replace(/ — /g, `${NB}— `);
+  for (const [a, b] of CASSE) if (lang !== 'it' && a.startsWith('Interior') || lang !== 'it' && a.startsWith('il refinement')) continue; else r = r.split(a).join(b);
+  return r;
+}
 export function typoTexte(t) { return t.replace(/(\S) ([:;?!»])/g, `$1${NB}$2`).replace(/« /g, `«${NB}`); }
-export function typoHtml(html) {
+export function typoHtml(html, lang = 'fr') {
   const i = html.indexOf('</head>'); if (i < 0) return html;
   const corps = html.slice(i).split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>)/);
-  return html.slice(0, i) + corps.map((p) => (p.startsWith('<') ? p : typoTexte(p))).join('');
+  return html.slice(0, i) + corps.map((p) => (p.startsWith('<') ? p : (lang === 'fr' ? typoTexte(typoTous(p, lang)) : typoTous(p, lang)))).join('');
 }
 export default function typoFr() {
   return { name: 'typo-fr', hooks: { 'astro:build:done': ({ dir }) => {
     const racine = fileURLToPath(dir); let n = 0;
     (function w(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name);
       if (f.isDirectory()) w(p); else if (f.name.endsWith('.html')) { const s = fs.readFileSync(p, 'utf8');
-        if (!/<html[^>]*lang="fr"/.test(s)) continue; const r = typoHtml(s); if (r !== s) { fs.writeFileSync(p, r); n++; } } } })(racine);
+        const lang = (s.match(/<html[^>]*lang="([a-z]+)/) || [])[1] || 'fr'; const r = typoHtml(s, lang); if (r !== s) { fs.writeFileSync(p, r); n++; } } } })(racine);
     console.log(`typo-fr : ponctuation française corrigée dans ${n} pages`);
   } } };
 }
