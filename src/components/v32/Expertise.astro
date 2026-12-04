@@ -35,8 +35,8 @@ const S: { id: string; n: 1 | 2 | 3; groupes: G[]; pano?: [string, string] }[] =
     ...(lang === 'fr' ? [{ label: 'Conception 3D', photos: [['/images/projets/la-croix-valmer-2.jpg', 'Rendu 3D villa contemporaine'], ['/images/projets/la-croix-valmer-6.jpg', 'Rendu 3D terrasse piscine'], ['/images/projets/la-croix-valmer-9.jpg', 'Insertion 3D projet']] as [string, string][] }] : []),
     { label: lang === 'fr' ? 'Projet Réalisé' : undefined, photos: [[I(3), 'Villa contemporaine Côte d\'Azur'], [I(5), 'Architecture résidentielle premium'], [I(7), 'Conception architecturale villa']] },
   ], pano: [I(32), PANO[0]] },
-  { id: 'design', n: 2, groupes: [{ photos: [[I(lang === 'fr' ? 62 : 35), 'Salon design villa Côte d\'Azur'], [I(37), 'Cuisine sur-mesure haut de gamme'], [I(49), 'Suite parentale luxe'], [I(22), 'Salle de bains d\'exception']] }], pano: [I(6), PANO[1]] },
-  { id: 'prestige', n: 3, groupes: [{ photos: [[I(9), 'Villa avec terrasse et piscine Côte d\'Azur'], [I(16), 'Villa moderne avec piscine'], [I(13), 'Résidence haut de gamme vue mer']] }] },
+  { id: 'design', n: 2, groupes: [{ photos: [[I(lang === 'fr' ? 62 : 35), 'Salon design villa Côte d\'Azur'], [I(37), ({ en: 'Bespoke high-end kitchen', it: 'Cucina su misura di alta gamma' } as Record<string,string>)[lang] ?? 'Cuisine sur-mesure haut de gamme'], [I(49), 'Suite parentale luxe'], [I(22), ({ en: 'Exceptional bathroom', it: 'Bagno d\'eccezione' } as Record<string,string>)[lang] ?? 'Salle de bains d\'exception']] }], pano: [I(6), PANO[1]] },
+  { id: 'prestige', n: 3, groupes: [{ photos: [[I(9), ({ en: "Villa with terrace and pool on the Côte d'Azur", it: 'Villa con terrazza e piscina in Costa Azzurra' } as Record<string,string>)[lang] ?? 'Villa avec terrasse et piscine Côte d\'Azur'], [I(16), ({ en: 'Modern villa with pool', it: 'Villa moderna con piscina' } as Record<string,string>)[lang] ?? 'Villa moderne avec piscine'], [I(13), 'Résidence haut de gamme vue mer']] }] },
 ];
 const k = (n: number, s: string) => t(p, `s${n}${s}` as any, lang);
 ---

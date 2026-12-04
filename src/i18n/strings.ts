@@ -568,9 +568,9 @@ const strings = {
     labelAddress: { fr: 'Adresse', en: 'Address', it: 'Indirizzo' },
     labelHours: { fr: 'Horaires', en: 'Hours', it: 'Orari' },
     hours: {
-      fr: 'Lundi — Samedi : 10h — 12h / 14h — 18h30\nDimanche : fermé',
-      en: 'Monday — Saturday: 10am — 12pm / 2pm — 6:30pm\nSunday: closed',
-      it: 'Lunedì — Sabato: 10 — 12 / 14 — 18:30\nDomenica: chiuso',
+      fr: 'Lundi – samedi : 10 h – 12 h / 14 h – 18 h 30\nDimanche : fermé',
+      en: 'Monday – Saturday: 10am – 12pm / 2pm – 6:30pm\nSunday: closed',
+      it: 'Lunedì – sabato: 10–12 / 14–18:30\nDomenica: chiuso',
     },
     followUs: { fr: 'Suivez-nous', en: 'Follow Us', it: 'Seguiteci' },
     formSuccess: {

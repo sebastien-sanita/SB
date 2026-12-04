@@ -12,7 +12,7 @@ const V = {
   rdv: { fr: 'Prendre rendez-vous', en: 'Book a consultation', it: 'Prenota un appuntamento' },
   contact: { fr: 'Contact', en: 'Contact', it: 'Contatti' },
   appeler: { fr: 'Appeler', en: 'Call', it: 'Chiama' },
-  hoursShort: { fr: 'Lundi — Samedi : 10h — 12h / 14h — 18h30', en: 'Monday — Saturday: 10am — 12pm / 2pm — 6:30pm', it: 'Lunedì — Sabato: 10 — 12 / 14 — 18:30' },
+  hoursShort: { fr: 'Lundi – samedi : 10 h – 12 h / 14 h – 18 h 30', en: 'Monday – Saturday: 10am – 12pm / 2pm – 6:30pm', it: 'Lunedì – sabato: 10–12 / 14–18:30' },
   actions: { fr: 'Actions rapides', en: 'Quick actions', it: 'Azioni rapide' },
   fLang: { fr: 'Langue', en: 'Language', it: 'Lingua' },
   fLegal: { fr: 'Liens légaux', en: 'Legal links', it: 'Link legali' },
