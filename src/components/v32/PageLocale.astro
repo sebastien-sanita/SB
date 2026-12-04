@@ -22,7 +22,7 @@ interface Props {
 }
 const { lang, tete, sections, fin } = Astro.props;
 const L = (p: string) => (p.startsWith('/') ? getLocalizedPath(p, lang) : p);
-const NB = ' ';
+const NB = '\u00a0';
 const nb = (s: string) => s.replace(/ ([:;!?»])/g, lang === 'fr' ? `${NB}$1` : ' $1').replace(/« /g, `«${NB}`).replace(/(\d) (m²)/g, `$1${NB}$2`);
 const pad = (n: number) => String(n + 1).padStart(2, '0');
 const FLECHE = '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M3.5 12h16.5M15.5 7.5 20 12l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';

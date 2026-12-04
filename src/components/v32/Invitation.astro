@@ -3,7 +3,7 @@
 import type { Locale } from '@i18n/languages';
 interface Props { lang: Locale; titre: string; texte?: string; fond?: string; id?: string }
 const { lang, titre, texte, fond = '', id = 't-fin' } = Astro.props;
-const NB = ' ';
+const NB = '\u00a0';
 const T = {
   fr: { projet: 'Votre projet', ecrire: 'Écrire', rdv: 'Prendre rendez-vous', rdvTxt: 'Une consultation personnalisée et sans engagement', decrire: 'Décrire mon projet', appeler: 'Appeler', heures: `Lundi — Samedi${NB}: 10h — 12h / 14h — 18h30`, mail: 'E-mail', mailTxt: 'Chaque projet commence par une conversation.', mailGo: 'Écrire un e-mail', alt: 'Chambre de la Villa Azur : lit en bois, coussins terre cuite et baie vitrée sur la mer' },
   en: { projet: 'Your project', ecrire: 'Write', rdv: 'Book a consultation', rdvTxt: 'A personalised, no-obligation consultation', decrire: 'Describe my project', appeler: 'Call', heures: 'Monday — Saturday: 10am — 12pm / 2pm — 6:30pm', mail: 'Email', mailTxt: 'Every project begins with a conversation.', mailGo: 'Send an email', alt: 'Villa Azur bedroom: wooden bed, terracotta cushions and a picture window onto the sea' },

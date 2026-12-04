@@ -9,9 +9,9 @@ const { lang, fil, label, h1, sous, photo, alt = '', vt } = Astro.props;
 <section class="section liste-tete page-tete">
   <div class="wrap">
     <Ariane lang={lang} fil={fil} />
-    {label && <p class="label tete-label" set:html={label} />}
+    {label && <p class="label tete-label filet" set:html={label} />}
     <div class="sec-tete">
-      <h1 class="filet h-liste" set:html={h1} />
+      <h1 class:list={[{ filet: !label }, 'h-liste']} set:html={h1} />
       {sous && <p class="sec-aside" set:html={sous} />}
     </div>
   </div>

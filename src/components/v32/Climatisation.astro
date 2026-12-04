@@ -19,7 +19,7 @@ interface Props { lang: ClimLang }
 const lang = Astro.props.lang as Locale;
 const c = climContentByLang[Astro.props.lang];
 const heroImage = '/images/projets/villa-azur-62.jpeg';
-const NB = ' ';
+const NB = '\u00a0';
 const nb = (s: string) => (lang === 'fr' ? s.replace(/ ([:;!?])/g, `${NB}$1`) : s);
 const climCommunes = [
   ['/architecte-interieur-le-lavandou', 'Le Lavandou'],
@@ -94,7 +94,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
       <div class="faq" data-reveal>
         {c.faq.items.map((f) => <details><summary><h3 set:html={nb(f.q)} /></summary><div class="faq-rep prose"><p set:html={nb(f.a)} /></div></details>)}
         <p class="muted clim-communes">
-          {climCommunesLabel[Astro.props.lang]}{lang === 'fr' ? ' :' : ':'}{' '}
+          {climCommunesLabel[Astro.props.lang]}{lang === 'fr' ? '\u00a0:' : ':'}{' '}
           {climCommunes.map(([path, name], i) => <><a href={getLocalizedPath(path, lang)}>{name}</a>{i < climCommunes.length - 1 ? ' · ' : '.'}</>)}
         </p>
       </div>

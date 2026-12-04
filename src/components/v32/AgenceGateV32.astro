@@ -12,7 +12,7 @@ const txt = {
   en: { kicker: 'Professional area', title: 'For real estate agencies', proTag: 'Estate agency', proText: 'Submit a property to enhance and receive our inspection report.', proBtn: 'Professional access', ownerTag: 'Owner', ownerText: 'Selling, buying or renovating a villa? Let’s talk about your project.', ownerBtn: 'Private client access', note: 'Access reserved for licensed estate agents (French carte T).' },
   it: { kicker: 'Area professionisti', title: 'Riservato alle agenzie immobiliari', proTag: 'Agenzia immobiliare', proText: 'Sottoponeteci un immobile da valorizzare e ricevete il nostro dossier di ispezione.', proBtn: 'Accesso professionisti', ownerTag: 'Proprietario', ownerText: 'Vendete, acquistate o ristrutturate una villa? Parliamo del vostro progetto.', ownerBtn: 'Accesso privati', note: 'Accesso riservato agli agenti immobiliari abilitati (carte T francese).' },
 }[lang];
-const nb = (s: string) => (lang === 'fr' ? s.replace(/ \?/g, ' ?') : s);
+const nb = (s: string) => (lang === 'fr' ? s.replace(/ \?/g, '\u00a0?') : s);
 ---
 <div id="agence-gate" role="dialog" aria-modal="true" aria-labelledby="agence-gate-title" class="agence-gate hidden">
   <div class="ag-boite">

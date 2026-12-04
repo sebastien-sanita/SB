@@ -12,7 +12,7 @@ import { climPaths, type ClimLang } from '@/data/climatisation-villa';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const L = (p: string) => getLocalizedPath(p, lang);
-const NB = ' ';
+const NB = '\u00a0';
 
 /* Photos (public/images/v32, variantes AVIF + WebP de la maquette) : nom, largeurs, w, h, alt FR / EN / IT */
 const PH = {

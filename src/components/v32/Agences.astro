@@ -15,7 +15,7 @@ interface Props { lang: AgencesLang }
 const { lang } = Astro.props;
 const c = agencesContent[lang];
 const heroImage = '/images/projets/aiguebelle-6.jpeg';
-const NB = ' ';
+const NB = '\u00a0';
 const nb = (s: string) => (lang === 'fr' ? s.replace(/ ([:;!?»])/g, `${NB}$1`).replace(/« /g, `«${NB}`).replace(/(\d) h\b/g, `$1${NB}h`) : s);
 const pad = (i: number) => String(i + 1).padStart(2, '0');
 ---

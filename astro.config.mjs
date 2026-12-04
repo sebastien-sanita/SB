@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import typoFr from './integrations/typo-fr.mjs';
 import { readFileSync } from 'node:fs';
 
 // Pages en attente de validation client (src/data/publication.json) : hors sitemap tant que non publiées.
@@ -18,6 +19,7 @@ export default defineConfig({
     },
   },
   integrations: [
+    typoFr(),
     sitemap({
       // Pages de remerciement de formulaire (noindex) : hors sitemap.
       filter: (page) =>

@@ -22,7 +22,7 @@ const { lang } = Astro.props;
 const project = localizeProject(Astro.props.project, lang);
 const d = 'projetDetail' as const;
 const L = (p: string) => getLocalizedPath(p, lang);
-const NB = ' ';
+const NB = '\u00a0';
 const categoryLabels: Record<string, string> = { appartement: t(d, 'catAppartement', lang), residence: t(d, 'catResidence', lang), maison: t(d, 'catMaison', lang), 'salle-de-bains': t(d, 'catSalleDeBains', lang) };
 const styleLabels: Record<string, string> = { moderne: t(d, 'styleModerne', lang), classique: t(d, 'styleClassique', lang), contemporain: t(d, 'styleContemporain', lang) };
 const related = [

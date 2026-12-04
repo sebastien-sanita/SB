@@ -41,7 +41,7 @@ const A = {
             <div><dt><h3 class="label">{k('labelAddress')}</h3></dt><dd><address>8 rue Pierre et Marie Curie<br />69680 Chassieu, France</address></dd></div>
             <div><dt><h3 class="label">{k('labelPhone')}</h3></dt><dd><a data-suivi="click_tel" href="tel:+33609459245">06 09 45 92 45</a><br /><a data-suivi="click_tel" href="tel:+33699142214">06 99 14 22 14</a></dd></div>
             <div><dt><h3 class="label">{k('labelEmail')}</h3></dt><dd><a data-suivi="click_email" href="mailto:info@sbdesign.fr">info@sbdesign.fr</a></dd></div>
-            <div><dt><h3 class="label">{k('labelHours')}</h3></dt><dd set:html={k('hours').replace('\n', '<br />')} /></div>
+            <div><dt><h3 class="label">{k('labelHours')}</h3></dt><dd set:html={k('hours').replace(/ ([:;?!»])/g, '\u00a0$1').replace('\n', '<br />')} /></div>
             <div><dt><h3 class="label">{k('followUs')}</h3></dt><dd><a href="https://www.instagram.com/sbdesignriviera/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.linkedin.com/company/sbdesignriviera/" target="_blank" rel="noopener noreferrer">LinkedIn</a></dd></div>
           </dl>
         </div>

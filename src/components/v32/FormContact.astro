@@ -32,6 +32,7 @@ const TX = {
     ok: 'Ecco come si svolge un progetto:', urgence: 'Una domanda?', fermer: 'Chiudi' },
 }[lang];
 const P = page ? 'p-' : '';
+const nb = (x: string) => (lang === 'fr' ? x.replace(/ ([:;?!»])/g, '\u00a0$1') : x);  // ponctuation française : insécable
 const tel = '+33&nbsp;6&nbsp;09&nbsp;45&nbsp;92&nbsp;45';
 const [okT, okS = ''] = t(p, 'formSuccess', lang).split(' — ');
 const okSuite = okS.charAt(0).toUpperCase() + okS.slice(1).replace(/\.$/, '');
@@ -40,7 +41,7 @@ const etapes = [1, 2, 3, 4].map((n) => ({ t: t('processus', `step${n}Title` as a
 <div class="contact-body contact-grille" data-step="form">
   <div class="contact-form">
     <h2 id={page ? 't-form' : 'contact-titre'} class="contact-h">{titre ?? TX.titre}</h2>
-    <p class="contact-intro">{t(p, 'heroSubtitle', lang)}</p>
+    <p class="contact-intro">{nb(t(p, 'heroSubtitle', lang))}</p>
     <div class="contact-direct">
       <a data-suivi="click_tel" href="tel:+33609459245"><span class="t-label">{TX.appeler}</span><Fragment set:html={tel} /></a>
       <a data-suivi="click_email" href="mailto:info@sbdesign.fr"><span class="t-label">{TX.ecrire}</span>info@sbdesign.fr</a>
@@ -51,38 +52,38 @@ const etapes = [1, 2, 3, 4].map((n) => ({ t: t('processus', `step${n}Title` as a
       <input type="hidden" name="marque" value="SB Design" />
       <input type="hidden" name="source_lead" value={sourceLead} />
       <input type="hidden" name="pipeline" value="SB Design" />
-      <p hidden aria-hidden="true"><label>{TX.pasRemplir} <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+      <p hidden aria-hidden="true"><label>{nb(TX.pasRemplir)} <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
       <TrackingFields />
       <div class="cbloc">
         <p class="cform-titre t-label">{TX.coord}</p>
         <div class="field-duo">
-          <div class="field"><label for={P + 'f-lastname'}>{t(p, 'labelLastname', lang)}</label><input id={P + 'f-lastname'} name="lastname" autocomplete="family-name" required placeholder={t(p, 'placeholderLastname', lang)}></div>
-          <div class="field"><label for={P + 'f-firstname'}>{t(p, 'labelFirstname', lang)}</label><input id={P + 'f-firstname'} name="firstname" autocomplete="given-name" required placeholder={t(p, 'placeholderFirstname', lang)}></div>
+          <div class="field"><label for={P + 'f-lastname'}>{nb(t(p, 'labelLastname', lang))}</label><input id={P + 'f-lastname'} name="lastname" autocomplete="family-name" required placeholder={nb(t(p, 'placeholderLastname', lang))}></div>
+          <div class="field"><label for={P + 'f-firstname'}>{nb(t(p, 'labelFirstname', lang))}</label><input id={P + 'f-firstname'} name="firstname" autocomplete="given-name" required placeholder={nb(t(p, 'placeholderFirstname', lang))}></div>
         </div>
         <div class="field-duo">
-          <div class="field"><label for={P + 'f-phone'}>{t(p, 'labelPhone', lang)}</label><input id={P + 'f-phone'} name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder={t(p, 'placeholderPhone', lang)}></div>
-          <div class="field"><label for={P + 'f-email'}>{t(p, 'labelEmail', lang)}</label><input id={P + 'f-email'} name="email" type="email" autocomplete="email" required placeholder={t(p, 'placeholderEmail', lang)}></div>
+          <div class="field"><label for={P + 'f-phone'}>{nb(t(p, 'labelPhone', lang))}</label><input id={P + 'f-phone'} name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder={nb(t(p, 'placeholderPhone', lang))}></div>
+          <div class="field"><label for={P + 'f-email'}>{nb(t(p, 'labelEmail', lang))}</label><input id={P + 'f-email'} name="email" type="email" autocomplete="email" required placeholder={nb(t(p, 'placeholderEmail', lang))}></div>
         </div>
       </div>
       <div class="cbloc">
         <p class="cform-titre t-label">{TX.projet}</p>
-        <div class="field"><label for={P + 'f-nature'}>{t(p, 'labelNatureTravaux', lang)}</label>
-          <select id={P + 'f-nature'} name="nature_travaux" required data-err={TX.eNature}><option value="">{t(p, 'selectDefault', lang)}</option>{opts('optionsNatureTravaux').map((o) => <option value={o.value}>{o.label}</option>)}</select></div>
+        <div class="field"><label for={P + 'f-nature'}>{nb(t(p, 'labelNatureTravaux', lang))}</label>
+          <select id={P + 'f-nature'} name="nature_travaux" required data-err={TX.eNature}><option value="">{nb(t(p, 'selectDefault', lang))}</option>{opts('optionsNatureTravaux').map((o) => <option value={o.value}>{o.label}</option>)}</select></div>
         <div class="field-duo">
-          <div class="field"><label for={P + 'f-statut'}>{t(p, 'labelStatut', lang)}</label>
-            <select id={P + 'f-statut'} name="statut_propriete" required><option value="">{t(p, 'selectDefault', lang)}</option>{opts('optionsStatut').map((o) => <option value={o.value}>{o.label}</option>)}</select></div>
-          <div class="field"><label for={P + 'f-budget'}>{t(p, 'labelBudget', lang)}</label>
-            <select id={P + 'f-budget'} name="budget_travaux" required data-err={TX.eBudget}><option value="">{t(p, 'selectDefault', lang)}</option>{opts('optionsBudget').map((o) => <option value={o.value}>{o.label}</option>)}</select></div>
+          <div class="field"><label for={P + 'f-statut'}>{nb(t(p, 'labelStatut', lang))}</label>
+            <select id={P + 'f-statut'} name="statut_propriete" required><option value="">{nb(t(p, 'selectDefault', lang))}</option>{opts('optionsStatut').map((o) => <option value={o.value}>{o.label}</option>)}</select></div>
+          <div class="field"><label for={P + 'f-budget'}>{nb(t(p, 'labelBudget', lang))}</label>
+            <select id={P + 'f-budget'} name="budget_travaux" required data-err={TX.eBudget}><option value="">{nb(t(p, 'selectDefault', lang))}</option>{opts('optionsBudget').map((o) => <option value={o.value}>{o.label}</option>)}</select></div>
         </div>
         <div class="field-duo">
-          <div class="field"><label for={P + 'f-cp'}>{t(p, 'labelCodePostal', lang)}</label><input id={P + 'f-cp'} name="code_postal" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" title={t(p, 'titleCodePostal', lang)} placeholder={t(p, 'placeholderCodePostal', lang)} data-err={TX.eCp}></div>
-          <div class="field"><label for={P + 'f-echeance'}>{t(p, 'labelEcheance', lang)}</label>
-            <select id={P + 'f-echeance'} name="echeance" required><option value="">{t(p, 'selectDefault', lang)}</option>{opts('optionsEcheance').map((o) => <option value={o.value}>{o.label}</option>)}</select></div>
+          <div class="field"><label for={P + 'f-cp'}>{nb(t(p, 'labelCodePostal', lang))}</label><input id={P + 'f-cp'} name="code_postal" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" title={nb(t(p, 'titleCodePostal', lang))} placeholder={nb(t(p, 'placeholderCodePostal', lang))} data-err={TX.eCp}></div>
+          <div class="field"><label for={P + 'f-echeance'}>{nb(t(p, 'labelEcheance', lang))}</label>
+            <select id={P + 'f-echeance'} name="echeance" required><option value="">{nb(t(p, 'selectDefault', lang))}</option>{opts('optionsEcheance').map((o) => <option value={o.value}>{o.label}</option>)}</select></div>
         </div>
-        <div class="field"><label for={P + 'f-msg'}>{t(p, 'labelMessage', lang)}</label><textarea id={P + 'f-msg'} name="message" rows="4" required placeholder={t(p, 'placeholderMessage', lang)}></textarea></div>
+        <div class="field"><label for={P + 'f-msg'}>{nb(t(p, 'labelMessage', lang))}</label><textarea id={P + 'f-msg'} name="message" rows="4" required placeholder={nb(t(p, 'placeholderMessage', lang))}></textarea></div>
       </div>
       <p class="form-error" role="alert" hidden></p>
-      <button class="btn btn-wide" type="submit">{t(p, 'submitBtn', lang)} <span class="arr" aria-hidden="true">→</span></button>
+      <button class="btn btn-wide" type="submit">{nb(t(p, 'submitBtn', lang))} <span class="arr" aria-hidden="true">→</span></button>
       <p class="form-note">{TX.note}</p>
     </form>
   </div>
@@ -90,17 +91,17 @@ const etapes = [1, 2, 3, 4].map((n) => ({ t: t('processus', `step${n}Title` as a
     <h3 id={P + 'contact-infos-titre'} class="t-label">{TX.infos}</h3>
     <dl class="infos-lignes empile">
       <div><dt>{TX.zone}</dt><dd>{t('common', 'location', lang)}</dd></div>
-      <div><dt>{t(p, 'labelHours', lang)}</dt><dd set:html={t(p, 'hours', lang).split('\n')[0].replace(' : ', '<br>').replace(': ', '<br>')} /></div>
-      <div><dt>{t(p, 'labelPhone', lang)}</dt><dd><a data-suivi="click_tel" href="tel:+33609459245" set:html={tel} /></dd></div>
-      <div><dt>{t(p, 'labelEmail', lang)}</dt><dd><a data-suivi="click_email" href="mailto:info@sbdesign.fr">info@sbdesign.fr</a></dd></div>
+      <div><dt>{nb(t(p, 'labelHours', lang))}</dt><dd set:html={nb(t(p, 'hours', lang)).split('\n')[0].replace(' : ', '<br>').replace(': ', '<br>')} /></div>
+      <div><dt>{nb(t(p, 'labelPhone', lang))}</dt><dd><a data-suivi="click_tel" href="tel:+33609459245" set:html={tel} /></dd></div>
+      <div><dt>{nb(t(p, 'labelEmail', lang))}</dt><dd><a data-suivi="click_email" href="mailto:info@sbdesign.fr">info@sbdesign.fr</a></dd></div>
     </dl>
   </aside>
 </div>
 <div class="contact-body contact-ok" data-step="ok" hidden tabindex="-1">
   <p class="ok-mark" aria-hidden="true">✓</p>
   <h2 class="contact-h">{okT}.</h2>
-  <p class="ok-lead" data-ok="devis">{okSuite}. {TX.ok}</p>
+  <p class="ok-lead" data-ok="devis">{okSuite}. {nb(TX.ok)}</p>
   <ol class="ok-steps">{etapes.map((e) => <li><b>{e.t}</b> — {e.d}</li>)}</ol>
-  <p class="ok-call">{TX.urgence} <a data-suivi="click_tel" href="tel:+33609459245" set:html={tel} /></p>
+  <p class="ok-call">{nb(TX.urgence)} <a data-suivi="click_tel" href="tel:+33609459245" set:html={tel} /></p>
   {!page && <button class="btn" type="button" data-contact-close>{TX.fermer}</button>}
 </div>
