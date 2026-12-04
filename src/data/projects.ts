@@ -17,6 +17,8 @@ export interface Project {
   materials: string[];
   highlights: string[];
   coverImage: string;
+  /** Photo des cartes projets (listes, « Autres réalisations ») si différente de la photo d'ouverture — 04/12 (Dino) */
+  carteImage?: string;
   images: string[];
   featured: boolean;
 }
@@ -62,6 +64,7 @@ export const projects: Project[] = [
       'Terrasse panoramique avec cuisine extérieure',
     ],
     coverImage: '/images/projets/villa-azur-11.jpeg',
+    carteImage: '/images/projets/villa-azur-shooting/villa-azur-shooting-57.jpg',  // la villa entière
     images: [
       // Ordre original 1-52 (équipe) + nouvelles photos LE RAYOL (53-68) regroupées par catégorie
       '/images/projets/villa-azur-1.jpeg',

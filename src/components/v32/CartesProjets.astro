@@ -19,7 +19,7 @@ const liste = cartes.map((c) => ({ ...c, p: projects.find((p) => p.slug === c.sl
     return (
       <article class="real pa-card" data-filtres={filtres ? p!.type : undefined} data-reveal>
         <a class="real-lien pa-lien" href={getLocalizedPath(`/projets/${p!.slug}/`, lang)}>
-          <div class="media r-4-3" style={`view-transition-name: photo-${p!.slug}; view-transition-class: photo-projet`}><Photo src={p!.coverImage} alt={alt} sizes="(min-width: 900px) 46vw, 92vw" eager={i < eager} /><Fragment set:html={rond} /></div>
+          <div class="media r-4-3" style={`view-transition-name: photo-${p!.slug}; view-transition-class: photo-projet`}><Photo src={p!.carteImage ?? p!.coverImage} alt={alt} sizes="(min-width: 900px) 46vw, 92vw" eager={i < eager} /><Fragment set:html={rond} /></div>
           <div class="pa-corps">
             <div class="real-tete"><h3 class="real-titre">{p!.title}</h3><p class="real-meta label" set:html={`${p!.surface}${NB}m²<span aria-hidden="true">${NB}· </span>${p!.location}<span aria-hidden="true">${NB}· </span>${TYPE[p!.type]}`} /></div>
             {texte && <p class="real-txt">{lp.description.split(/(?<=\.)\s/)[0]}</p>}
