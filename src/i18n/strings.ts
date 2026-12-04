@@ -10,7 +10,7 @@ const strings = {
     projets:    { fr: 'Projets',    en: 'Projects',   it: 'Progetti' },
     studio:     { fr: 'Expertise',   en: 'Expertise',  it: 'Competenze' },
     processus:  { fr: 'À propos',   en: 'About',      it: 'Chi Siamo' },
-    agence:     { fr: 'L\'Agence',   en: 'The Studio',  it: 'L\'Agenzia' },
+    agence:     { fr: 'Bureau d’études',   en: 'Design office',  it: 'Studio di progettazione' },  // 04/12 (Dino) : « Bureau d’études » au lieu de « L’Agence »
     contact:    { fr: 'Contact',    en: 'Contact',    it: 'Contatti' },
     accueil:    { fr: 'Accueil',    en: 'Home',       it: 'Home' },
     rdv:        { fr: 'Rendez-vous', en: 'Book a Call', it: 'Appuntamento' },
@@ -188,25 +188,6 @@ const strings = {
     fp3Tag: { fr: 'Rénovation', en: 'Renovation', it: 'Ristrutturazione' },
   },
 
-  // ── Section 03 — Portfolio ──────────────────────────────
-  portfolio: {
-    number:   { fr: '03 — Nos Réalisations', en: '03 — Our Projects', it: '03 — Le Nostre Realizzazioni' },
-    title1:   { fr: 'Nos', en: 'Our', it: 'Le Nostre' },
-    morphWords: {
-      fr: ['Réalisations', 'Projets', 'Créations'],
-      en: ['Projects', 'Works', 'Creations'],
-      it: ['Realizzazioni', 'Progetti', 'Creazioni'],
-    },
-    subtitle: {
-      fr: 'Découvrez une sélection de nos projets les plus emblématiques',
-      en: 'Discover a selection of our most iconic projects',
-      it: 'Scoprite una selezione dei nostri progetti più iconici',
-    },
-    cta: { fr: 'Voir tous nos projets', en: 'View All Projects', it: 'Vedi Tutti i Progetti' },
-    catRenovation:   { fr: 'Rénovation',   en: 'Renovation',   it: 'Ristrutturazione' },
-    catConstruction: { fr: 'Construction', en: 'Construction', it: 'Costruzione' },
-    catAmenagement:  { fr: 'Aménagement', en: 'Interior Design', it: 'Arredamento' },
-  },
 
   // ── Section 04 — Processus ──────────────────────────────
   processus: {
@@ -248,21 +229,6 @@ const strings = {
     },
   },
 
-  // ── Section 05 — Chiffres ───────────────────────────────
-  stats: {
-    number: { fr: '05 — En Chiffres', en: '05 — Key Figures', it: '05 — In Cifre' },
-    title:  { fr: 'En', en: 'Key', it: 'In' },
-    morphWords: {
-      fr: ['chiffres', 'bref', 'résumé'],
-      en: ['figures', 'brief', 'numbers'],
-      it: ['cifre', 'breve', 'numeri'],
-    },
-    stat1Label:    { fr: "Années d'expérience", en: 'Years of Experience', it: 'Anni di Esperienza' },
-    stat2Label:    { fr: 'Projets livrés', en: 'Projects Delivered', it: 'Progetti Consegnati' },
-    stat3Label:    { fr: 'Clients satisfaits', en: 'Client Satisfaction', it: 'Clienti Soddisfatti' },
-    stat4Label:    { fr: 'Valorisation moyenne*', en: 'Average Enhancement*', it: 'Valorizzazione Media*' },
-    stat4Sublabel: { fr: '*des biens rénovés vs état initial', en: '*of renovated properties vs initial state', it: '*dei beni ristrutturati vs stato iniziale' },
-  },
 
   // ── Section 06 — Pour Qui ───────────────────────────────
   pourQui: {

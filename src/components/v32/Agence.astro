@@ -7,6 +7,7 @@
 import V32 from '@layouts/V32.astro';
 import PageTete from './PageTete.astro';
 import Photo from './Photo.astro';
+import { rangs } from './rangs';
 import Invitation from './Invitation.astro';
 import { t, tArray } from '@i18n/index';
 import type { Locale } from '@i18n/languages';
@@ -48,8 +49,8 @@ const S: Sec[] = [
             </div>
           </div>
           {s.photos && (
-            <ul class:list={['grid ex-photos', `ex-${s.photos.length}`]} data-reveal-group>
-              {s.photos.map((n) => <li class="media r-4-3" data-reveal><Photo src={I(n)} alt={A[n]} sizes="(min-width: 1100px) 1040px, 92vw" /></li>)}
+            <ul class="ex-photos rang-auto" data-reveal-group>
+              {(() => { const R = rangs(s.photos.map((n) => I(n))); return s.photos.map((n, j) => <li class:list={['media ra', { 'ra-seul': R[j].seul }]} style={R[j].style} data-reveal><Photo src={I(n)} alt={A[n]} sizes={R[j].seul ? '(min-width: 1100px) 1040px, 92vw' : '(min-width: 1100px) 520px, 46vw'} /></li>); })()}
             </ul>
           )}
         </div>

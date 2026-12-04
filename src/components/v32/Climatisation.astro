@@ -9,6 +9,7 @@
 import V32 from '@layouts/V32.astro';
 import PageTete from './PageTete.astro';
 import Photo from './Photo.astro';
+import { rangs } from './rangs';
 import TrackingFields from '@components/TrackingFields.astro';
 import type { Locale } from '@i18n/languages';
 import { getLocalizedPath } from '@i18n/index';
@@ -77,13 +78,13 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
         <h2 class="filet" id="t-chantiers" data-reveal>{c.chantiers.title1} {c.chantiers.title2}</h2>
         <p class="sec-aside" data-reveal set:html={nb(c.chantiers.intro)} />
       </div>
-      <div class="grid ex-photos ex-2 clim-chantiers" data-reveal-group>
-        {c.chantiers.items.map((x) => (
-          <figure data-reveal>
-            <div class="media r-4-3"><Photo src={x.src} alt={x.alt} sizes="(min-width: 900px) 46vw, 92vw" /></div>
+      <div class="ex-photos rang-auto clim-chantiers" data-reveal-group>
+        {c.chantiers.items.map((x, j, t) => { const R = rangs(t.map((y) => y.src)); return (
+          <figure class:list={['ra', { 'ra-seul': R[j].seul }]} style={R[j].style} data-reveal>
+            <div class="media"><Photo src={x.src} alt={x.alt} sizes="(min-width: 900px) 46vw, 92vw" /></div>
             <figcaption><span class="label">{x.tag}</span> <span set:html={nb(x.caption)} /></figcaption>
           </figure>
-        ))}
+        ); })}
       </div>
     </div>
   </section>

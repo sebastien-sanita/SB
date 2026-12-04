@@ -12,7 +12,7 @@ export const breadcrumbLabels: Record<string, Record<Locale, string>> = {
   expertise: { fr: 'Expertise', en: 'Expertise', it: 'Competenze' },
   contact: { fr: 'Contact', en: 'Contact', it: 'Contatto' },
   'a-propos': { fr: 'À propos', en: 'About', it: 'Chi siamo' },
-  agence: { fr: 'Agence', en: 'Agency', it: 'Agenzia' },
+  agence: { fr: 'Bureau d’études', en: 'Design office', it: 'Studio di progettazione' },
   'partenaires-agences-var': { fr: 'Partenaires agences', en: 'Estate agent partners', it: 'Partner agenzie' },
   'real-estate-agents': { fr: 'Partenaires agences', en: 'Estate agent partners', it: 'Partner agenzie' },
   'climatisation-villa-var': { fr: 'Climatisation invisible', en: 'Invisible air conditioning', it: 'Climatizzazione invisibile' },

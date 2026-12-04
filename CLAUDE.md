@@ -68,7 +68,7 @@ Configured in `tsconfig.json`:
 
 ## Technique (précisions)
 - Hébergement : Netlify, géré par Sébastien (`netlify.toml`, Netlify Forms).
-- Optimisation des images : `npm run images` (`scripts/optimize-images.mjs`). Le site est très visuel : surveiller le poids des galeries.
+- Optimisation des images : variantes AVIF/WebP produites par `refonte/outils/variantes-photos.mjs` (src/data/photos.json), refonte du 04/12.
 
 ## SEO — règles
 - Les pages `architecte-interieur-<commune>` existent déjà : chacune doit rester **réellement différente** (projets, contexte local, architecture typique). Pas de copier-coller avec seul le nom de commune changé.

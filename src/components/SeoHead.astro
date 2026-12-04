@@ -7,7 +7,6 @@
  */
 import { getLangFromUrl, getHreflangAlternates, getBasePathname, getLocalizedPath } from '@i18n/utils';
 import type { Locale } from '@i18n/languages';
-import imageManifest from '@/data/image-manifest.json';
 import { filAriane } from '@/utils/fil-ariane';
 
 interface Props {
@@ -16,7 +15,6 @@ interface Props {
   ogImage?: string;
   lang?: Locale;
   /** Image LCP (hero) à précharger en WebP responsive. */
-  preloadImage?: string;
   /** Schema.org JSON-LD additionnel propre à la page (objet ou tableau). */
   schema?: Record<string, unknown> | Record<string, unknown>[];
   /**
@@ -40,7 +38,6 @@ const {
   title,
   description = defaultDescriptions[currentLang],
   ogImage,
-  preloadImage,
   schema,
   alternates,
   noindex = false,
@@ -48,17 +45,6 @@ const {
 
 // Schema.org propre à la page → normalisé en tableau
 const pageSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
-
-// Preload responsive WebP de l'image LCP (hero) si la page en fournit une
-type ImgEntry = { w: number; h: number; widths: number[] };
-let preloadSrcset: string | null = null;
-if (preloadImage) {
-  const e = (imageManifest as Record<string, ImgEntry>)[preloadImage];
-  if (e) {
-    const base = preloadImage.slice(0, preloadImage.lastIndexOf('.'));
-    preloadSrcset = e.widths.map((w) => `${base}-${w}.webp ${w}w`).join(', ');
-  }
-}
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const hreflangAlternates = alternates
@@ -83,18 +69,6 @@ const gtm = process.env.SB_LOCAL !== '1';
     <link rel="icon" type="image/png" sizes="192x192" href="/images/SB-icone-192x192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/images/SB-icone-180x180.png" />
     <meta name="generator" content={Astro.generator} />
-
-    {/* Preload de l'image LCP (hero) — WebP responsive */}
-    {preloadSrcset && (
-      <link
-        rel="preload"
-        as="image"
-        type="image/webp"
-        imagesrcset={preloadSrcset}
-        imagesizes="100vw"
-        fetchpriority="high"
-      />
-    )}
 
     <!-- Tracking capture — runs BEFORE GTM so dataLayer is pre-populated -->
     <script is:inline>

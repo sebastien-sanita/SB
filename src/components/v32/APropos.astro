@@ -6,6 +6,7 @@
 import V32 from '@layouts/V32.astro';
 import PageTete from './PageTete.astro';
 import Photo from './Photo.astro';
+import { rangs } from './rangs';
 import Invitation from './Invitation.astro';
 import { t, tArray } from '@i18n/index';
 import type { Locale } from '@i18n/languages';
@@ -45,8 +46,8 @@ const A = {
       <ol class="grid blocs etapes" data-reveal-group>
         {[1, 2, 3, 4].map((i) => <li data-reveal><span class="t-num">{`0${i}`}</span><h3>{k(`value${i}Title`)}</h3><p>{k(`value${i}Desc`)}</p></li>)}
       </ol>
-      <ul class="grid ex-photos ex-2" data-reveal-group>
-        {[2, 49].map((n) => <li class="media r-4-3" data-reveal><Photo src={I(n)} alt={A[n]} sizes="(min-width: 1100px) 1040px, 92vw" /></li>)}
+      <ul class="ex-photos rang-auto" data-reveal-group>
+        {(() => { const R = rangs([2, 49].map((n) => I(n))); return [2, 49].map((n, j) => <li class:list={['media ra', { 'ra-seul': R[j].seul }]} style={R[j].style} data-reveal><Photo src={I(n)} alt={A[n]} sizes="(min-width: 1100px) 520px, 46vw" /></li>); })()}
       </ul>
     </div>
   </section>
