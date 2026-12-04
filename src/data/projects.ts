@@ -140,6 +140,7 @@ export const projects: Project[] = [
       'Larges baies vitrées ouvrant sur la végétation',
     ],
     coverImage: '/images/projets/bormes-les-mimosas-1.jpg',
+    carteImage: '/images/projets/bormes-les-mimosas-7.jpg',  // 04/12 (Dino) : photo 6/19 de la galerie
     images: [
       // Extérieur (vue drone cover en 1er)
       '/images/projets/bormes-les-mimosas-1.jpg',

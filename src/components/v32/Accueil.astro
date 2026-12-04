@@ -23,7 +23,7 @@ const PH = {
   'piscine-horizon': ['villa-azur-piscine-horizon', [800, 1600, 2306], 2306, 1536, ['Villa Azur au soleil couchant : pins parasols, piscine et mer jusqu’à l’horizon', 'Villa Azur at sunset: umbrella pines, pool and sea stretching to the horizon', 'Villa Azur al tramonto: pini marittimi, piscina e mare fino all’orizzonte']],
   'piscine-baie': ['villa-azur-piscine-baie', [800, 1600], 2302, 1535, ['Piscine de la Villa Azur et ses transats, au-dessus de la baie du Rayol-Canadel', 'Villa Azur pool and sun loungers above the bay of Rayol-Canadel', 'Piscina di Villa Azur con le sdraio, sopra la baia di Rayol-Canadel']],
   'sejour-mer': ['villa-azur-sejour-mer', [800, 1600], 2303, 1536, ['Séjour de la Villa Azur : grands canapés clairs et baie vitrée ouverte sur la mer', 'Villa Azur living room: large pale sofas and a picture window open to the sea', 'Soggiorno di Villa Azur: ampi divani chiari e vetrata aperta sul mare']],
-  'bormes-t': ['villas-bormes-terrasses', [800, 1600], 2400, 1350, ['Vue plongeante sur les terrasses en volumes décalés des villas de Bormes-les-Mimosas', 'Looking down on the split-level terraces of the Bormes-les-Mimosas villas', 'Vista dall’alto sulle terrazze sfalsate delle ville di Bormes-les-Mimosas']],
+  'bormes-soir': ['villas-bormes-soir', [800, 1600], 2172, 1448, ['Villa de Bormes-les-Mimosas à la tombée du jour : volumes décalés, terrasses éclairées et piscine', 'Bormes-les-Mimosas villa at dusk: staggered volumes, lit terraces and pool', 'Villa a Bormes-les-Mimosas al tramonto: volumi sfalsati, terrazze illuminate e piscina']],
   'aig': ['villa-aiguebelle-piscine', [800, 1600], 2049, 1536, ['Piscine de la Villa Aiguebelle face à la mer, au Lavandou', 'Villa Aiguebelle pool facing the sea, Le Lavandou', 'Piscina di Villa Aiguebelle di fronte al mare, a Le Lavandou']],
   'villef': ['villa-villefranche-piscine', [800, 1600], 2048, 1536, ['Piscine à débordement face à la baie de Villefranche-sur-Mer', 'Infinity pool facing the bay of Villefranche-sur-Mer', 'Piscina a sfioro di fronte alla baia di Villefranche-sur-Mer']],
 } as const;
@@ -152,7 +152,7 @@ const TX = {
 /* Index des villas (projects.ts : titre, lieu, surface, type) ; photo du cadre : Pramousquier et La Croix-Valmer sans photo (choix 03/12) */
 const VILLAS: [string, string, number, 'renovation' | 'construction', string, K | null][] = [
   ['Villa Azur', 'Rayol-Canadel-sur-Mer', 450, 'renovation', 'villa-azur', 'villa-entiere'],  // 04/12 (Dino) : photo où l'on voit la villa entière
-  ['Villas Bormes-les-Mimosas', 'Bormes-les-Mimosas', 320, 'construction', 'bormes-les-mimosas', 'bormes-t'],
+  ['Villas Bormes-les-Mimosas', 'Bormes-les-Mimosas', 320, 'construction', 'bormes-les-mimosas', 'bormes-soir'],  // 04/12 (Dino) : photo 6/19 de la galerie
   ['Villa Aiguebelle', 'Aiguebelle, Lavandou', 220, 'renovation', 'villa-aiguebelle', 'aig'],
   ['Villa Pramousquier', 'Pramousquier, Lavandou', 280, 'construction', 'villa-pramousquier', null],
   ['Villa Villefranche-sur-Mer', 'Villefranche-sur-Mer', 250, 'renovation', 'villa-villefranche-sur-mer', 'villef'],

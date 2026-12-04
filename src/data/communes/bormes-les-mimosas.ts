@@ -7,6 +7,7 @@ import type { Commune } from './types';
 export const commune: Commune = {
   slug: 'bormes-les-mimosas',
   heroImages: [
+    '/images/projets/bormes-les-mimosas-7.jpg',  // 04/12 (Dino) : photo 6/19 de la galerie en illustration de Bormes
     '/images/projets/bormes-les-mimosas-1.jpg',
     '/images/projets/bormes-les-mimosas-3.jpg',
     '/images/projets/aiguebelle-6.jpeg',
