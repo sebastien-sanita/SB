@@ -206,7 +206,7 @@ const ZN: Record<string, [string, string, string]> = {
   'cap-ferrat': ['Cap-Ferrat', 'Cap-Ferrat', 'Cap-Ferrat'],
 };
 const esc = (t: string) => t.replace(/&/g, '&amp;');
-const villes = Object.keys(ZN).map((z) => `<a href="${L(`/architecte-interieur-${z}/`)}">${esc(ZN[z][k])}</a>`).join(`<span aria-hidden="true">${NB}· </span>`);
+const villes = Object.keys(ZN).map((z) => `<a class="nw" href="${L(`/architecte-interieur-${z}/`)}">${esc(ZN[z][k])}</a>`).join(`<span aria-hidden="true">${NB}· </span>`);
 const ancres = ['renovation', 'design', 'prestige'];
 const SF: [string, string, string, string[]][] = [
   [TX.types.renovation, `${L('/projets/')}?type=renovation`, va(17), ['Cuisine rénovée de la Villa Azur', 'Renovated kitchen at Villa Azur', 'Cucina ristrutturata di Villa Azur']],
