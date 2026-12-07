@@ -11,6 +11,8 @@ export const breadcrumbLabels: Record<string, Record<Locale, string>> = {
   projets: { fr: 'Projets', en: 'Projects', it: 'Progetti' },
   expertise: { fr: 'Expertise', en: 'Expertise', it: 'Competenze' },
   contact: { fr: 'Contact', en: 'Contact', it: 'Contatti' },
+  'mentions-legales': { fr: 'Mentions légales', en: 'Legal notice', it: 'Note legali' },  // 07/12
+  confidentialite: { fr: 'Confidentialité', en: 'Privacy policy', it: 'Privacy' },
   'a-propos': { fr: 'À propos', en: 'About', it: 'Chi siamo' },
   agence: { fr: 'Bureau d’études', en: 'Design office', it: 'Studio di progettazione' },
   'partenaires-agences-var': { fr: 'Partenaires agences', en: 'Estate agent partners', it: 'Partner agenzie' },
