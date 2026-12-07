@@ -13,6 +13,7 @@ import { getLocalizedPath } from '@i18n/utils';
 import { climPaths, type ClimLang } from '@/data/climatisation-villa';
 import Photo from '@components/v32/Photo.astro';
 import photos from '@/data/photos.json';
+import { projects } from '@/data/projects';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const L = (p: string) => getLocalizedPath(p, lang);
@@ -180,6 +181,9 @@ const VILLAS: [string, string, 'renovation' | 'construction', string, string][] 
   ['Villa La Croix-Valmer', 'La Croix-Valmer', 'construction', 'villa-la-croix-valmer', '/images/projets/la-croix-valmer-2.jpg'],
 ];
 
+/* 07/12 (Dino) : même photo que la fiche du projet (projects.ts › coverImage), pour que la photo cliquée soit celle qui s'ouvre */
+const COUV = Object.fromEntries(projects.map((p) => [p.slug, p.coverImage]));
+
 /* Photo d'ouverture : paysage sur ordinateur, portrait sur téléphone (photos.json) */
 type M = { w: number; h: number; l: number[]; b: string };
 const PJ = photos as Record<string, M>;
@@ -236,7 +240,7 @@ const replie = (suite: string, extra = '') => `<details class="suite"><summary><
   <div class="sec-tete" data-reveal-group><h2 class="filet" id="t-real" data-reveal>{TX.real}</h2><p class="sec-aside" data-reveal>{TX.realAside}</p></div>
   <ul class="d-rg">
     {VILLAS.map((v) => (
-      <li><a href={L(`/projets/${v[3]}/`)}><div class="d-rg-ph"><Photo src={v[4]} alt={`${v[0]} — ${v[1]}`} sizes="(min-width: 1300px) 400px, (min-width: 768px) 31vw, 92vw" /></div>
+      <li><a href={L(`/projets/${v[3]}/`)}><div class="d-rg-ph" style={`view-transition-name: photo-${v[3]}; view-transition-class: photo-projet`}><Photo src={COUV[v[3]] ?? v[4]} alt={`${v[0]} — ${v[1]}`} sizes="(min-width: 1300px) 400px, (min-width: 768px) 31vw, 92vw" /></div>
         <div class="d-rg-txt"><h3>{v[0]} <span class="arr" aria-hidden="true">→</span></h3><p>{v[1]}{NB}· {TX.types[v[2]]}</p></div></a></li>
     ))}
   </ul>

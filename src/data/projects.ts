@@ -63,7 +63,7 @@ export const projects: Project[] = [
       'Escalier en pierre naturelle rétroéclairé',
       'Terrasse panoramique avec cuisine extérieure',
     ],
-    coverImage: '/images/projets/villa-azur-shooting/villa-azur-shooting-57.jpg',  // 04/12 (Dino) : la villa entière, carte et ouverture de la fiche
+    coverImage: '/images/projets/villa-azur-shooting/villa-azur-shooting-36.jpg',  // 07/12 (Dino) : la photo de l'accueil partout (cartes + ouverture de la fiche) ; avant : 57
     images: [
       // Ordre original 1-52 (équipe) + nouvelles photos LE RAYOL (53-68) regroupées par catégorie
       '/images/projets/villa-azur-1.jpeg',
