@@ -28,7 +28,7 @@ interface Props {
   bodyClass?: string;
   sourceLead?: string;
   /** Photo d'ouverture AVIF à précharger */
-  preload?: { srcset: string; sizes: string };
+  preload?: { srcset: string; sizes: string; media?: string };
 }
 const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
 const { rubrique, bodyClass, preload, sourceLead, ...seo } = Astro.props;
@@ -49,7 +49,7 @@ const v = version.trim();
   <link rel="stylesheet" href={`/refonte/commun/site.min.css?v=${v}`}>
   <link rel="preload" href="/refonte/commun/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script type="speculationrules" is:inline>{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"a[href^='#'], a[data-lb], a[download]"}}]},"eagerness":"moderate"}]}</script>
-  {preload && <link rel="preload" as="image" type="image/avif" imagesrcset={preload.srcset} imagesizes={preload.sizes} fetchpriority="high">}
+  {preload && <link rel="preload" as="image" type="image/avif" imagesrcset={preload.srcset} imagesizes={preload.sizes} media={preload.media} fetchpriority="high">}
   <SeoHead {...seo} lang={lang} />
 </head>
 <body class={['site-sb', bodyClass].filter(Boolean).join(' ')}>

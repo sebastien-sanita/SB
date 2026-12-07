@@ -1,9 +1,9 @@
 ---
-/** Accueil EN — refonte V3.2 « C · Mix » (refonte/CLAUDE.md §22). Title et description inchangés. */
+/** Accueil EN — refonte V3.2 « U1 sable » (refonte/CLAUDE.md §22). Title et description inchangés. */
 import V32 from '@layouts/V32.astro';
 import Accueil from '@components/v32/Accueil.astro';
-const preload = { srcset: '/images/v32/villa-azur-piscine-facade-800.avif 800w, /images/v32/villa-azur-piscine-facade-1600.avif 1600w', sizes: '(min-width: 900px) 62vw, 100vw' };
+const preload = { srcset: '/photos/projets/villa-azur-shooting/villa-azur-shooting-02-800.avif 800w, /photos/projets/villa-azur-shooting/villa-azur-shooting-02-1600.avif 1600w, /photos/projets/villa-azur-shooting/villa-azur-shooting-02-2400.avif 2400w', sizes: '100vw', media: '(min-width: 768px)' };  /* ouverture U1 (téléphone : photo portrait, sans préchargement) */
 ---
-<V32 lang="en" title="Interior Designer French Riviera | SB Design Riviera" description="Interior architecture studio on the French Riviera: design, renovation and enhancement of high-end secondary residences. Let's discuss your project." bodyClass="page-accueil" preload={preload}>
+<V32 lang="en" title="Interior Designer French Riviera | SB Design Riviera" description="Interior architecture studio on the French Riviera: design, renovation and enhancement of high-end secondary residences. Let's discuss your project." bodyClass="page-accueil has-hero" preload={preload}>
   <Accueil lang="en" />
 </V32>
