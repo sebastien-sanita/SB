@@ -142,7 +142,6 @@ export const projects: Project[] = [
       'Larges baies vitrées ouvrant sur la végétation',
     ],
     coverImage: '/images/projets/bormes-les-mimosas-7.jpg',  // 04/12 (Dino) : photo 6/19 de l'ancienne galerie, carte et ouverture de la fiche
-    mobileImage: '/images/projets/bormes-les-mimosas-6.jpg',  // 07/12 (Dino) : ouverture sur téléphone
     images: [
       // Extérieur (vue drone cover en 1er)
       '/images/projets/bormes-les-mimosas-1.jpg',
@@ -376,7 +375,6 @@ export const projects: Project[] = [
       'Métallerie en inox poli miroir',
     ],
     coverImage: '/images/projets/villefranche-sur-mer-1.jpg',
-    mobileImage: '/images/projets/villefranche-sur-mer-9.jpg',  // 07/12 (Dino) : ouverture sur téléphone
     images: [
       // Extérieur (piscine à débordement cover en 1er)
       '/images/projets/villefranche-sur-mer-1.jpg',
