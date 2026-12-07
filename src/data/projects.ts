@@ -19,6 +19,8 @@ export interface Project {
   coverImage: string;
   /** Photo des cartes projets (listes, « Autres réalisations ») si différente de la photo d'ouverture — 04/12 (Dino) */
   carteImage?: string;
+  /** 07/12 (Dino) : photo d'ouverture sur téléphone (< 768 px), cadrée pour l'écran vertical */
+  mobileImage?: string;
   images: string[];
   featured: boolean;
 }
@@ -64,6 +66,7 @@ export const projects: Project[] = [
       'Terrasse panoramique avec cuisine extérieure',
     ],
     coverImage: '/images/projets/villa-azur-shooting/villa-azur-shooting-36.jpg',  // 07/12 (Dino) : la photo de l'accueil partout (cartes + ouverture de la fiche) ; avant : 57
+    mobileImage: '/images/projets/villa-azur-shooting/villa-azur-shooting-47.jpg',  // 07/12 (Dino) : ouverture sur téléphone
     images: [
       // Ordre original 1-52 (équipe) + nouvelles photos LE RAYOL (53-68) regroupées par catégorie
       '/images/projets/villa-azur-1.jpeg',
@@ -139,6 +142,7 @@ export const projects: Project[] = [
       'Larges baies vitrées ouvrant sur la végétation',
     ],
     coverImage: '/images/projets/bormes-les-mimosas-7.jpg',  // 04/12 (Dino) : photo 6/19 de l'ancienne galerie, carte et ouverture de la fiche
+    mobileImage: '/images/projets/bormes-les-mimosas-6.jpg',  // 07/12 (Dino) : ouverture sur téléphone
     images: [
       // Extérieur (vue drone cover en 1er)
       '/images/projets/bormes-les-mimosas-1.jpg',
@@ -291,6 +295,7 @@ export const projects: Project[] = [
       'Escalier à éclairage LED intégré',
     ],
     coverImage: '/images/projets/pramousquier-2.jpg',
+    mobileImage: '/images/projets/pramousquier-4.jpg',  // 07/12 (Dino) : ouverture sur téléphone
     images: [
       // Extérieur (piscine terrasse cover en 1er)
       '/images/projets/pramousquier-2.jpg',
@@ -371,6 +376,7 @@ export const projects: Project[] = [
       'Métallerie en inox poli miroir',
     ],
     coverImage: '/images/projets/villefranche-sur-mer-1.jpg',
+    mobileImage: '/images/projets/villefranche-sur-mer-9.jpg',  // 07/12 (Dino) : ouverture sur téléphone
     images: [
       // Extérieur (piscine à débordement cover en 1er)
       '/images/projets/villefranche-sur-mer-1.jpg',
@@ -449,6 +455,7 @@ export const projects: Project[] = [
       'Terrasses en cascade et larges baies vitrées',
     ],
     coverImage: '/images/projets/la-croix-valmer-2.jpg',
+    mobileImage: '/images/projets/la-croix-valmer-9.jpg',  // 07/12 (Dino) : ouverture sur téléphone
     images: [
       // Extérieur 3D (vue neuve cover en 1er)
       '/images/projets/la-croix-valmer-2.jpg',

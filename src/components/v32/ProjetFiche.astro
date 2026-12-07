@@ -67,12 +67,12 @@ const RG = rangs(galerie);  // 04/12 : rangées 1 / 2 selon le format de chaque 
 const H2 = { about: h2('aboutTitle1', 'aboutTitle2'), philo: h2('philosophyTitle1', 'philosophyTitle2'), forts: h2('highlightsTitle1', 'highlightsTitle2'), galerie: h2('galleryTitle1', 'galleryTitle2'), mat: h2('materialsTitle1', 'materialsTitle2'), autres: h2('relatedTitle1', 'relatedTitle2') };
 const sommaire = [['projet', H2.about], ...(galerie.length ? [['galerie', H2.galerie]] : []), ['materiaux', H2.mat]];
 const preSrc = info(project.coverImage);
-const preload = preSrc ? { srcset: preSrc.l.map((l) => `${encodeURI(preSrc.b)}-${l}.avif ${l}w`).join(', '), sizes: '100vw' } : undefined;
+const preload = preSrc ? { srcset: preSrc.l.map((l) => `${encodeURI(preSrc.b)}-${l}.avif ${l}w`).join(', '), sizes: '100vw', media: project.mobileImage ? '(min-width: 768px)' : undefined } : undefined;
 ---
 <V32 lang={lang} title={`${project.seoTitle[lang]} | SB Design Riviera`} description={project.seoDescription[lang]} ogImage={project.coverImage} schema={projectSchema} bodyClass="has-hero page-chantier" rubrique="projets" preload={preload}>
   <section class="hero hero-chantier">
     <div class="hero-media" id="photo-ouverture" style={`view-transition-name: photo-${project.slug}; view-transition-class: photo-projet`}>
-      <Photo src={project.coverImage} alt={project.title} sizes="100vw" eager />
+      <Photo src={project.coverImage} mobile={project.mobileImage} alt={project.title} sizes="100vw" eager />
     </div>
     <div class="wrap hero-txt">
       <h1 class="h-hero">{project.title}</h1>
