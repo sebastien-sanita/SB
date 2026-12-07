@@ -67,7 +67,7 @@ const B = LB[lang];
       <nav class="footer-lang" aria-label={tv('fLang', lang)}>
         {langues.map((a) => <a href={a.href} lang={a.lang} hreflang={a.lang} aria-current={a.lang === lang ? 'true' : undefined}>{a.lang.toUpperCase()}</a>)}
       </nav>
-      <nav aria-label={tv('fLegal', lang)}><span>{t('footer', 'mentions', lang)}</span> <span>{t('footer', 'confidentialite', lang)}</span></nav>
+      <nav aria-label={tv('fLegal', lang)}><a href={L('/mentions-legales/')}>{t('footer', 'mentions', lang)}</a> <a href={L('/confidentialite/')}>{t('footer', 'confidentialite', lang)}</a></nav>
     </div>
   </div>
 </footer>

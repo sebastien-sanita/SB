@@ -1,0 +1,27 @@
+---
+/** Mentions légales / Confidentialité V3.2 SB (07/12) : même mise en page que les mentions d'Agencements (Mentions.astro), noindex, hors sitemap. */
+import V32 from '@layouts/V32.astro';
+import PageTete from './PageTete.astro';
+import type { Locale } from '@i18n/languages';
+import { mentions, confidentialite, legalTitres, legalDescriptions } from '@/data/legal-v32';
+interface Props { lang: Locale; page: 'mentions' | 'confidentialite' }
+const { lang, page } = Astro.props;
+const slug = page === 'mentions' ? 'mentions-legales' : 'confidentialite';
+const alternates = { fr: `/${slug}/`, en: `/en/${slug}/`, it: `/it/${slug}/` };
+const titre = legalTitres[page][lang];
+const blocs = page === 'mentions' ? mentions(lang) : confidentialite(lang);
+const fil = [{ nom: { fr: 'Accueil', en: 'Home', it: 'Home' }[lang], href: lang === 'fr' ? '/' : `/${lang}/` }, { nom: titre }];
+---
+<V32 lang={lang} title={`${titre} | SB Design Riviera`} description={legalDescriptions[page][lang]} alternates={alternates} noindex bodyClass="page-legal">
+  <PageTete lang={lang} fil={fil} h1={titre} />
+  <section class="section pt-0">
+    <div class="wrap">
+      {blocs.map(([h, p]) => (
+        <div class="grid intro-projet mentions-bloc">
+          <h2 class="label-h label-encre">{h}</h2>
+          <div class="prose prose-encre lead-prose"><p set:html={p} /></div>
+        </div>
+      ))}
+    </div>
+  </section>
+</V32>

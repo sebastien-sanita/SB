@@ -25,7 +25,7 @@ export default defineConfig({
     sitemap({
       // Pages de remerciement de formulaire (noindex) : hors sitemap.
       filter: (page) =>
-        !page.includes('/espace-agences-merci/') &&
+        !page.includes('/espace-agences-merci/') && !page.includes('/mentions-legales/') && !page.includes('/confidentialite/') &&  // 07/12 : pages légales noindex
         (publication.agencesClimPubliees || !publication.pagesEnAttente.some((p) => page.endsWith(p))),
       // Annotations hreflang FR/EN/IT dans le sitemap (Problème 6 SEO).
       // FR = locale par défaut sans préfixe d'URL ; EN sous /en/, IT sous /it/.
