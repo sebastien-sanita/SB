@@ -12,6 +12,7 @@ const publication = JSON.parse(readFileSync(new URL('./src/data/publication.json
 export default defineConfig({
   site: 'https://www.sbdesign.fr',
   output: 'static',
+  compressHTML: true,  // 08/12 Astro 7 : garder la compression d'Astro 5 (le défaut 'jsx' change les espaces entre balises)
   i18n: {
     defaultLocale: 'fr',
     locales: ['fr', 'en', 'it'],
