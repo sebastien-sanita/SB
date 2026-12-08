@@ -158,7 +158,7 @@ const strings = {
     s3Tag2:     { fr: 'Optimisation Locative', en: 'Rental Optimisation', it: 'Ottimizzazione Locativa' },
     s3Tag3:     { fr: 'Stratégie Patrimoine', en: 'Asset Strategy', it: 'Strategia Patrimoniale' },
     s3Desc: {
-      fr: 'Ce qui nous distingue : chaque intervention est pensée comme un asset enhancement. Nous intégrons une vision stratégique pour maximiser la valeur de votre bien — location saisonnière premium, revente optimisée ou consolidation de patrimoine international.',
+      fr: 'Ce qui nous distingue : chaque intervention est pensée comme une valorisation de votre patrimoine. Nous intégrons une vision stratégique pour maximiser la valeur de votre bien — location saisonnière premium, revente optimisée ou consolidation de patrimoine international.',
       en: 'What sets us apart: every intervention is designed as asset enhancement. We integrate a strategic vision to maximise your property\'s value — premium seasonal rental, optimised resale or international asset consolidation.',
       it: 'Ciò che ci distingue: ogni intervento è pensato come asset enhancement. Integriamo una visione strategica per massimizzare il valore del vostro bene — affitto stagionale premium, rivendita ottimizzata o consolidamento patrimoniale internazionale.',
     },
@@ -253,7 +253,7 @@ const strings = {
     card1Tag: { fr: 'Résidences secondaires haut de gamme', en: 'High-end secondary residences', it: 'Residenze secondarie di lusso' },
     card2Title: { fr: 'Investisseurs Internationaux', en: 'International Investors', it: 'Investitori Internazionali' },
     card2Desc: {
-      fr: 'Vous investissez sur la Riviera française et cherchez à maximiser le rendement de vos investment properties. Nous transformons chaque acquisition en actif performant — optimisation locative premium, stratégie de revente ou asset enhancement global.',
+      fr: 'Vous investissez sur la Riviera française et cherchez à maximiser le rendement de vos biens d\'investissement. Nous transformons chaque acquisition en actif performant — optimisation locative premium, stratégie de revente ou asset enhancement global.',
       en: 'You invest on the French Riviera and seek to maximise your investment property returns. We transform every acquisition into a performing asset — premium rental optimisation, resale strategy or global asset enhancement.',
       it: 'Investite sulla Riviera francese e cercate di massimizzare il rendimento delle vostre investment properties. Trasformiamo ogni acquisizione in un asset performante — ottimizzazione locativa premium, strategia di rivendita o asset enhancement globale.',
     },
@@ -361,7 +361,7 @@ const strings = {
     s3Title1: { fr: 'Valorisation', en: 'Property', it: 'Valorizzazione' },
     s3Title2: { fr: 'Patrimoniale', en: 'Enhancement', it: 'Patrimoniale' },
     s3Desc: {
-      fr: 'Chaque intervention est pensée comme un asset enhancement. Nous intégrons une vision stratégique pour maximiser la valeur de votre bien — location premium, revente optimisée ou consolidation de patrimoine.',
+      fr: 'Chaque intervention est pensée comme une valorisation de votre patrimoine. Nous intégrons une vision stratégique pour maximiser la valeur de votre bien — location premium, revente optimisée ou consolidation de patrimoine.',
       en: 'Every intervention is designed as asset enhancement. We integrate a strategic vision to maximise your property\'s value — premium rental, optimised resale or asset consolidation.',
       it: 'Ogni intervento è pensato come asset enhancement. Integriamo una visione strategica per massimizzare il valore del vostro bene — affitto premium, rivendita ottimizzata o consolidamento patrimoniale.',
     },
@@ -409,7 +409,7 @@ const strings = {
     historyTitle2: { fr: '& stratégie', en: '& strategy', it: '& strategia' },
     historyTitle3: { fr: 'au service de votre patrimoine', en: 'at the service of your assets', it: 'al servizio del vostro patrimonio' },
     historyP1: {
-      fr: 'SB Design Riviera est un studio d\'architecture et de property enhancement spécialisé dans les résidences secondaires haut de gamme sur la Côte d\'Azur. Notre approche unique fusionne excellence architecturale, raffinement intérieur et stratégie d\'asset enhancement.',
+      fr: 'SB Design Riviera est un studio d\'architecture et de valorisation immobilière spécialisé dans les résidences secondaires haut de gamme sur la Côte d\'Azur. Notre approche unique fusionne excellence architecturale, raffinement intérieur et stratégie de valorisation patrimoniale.',
       en: 'SB Design Riviera is an architecture and property enhancement studio specialising in high-end secondary residences on the French Riviera. Our unique approach fuses architectural excellence, interior refinement and asset enhancement strategy.',
       it: 'SB Design Riviera è uno studio di architettura e property enhancement specializzato in residenze secondarie di lusso sulla Costa Azzurra. Il nostro approccio unico fonde eccellenza architettonica, interior refinement e strategia di asset enhancement.',
     },
