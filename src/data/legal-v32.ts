@@ -32,7 +32,7 @@ const MENTIONS: Record<string, Blocs> = {
   ],
   [
    "Publication",
-   "Directeur de la publication : Sébastien<br>Création du site et référencement : Dino Bisciglia"
+   "Directeurs de la publication : Savério et Roberto Bisciglia, gérants<br>Création du site et référencement : Dino Bisciglia"
   ],
   [
    "Hébergement",
@@ -54,7 +54,7 @@ const MENTIONS: Record<string, Blocs> = {
   ],
   [
    "Publication",
-   "Publication director: Sébastien<br>Website design and SEO: Dino Bisciglia"
+   "Publication directors: Savério and Roberto Bisciglia, managing partners<br>Website design and SEO: Dino Bisciglia"
   ],
   [
    "Hosting",
@@ -76,7 +76,7 @@ const MENTIONS: Record<string, Blocs> = {
   ],
   [
    "Pubblicazione",
-   "Direttore della pubblicazione: Sébastien<br>Creazione del sito e posizionamento: Dino Bisciglia"
+   "Direttori della pubblicazione: Savério e Roberto Bisciglia, soci amministratori<br>Creazione del sito e posizionamento: Dino Bisciglia"
   ],
   [
    "Hosting",
