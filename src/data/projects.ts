@@ -54,7 +54,7 @@ export const projects: Project[] = [
       'Pierre naturelle',
       'Marbre veiné',
       'Noyer massif',
-      'Verre securit extra-clair',
+      'Verre trempé extra-clair',
       'Laiton brossé',
       'Béton ciré minéral',
     ],
@@ -132,7 +132,7 @@ export const projects: Project[] = [
       'Métal laqué noir',
       'Terrasse bois composite',
       'Béton apparent',
-      'Verre securit',
+      'Verre trempé',
     ],
     highlights: [
       'Construction neuve de deux villas jumelles',
@@ -203,7 +203,7 @@ export const projects: Project[] = [
       'Enduit minéral teinté',
       'Métal laqué noir',
       'Carrelage grand format',
-      'Verre securit',
+      'Verre trempé',
       'Bois composite',
     ],
     highlights: [
@@ -213,14 +213,14 @@ export const projects: Project[] = [
       'Éclairage scénographique nocturne',
       'Terrasses en cascade sur plusieurs niveaux',
     ],
-    coverImage: '/images/projets/aiguebelle-6.jpeg',
+    coverImage: '/images/projets/aiguebelle-10.jpeg',  // 08/12 (Dino) : façade retouchée
+    mobileImage: '/images/projets/aiguebelle-6.jpeg',  // ouverture sur téléphone : la verticale d'avant
     images: [
       // Extérieur (vue maison cover en 1er, puis panoramas/nuit/piscine)
       '/images/projets/aiguebelle-1.jpeg',
       '/images/projets/aiguebelle-10.jpeg',
       '/images/projets/aiguebelle-5.jpeg',
       '/images/projets/aiguebelle-2.jpeg',
-      '/images/projets/aiguebelle-3.jpeg',
       '/images/projets/aiguebelle-6.jpeg',
       '/images/projets/aiguebelle-8.jpeg',
       '/images/projets/aiguebelle-9.jpeg',
@@ -237,11 +237,8 @@ export const projects: Project[] = [
       // Détails (escaliers)
       '/images/projets/aiguebelle-13.jpeg',
       '/images/projets/aiguebelle-14.jpeg',
-      // 3D
-      '/images/projets/aiguebelle-18.jpeg',
       // Chantier
       '/images/projets/aiguebelle-19.jpeg',
-      '/images/projets/aiguebelle-20.jpeg',
       '/images/projets/aiguebelle-21.jpeg',
       '/images/projets/aiguebelle-22.jpeg',
       '/images/projets/aiguebelle-23.jpeg',
@@ -250,6 +247,9 @@ export const projects: Project[] = [
       '/images/projets/aiguebelle-25.jpeg',
       '/images/projets/aiguebelle-26.jpeg',
       '/images/projets/aiguebelle-28.jpeg',
+      // 08/12 : vues aériennes (ajoutées à la fin pour garder les numéros des textes alternatifs ; ordre affiché : ProjetFiche.astro › AIGUEBELLE)
+      '/images/projets/aiguebelle-29.jpeg',
+      '/images/projets/aiguebelle-30.jpeg',
     ],
     featured: true,
   },
@@ -441,7 +441,7 @@ export const projects: Project[] = [
     materials: [
       'Enduit minéral clair',
       'Métal laqué',
-      'Verre securit grand format',
+      'Verre trempé grand format',
       'Bois composite',
       'Béton apparent',
     ],
