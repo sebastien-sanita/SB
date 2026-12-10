@@ -1,0 +1,82 @@
+---
+/**
+ * Espace agences (partenaires) V3.2 SB, FR/EN/IT : contenu src/data/partenaires-agences.ts (inchangé), même ordre que
+ * sections/AgencesPage.astro. Porte d'accès AgenceGateV32, formulaire AgenceFormV32 (formulaire « agence-var » identique,
+ * seules les classes changent). Numéros décoratifs « 01 – 04 » retirés (§1) ; « 1 / 4 » du formulaire gardé (repère utile).
+ */
+import V32 from '@layouts/V32.astro';
+import PageTete from './PageTete.astro';
+import AgenceFormV32 from './AgenceFormV32.astro';
+import AgenceGateV32 from './AgenceGateV32.astro';
+import { agencesContent, agencesPaths, agencesEmail, type AgencesLang } from '@/data/partenaires-agences';
+import publication from '@/data/publication.json';
+import type { Locale } from '@i18n/languages';
+interface Props { lang: AgencesLang }
+const { lang } = Astro.props;
+const c = agencesContent[lang];
+const heroImage = '/images/projets/aiguebelle-6.jpeg';
+const NB = '\u00a0';
+const nb = (s: string) => (lang === 'fr' ? s.replace(/ ([:;!?»])/g, `${NB}$1`).replace(/« /g, `«${NB}`).replace(/(\d) h\b/g, `$1${NB}h`) : s);
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+<V32 lang={lang as Locale} title={c.meta.title} description={c.meta.description} ogImage={heroImage} alternates={agencesPaths} noindex={!publication.agencesClimPubliees} bodyClass="page-agences">
+  <AgenceGateV32 lang={lang} />
+  <PageTete lang={lang as Locale} label={c.hero.label} h1={`${c.hero.titlePrefix} ${c.hero.titleMorphWords[0]}`} sous={nb(c.hero.subtitle)} photo={heroImage} alt={c.hero.imageAlt} />
+
+  <section class="section" id="scenarios" aria-labelledby="t-scenarios">
+    <div class="wrap">
+      <div class="sec-tete" data-reveal-group>
+        <h2 class="filet" id="t-scenarios" data-reveal>{c.scenarios.title1} {c.scenarios.title2}</h2>
+        <p class="sec-aside" data-reveal set:html={nb(c.scenarios.intro)} />
+      </div>
+      <ul class="grid blocs blocs-3" data-reveal-group>
+        {c.scenarios.items.map((s) => (
+          <li data-reveal>
+            <p class="label">{c.scenarios.keyLabel} {s.key}</p>
+            <h3 set:html={nb(s.title)} />
+            <p set:html={nb(s.text)} />
+            <p class="citation-courte" set:html={nb(`${c.scenarios.quoteOpen}${s.quote}${c.scenarios.quoteClose}`)} />
+          </li>
+        ))}
+      </ul>
+      <div class="clim-actions" data-reveal><a class="btn" href="#soumettre">{c.cta.submit} <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="section bg-lin" id="avis" aria-labelledby="t-avis">
+    <div class="wrap grid agences-duo" data-reveal-group>
+      <div data-reveal>
+        <h2 class="filet" id="t-avis">{c.avis.title1} {c.avis.title2}</h2>
+        <p class="muted agf-intro" set:html={nb(c.avis.intro)} />
+        <ul class="pts">{c.avis.items.map((x) => <li set:html={nb(x)} />)}</ul>
+      </div>
+      <div data-reveal>
+        <h2 class="filet" id="t-dossier">{c.dossier.title1} {c.dossier.title2}</h2>
+        <p class="muted agf-intro" set:html={nb(c.dossier.intro)} />
+        <ol class="agences-etapes">{c.dossier.steps.map((s, i) => <li><span class="t-num">{pad(i)}</span><div><h3 set:html={nb(s.title)} /><p set:html={nb(s.text)} /></div></li>)}</ol>
+        <p class="muted note-sec" set:html={nb(c.dossier.note)} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="soumettre" aria-labelledby="t-soumettre">
+    <div class="wrap">
+      <div class="sec-tete" data-reveal-group>
+        <div data-reveal><p class="label">{c.depot.kicker}</p><h2 class="filet" id="t-soumettre">{c.depot.title1} {c.depot.title2}</h2></div>
+        <p class="sec-aside" data-reveal set:html={nb(c.depot.lead)} />
+      </div>
+      <ol class="grid blocs blocs-3 etapes" data-reveal-group>
+        {c.depot.steps.map((s, i) => <li data-reveal><span class="t-num">{pad(i)}</span><h3 set:html={nb(s.title)} /><p set:html={nb(s.text)} /></li>)}
+      </ol>
+      <div class="grid agences-depot">
+        <aside class="agences-prep" data-reveal>
+          <p class="label">{c.depot.prepareTitle}</p>
+          <ul class="pts">{c.depot.prepare.map((x) => <li set:html={nb(x)} />)}</ul>
+          <p class="form-note" set:html={nb(c.depot.prepareNote)} />
+          <p class="form-note">{c.depot.question} <a href={`mailto:${agencesEmail}`}>{agencesEmail}</a></p>
+        </aside>
+        <div class="contact contact-page agences-form" data-reveal><AgenceFormV32 lang={lang} /></div>
+      </div>
+    </div>
+  </section>
+</V32>

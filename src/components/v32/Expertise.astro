@@ -1,0 +1,85 @@
+---
+/**
+ * Page Expertise V3.2 SB, FR/EN/IT : tête, intro SEO (texte des pages d'origine, mot pour mot), les trois expertises
+ * (ancres #renovation, #design, #prestige utilisées par l'accueil), photos et panoramiques d'origine, appel final.
+ * Textes : strings.ts (expertisePage) ; intro et photos (alts compris, tels quels) : pages expertise d'origine.
+ * Bandeaux défilants retirés (§1) : ils répétaient les titres des trois expertises.
+ */
+import V32 from '@layouts/V32.astro';
+import PageTete from './PageTete.astro';
+import Photo from './Photo.astro';
+import { rangs } from './rangs';
+import Invitation from './Invitation.astro';
+import { t, tArray } from '@i18n/index';
+import type { Locale } from '@i18n/languages';
+import publication from '@/data/publication.json';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const p = 'expertisePage' as const;
+const phrase = (x: string) => x.charAt(0) + x.slice(1).toLowerCase();
+const NB = '\u00a0';
+const INTRO = {
+  fr: { h2: 'Architecte d\'intérieur sur la Côte d\'Azur', paras: [`Architecte d'intérieur établi sur la Côte d'Azur, SB Design Riviera conçoit, rénove et valorise des résidences haut de gamme dans le Var et les Alpes-Maritimes. De la rénovation intégrale d'une villa à la création de mobilier sur mesure, notre studio orchestre chaque projet avec la même exigence${NB}: faire dialoguer architecture, raffinement des intérieurs et performance patrimoniale.`, 'Trois expertises complémentaires — conception architecturale, décoration d\'intérieur et valorisation patrimoniale — réunies sous un interlocuteur unique, pour un accompagnement clé en main, du premier croquis à la remise des clés.'], clim: `Le confort se dessine avec le projet${NB}: <a href="/climatisation-villa-var/">climatisation invisible en villa</a>, unités cachées, groupes extérieurs dissimulés et réseaux encastrés pendant les travaux.`, alt: 'Jardin en terrasses et piscine à débordement face à la mer, Villa Azur au Rayol-Canadel' },
+  en: { h2: 'Interior architect on the French Riviera', paras: ['An interior architect based on the French Riviera, SB Design Riviera designs, renovates and adds value to high-end homes in the Var and the Alpes-Maritimes. From the complete renovation of a villa to bespoke furniture, our studio runs every project with the same standard: bringing together architecture, refined interiors and long-term property value.', 'Three complementary areas of expertise — architectural design, interior design and property enhancement — under a single contact, for a turnkey service from the first sketch to the handover of the keys.'], clim: 'Comfort is designed with the project: <a href="/en/air-conditioning-villa-var/">invisible villa air conditioning</a>, hidden units, screened outdoor units and pipework built in during the works.', alt: 'Terraced garden and infinity pool facing the sea, Villa Azur in Rayol-Canadel' },
+  it: { h2: 'Architetto d’interni in Costa Azzurra', paras: ['Architetto d’interni con sede in Costa Azzurra, SB Design Riviera progetta, ristruttura e valorizza residenze di alto livello nel Var e nelle Alpi Marittime. Dalla ristrutturazione completa di una villa agli arredi su misura, il nostro studio segue ogni progetto con la stessa esigenza: far dialogare architettura, raffinatezza degli interni e valore patrimoniale.', 'Tre competenze complementari — progettazione architettonica, interior design e valorizzazione patrimoniale — riunite in un unico interlocutore, per un servizio chiavi in mano, dal primo schizzo alla consegna delle chiavi.'], clim: 'Il comfort si progetta con il progetto: <a href="/it/climatizzazione-villa-var/">climatizzazione invisibile in villa</a>, unità nascoste, unità esterne schermate e linee incassate durante i lavori.', alt: 'Giardino terrazzato e piscina a sfioro sul mare, Villa Azur a Rayol-Canadel' },
+}[lang];
+const I = (n: number | string) => `/images/projets/villa-azur-${n}.jpeg`;
+/* Photos d'origine (mêmes fichiers et mêmes alts que la page de chaque langue) */
+const PANO = {
+  fr: ['Jardin en terrasses et murets en pierre naturelle, Villa Azur au Rayol-Canadel', 'Plage de piscine dallée et transats face à la mer, Villa Azur au Rayol-Canadel'],
+  en: ['Terraced garden and natural stone walls, Villa Azur in Rayol-Canadel', 'Paved pool deck and sun loungers facing the sea, Villa Azur in Rayol-Canadel'],
+  it: ['Giardino terrazzato e muretti in pietra naturale, Villa Azur a Rayol-Canadel', 'Bordo piscina pavimentato e lettini sul mare, Villa Azur a Rayol-Canadel'],
+}[lang];
+type G = { label?: string; photos: [string, string][] };
+const S: { id: string; n: 1 | 2 | 3; groupes: G[]; pano?: [string, string] }[] = [
+  { id: 'renovation', n: 1, groupes: [
+    ...(lang === 'fr' ? [{ label: 'Conception 3D', photos: [['/images/projets/la-croix-valmer-2.jpg', 'Rendu 3D villa contemporaine'], ['/images/projets/la-croix-valmer-6.jpg', 'Rendu 3D terrasse piscine'], ['/images/projets/la-croix-valmer-9.jpg', 'Insertion 3D projet']] as [string, string][] }] : []),
+    { label: lang === 'fr' ? 'Projet Réalisé' : undefined, photos: [[I(3), ({ en: "Contemporary villa on the Côte d'Azur", it: 'Villa contemporanea in Costa Azzurra' } as Record<string,string>)[lang] ?? 'Villa contemporaine Côte d\'Azur'], [I(5), ({ en: 'Premium residential architecture', it: 'Architettura residenziale di pregio' } as Record<string,string>)[lang] ?? 'Architecture résidentielle premium'], [I(7), ({ en: 'Architectural design of a villa', it: 'Progettazione architettonica di una villa' } as Record<string,string>)[lang] ?? 'Conception architecturale villa']] },
+  ], pano: [I(32), PANO[0]] },
+  { id: 'design', n: 2, groupes: [{ photos: [[I(lang === 'fr' ? 62 : 35), ({ en: "Design living room in a Côte d'Azur villa", it: 'Soggiorno di design in una villa in Costa Azzurra' } as Record<string,string>)[lang] ?? 'Salon design villa Côte d\'Azur'], [I(37), ({ en: 'Bespoke high-end kitchen', it: 'Cucina su misura di alta gamma' } as Record<string,string>)[lang] ?? 'Cuisine sur-mesure haut de gamme'], [I(49), ({ en: 'Luxury master suite', it: 'Suite padronale di lusso' } as Record<string,string>)[lang] ?? 'Suite parentale luxe'], [I(22), ({ en: 'Exceptional bathroom', it: 'Bagno d\'eccezione' } as Record<string,string>)[lang] ?? 'Salle de bains d\'exception']] }], pano: [I(6), PANO[1]] },
+  { id: 'prestige', n: 3, groupes: [{ photos: [[I(9), ({ en: "Villa with terrace and pool on the Côte d'Azur", it: 'Villa con terrazza e piscina in Costa Azzurra' } as Record<string,string>)[lang] ?? 'Villa avec terrasse et piscine Côte d\'Azur'], [I(16), ({ en: 'Modern villa with pool', it: 'Villa moderna con piscina' } as Record<string,string>)[lang] ?? 'Villa moderne avec piscine'], [I(13), ({ en: 'High-end residence with sea view', it: 'Residenza di alta gamma vista mare' } as Record<string,string>)[lang] ?? 'Résidence haut de gamme vue mer']] }] },
+];
+const k = (n: number, s: string) => t(p, `s${n}${s}` as any, lang);
+---
+<V32 lang={lang} title={t(p, 'metaTitle', lang)} description={t(p, 'metaDesc', lang)} rubrique="expertise">
+  <PageTete lang={lang} label={t(p, 'heroLabel', lang)} h1={`${t(p, 'heroPrefix', lang)} ${tArray(p, 'heroMorphWords', lang)[0]}`} sous={t(p, 'heroSubtitle', lang)} photo={I(4)} alt={INTRO.alt} />
+
+  <section class="section" id="intro" aria-labelledby="t-intro">
+    <div class="wrap">
+      <div class="grid intro-projet" data-reveal-group>
+        <h2 class="filet" id="t-intro" data-reveal>{INTRO.h2}</h2>
+        <div class="prose prose-encre lead-prose" data-reveal>
+          {INTRO.paras.map((x) => <p set:html={x} />)}
+          {publication.agencesClimPubliees && <p set:html={INTRO.clim} />}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {S.map((s, i) => (
+    <>
+      <section class:list={['section', { 'bg-lin': i % 2 === 0 }]} id={s.id} aria-labelledby={`t-${s.id}`}>
+        <div class="wrap">
+          <div class="grid intro-projet" data-reveal-group>
+            <h2 class="filet" id={`t-${s.id}`} data-reveal>{phrase(`${k(s.n, 'Title1')} ${k(s.n, 'Title2')}`)}</h2>
+            <div class="prose prose-encre lead-prose" data-reveal>
+              <p>{k(s.n, 'Desc')}</p>
+              <ul class="pts">{[1, 2, 3, 4].map((b) => <li>{k(s.n, `B${b}`)}</li>)}</ul>
+            </div>
+          </div>
+          {s.groupes.map((g) => (
+            <div class="ex-groupe">
+              {g.label && <p class="label" data-reveal>{g.label}</p>}
+              <ul class="ex-photos rang-auto" data-reveal-group>
+                {(() => { const R = rangs(g.photos.map(([src]) => src)); return g.photos.map(([src, alt], j) => <li class:list={['media ra', { 'ra-seul': R[j].seul }]} style={R[j].style} data-reveal><Photo src={src} alt={alt} sizes={R[j].seul ? '(min-width: 1100px) 1040px, 92vw' : '(min-width: 1100px) 520px, 46vw'} /></li>); })()}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+      {s.pano && <div class:list={['ex-pano', { 'bg-lin': i % 2 === 0 }]}><div class="wrap"><div class="media mx-pano" data-reveal><Photo src={s.pano[0]} alt={s.pano[1]} sizes="(min-width: 1100px) 1040px, 92vw" /></div></div></div>}
+    </>
+  ))}
+
+  <Invitation lang={lang} titre={`${t(p, 'ctaTitle1', lang)} ${t(p, 'ctaTitle2', lang)}`} texte={t(p, 'ctaDesc', lang)} />
+</V32>

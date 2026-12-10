@@ -1,0 +1,88 @@
+---
+/**
+ * Page « Nos réalisations » V3.2 SB (modèle commun/modeles/liste.html, validé sur Agencements §9) : tête, filtres en liens texte
+ * (Tout / Rénovation / Construction, ?filtre= ; l'ancien ?type= de l'accueil et du pied est repris par sites/sb-design-riviera.js),
+ * toutes les villas, « Chantiers en cours » (FR, seulement sur le filtre Construction, comme ConstructionShowcase), « Notre approche ».
+ * Textes : strings.ts (projetsPage), inchangés. H1 = préfixe + premier mot de l'ancien titre animé (= H1 indexé).
+ */
+import V32 from '@layouts/V32.astro';
+import PageTete from './PageTete.astro';
+import CartesProjets from './CartesProjets.astro';
+import Invitation from './Invitation.astro';
+import Photo from './Photo.astro';
+import { projects } from '@/data/projects';
+import { t, tArray } from '@i18n/index';
+import type { Locale } from '@i18n/languages';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const p = 'projetsPage' as const;
+const projectsBase = Astro.url.pathname.replace(/\/$/, '');
+const projectsListSchema = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: t(p, 'metaTitle', lang), numberOfItems: projects.length,
+  itemListElement: projects.map((proj, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`${projectsBase}/${proj.slug}/`, Astro.site).href, name: proj.title })),
+};
+const F = {
+  fr: { aria: 'Filtrer les réalisations', tout: 'Tout', renovation: 'Rénovation', construction: 'Construction', fin: 'Transformons votre vision en réalité', finTxt: 'Contactez-nous pour un premier échange confidentiel.' },
+  en: { aria: 'Filter projects', tout: 'All', renovation: 'Renovation', construction: 'Construction', fin: 'Let’s transform your vision into reality', finTxt: 'Contact us for a first confidential discussion.' },
+  it: { aria: 'Filtra i progetti', tout: 'Tutti', renovation: 'Ristrutturazione', construction: 'Costruzione', fin: 'Trasformiamo la vostra visione in realtà', finTxt: 'Contattateci per un primo scambio confidenziale.' },
+}[lang];
+const phrase = (x: string) => x.charAt(0) + x.slice(1).toLowerCase();
+const nb = (x: string) => projects.filter((q) => q.type === x).length;
+const chantiers = [
+  ['/images/projets/bormes-les-mimosas-17.jpg', 'Construction patio — Bormes-les-Mimosas'],
+  ['/images/projets/pramousquier-27.jpg', 'Construction piscine — Pramousquier'],
+  ['/images/projets/aiguebelle-22.jpeg', 'Piscine en travaux — Aiguebelle'],
+  ['/images/projets/bormes-les-mimosas-19.jpg', 'Gros œuvre RDC — Bormes-les-Mimosas'],
+  ['/images/projets/pramousquier-25.jpg', 'Construction — Pramousquier'],
+  ['/images/projets/aiguebelle-23.jpeg', 'Extérieur en travaux — Aiguebelle'],
+  ['/images/projets/pramousquier-28.jpg', 'Construction terrasse — Pramousquier'],
+  ['/images/projets/bormes-les-mimosas-18.jpg', 'Construction paroi — Bormes-les-Mimosas'],
+  ['/images/projets/pramousquier-26.jpg', 'Construction pierre — Pramousquier'],
+];
+---
+<V32 lang={lang} title={t(p, 'metaTitle', lang)} description={t(p, 'metaDesc', lang)} schema={projectsListSchema} rubrique="projets" bodyClass="page-liste">
+  <PageTete lang={lang} label={t(p, 'heroLabel', lang)} h1={`${t(p, 'heroPrefix', lang)} ${tArray(p, 'heroMorphWords', lang)[0]}`} sous={t(p, 'heroSubtitle', lang)} />
+
+  <section class="section pt-0" id="liste" aria-label={t(p, 'heroLabel', lang)}>
+    <div class="wrap">
+      <nav class="filtres" aria-label={F.aria}>
+        <ul>
+          <li><a href="?filtre=tout" data-filtre="tout" aria-current="true">{F.tout} <span class="filtre-nb">{projects.length}</span></a></li>
+          <li><a href="?filtre=renovation" data-filtre="renovation">{F.renovation} <span class="filtre-nb">{nb('renovation')}</span></a></li>
+          <li><a href="?filtre=construction" data-filtre="construction">{F.construction} <span class="filtre-nb">{nb('construction')}</span></a></li>
+        </ul>
+      </nav>
+      <p class="filtre-etat" aria-live="polite"></p>
+      <CartesProjets lang={lang} cartes={projects.map((q) => ({ slug: q.slug, alt: q.title }))} filtres eager={4} />
+    </div>
+  </section>
+
+  {lang === 'fr' && (
+    <section class="section bg-lin" id="chantiers" aria-labelledby="t-chantiers" data-seul-filtre="construction" hidden>
+      <div class="wrap">
+        <div class="sec-tete" data-reveal-group>
+          <h2 class="filet" id="t-chantiers" data-reveal>Chantiers en cours</h2>
+          <p class="sec-aside" data-reveal>Un aperçu du savoir-faire en gros œuvre : fondations, structures, finitions en pierre — les étapes invisibles qui construisent l'exception.</p>
+        </div>
+        <ul class="grid chantiers-grille" data-reveal-group>
+          {chantiers.map(([src, alt]) => <li class="media r-4-3" data-reveal><Photo src={src} alt={alt} sizes="(min-width: 900px) 30vw, 46vw" /></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section bg-lin" id="approche" aria-labelledby="t-approche">
+    <div class="wrap">
+      <div class="grid intro-projet" data-reveal-group>
+        <h2 class="filet" id="t-approche" data-reveal>{phrase(`${t(p, 'introTitle1', lang)} ${t(p, 'introTitle2', lang)}`)}</h2>
+        <div class="prose prose-encre lead-prose" data-reveal>
+          <p set:html={t(p, 'introP1', lang)} />
+          <p>{t(p, 'introP2', lang)}</p>
+          <blockquote><p>«&nbsp;{t(p, 'introQuote', lang)}&nbsp;»</p></blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Invitation lang={lang} titre={F.fin} texte={F.finTxt} />
+</V32>

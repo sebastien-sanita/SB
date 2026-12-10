@@ -1,0 +1,303 @@
+---
+/**
+ * Accueil V3.2 SB « U1 sable » (retenu par Dino le 07/12) : ouverture plein écran (titre personnel), « En bref » (qui / quoi / plus-value),
+ * grille des villas, savoir-faire en photos, zones en simple liste de villes, puis approche, vision, pour qui (4 profils), votre projet.
+ * Ancien : « C · Mix » (retenu par Dino, ordre du 04/12 d'après Search Console + Analytics) :
+ * ouverture en mosaïque > réalisations (index des villas) > zones > approche > vision > pour qui > votre projet.
+ * FR : textes repris du vrai site (via la maquette c-mix, supprimée) ; 07/12 : jargon anglais remplacé par du français clair.
+ * EN / IT : textes existants du site (strings.ts, ZonesIntervention, projects.ts), mis en casse de phrase ;
+ * les intitulés NOUVEAUX (sans équivalent sur le site) sont marqués « À VALIDER » (Dino).
+ */
+import type { Locale } from '@i18n/languages';
+import { getLocalizedPath } from '@i18n/utils';
+import { climPaths, type ClimLang } from '@/data/climatisation-villa';
+import Photo from '@components/v32/Photo.astro';
+import photos from '@/data/photos.json';
+import { projects } from '@/data/projects';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const L = (p: string) => getLocalizedPath(p, lang);
+const NB = '\u00a0';
+
+/* Photos (public/images/v32, variantes AVIF + WebP de la maquette) : nom, largeurs, w, h, alt FR / EN / IT */
+const PH = {
+  'chambre-mer': ['villa-azur-chambre-mer', [800, 1600], 2303, 1536, ['Chambre de la Villa Azur : lit en bois, coussins terre cuite et baie vitrée sur la mer', 'Villa Azur bedroom: wooden bed, terracotta cushions and a picture window onto the sea', 'Camera di Villa Azur: letto in legno, cuscini color terracotta e vetrata sul mare']],
+  'piscine-horizon': ['villa-azur-piscine-horizon', [800, 1600, 2306], 2306, 1536, ['Villa Azur au soleil couchant : pins parasols, piscine et mer jusqu’à l’horizon', 'Villa Azur at sunset: umbrella pines, pool and sea stretching to the horizon', 'Villa Azur al tramonto: pini marittimi, piscina e mare fino all’orizzonte']],
+  'piscine-baie': ['villa-azur-piscine-baie', [800, 1600], 2302, 1535, ['Piscine de la Villa Azur et ses transats, au-dessus de la baie du Rayol-Canadel', 'Villa Azur pool and sun loungers above the bay of Rayol-Canadel', 'Piscina di Villa Azur con le sdraio, sopra la baia di Rayol-Canadel']],
+} as const;
+type K = keyof typeof PH;
+const k = lang === 'fr' ? 0 : lang === 'en' ? 1 : 2;
+const pic = (key: K, sizes: string, eager = false, cls = '') => {
+  const [n, ws, w, h, alts] = PH[key];
+  const ss = (ext: string) => ws.map((x) => `/images/v32/${n}-${x}.${ext} ${x}w`).join(', ');
+  return `<picture><source type="image/avif" srcset="${ss('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${ss('webp')}" sizes="${sizes}">`
+    + `<img${cls ? ` class="${cls}"` : ''} src="/images/v32/${n}-800.webp" width="${w}" height="${h}" alt="${alts[k]}" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+};
+
+const nw = (t: string) => t.replace(/(\S*\w-\w\S*)/g, '<span class="nw">$1</span>');
+const FL = '<span class="arr" aria-hidden="true">→</span>';
+const TEL = `+33${NB}6${NB}09${NB}45${NB}92${NB}45`;
+
+const TX = {
+  fr: {
+    h1: `Votre architecte d’intérieur sur la Côte${NB}d’Azur`,
+    heroSub: 'Nous concevons votre villa et pilotons tout le chantier, avec nos propres équipes pour le second œuvre, de l’esquisse à la remise des clés.',
+    brefT: 'Bienvenue chez SB Design',  // 07/12 (Dino)
+    bref: [
+      ['Qui sommes-nous', 'Un studio d’architecture intérieure installé sur la Riviera, avec une boutique showroom et un bureau d’études à Lyon, qui compte trois architectes d’intérieur.'],
+      ['Ce que nous faisons', 'Conception et transformation de résidences secondaires haut de gamme pour propriétaires et investisseurs internationaux : rénovation, construction, mobilier sur mesure, livrées clé en main.'],
+      ['Ce que nous apportons', 'Nos équipes réalisent elles-mêmes le second œuvre (climatisation, plomberie, chauffage, agencements sur mesure) : un seul interlocuteur, une exécution et des délais maîtrisés.'],
+    ],
+    decouvrir: 'Découvrir nos projets',
+    real: 'Nos réalisations', realAside: 'Découvrez une sélection de nos projets les plus emblématiques', tous: 'Voir toutes nos villas', sf: 'Notre savoir-faire',
+    types: { renovation: 'Rénovation', construction: 'Construction' },
+    zonesT: 'Du Lavandou à Villefranche-sur-Mer',
+    zonesTxt: `Nous concevons et rénovons des résidences dans le Var et les Alpes-Maritimes. Chaque commune a son bâti, ses règles d’urbanisme et ses artisans${NB}: voici les secteurs où nous intervenons.`,
+    approche: 'Notre approche', approcheAside: 'Trois expertises complémentaires pour concevoir, transformer et valoriser votre patrimoine',
+    suite: 'Lire la suite', processus: 'Notre processus', savoirFaire: 'Savoir-faire', clim: 'Climatisation invisible',
+    exp: [
+      ['Conception architecturale', 'De la vision initiale aux plans d’exécution, nous concevons des espaces qui conjuguent esthétique méditerranéenne et exigences contemporaines.', 'Chaque projet intègre dès la conception une réflexion sur la valorisation patrimoniale du bien : un lieu de vie pensé pour durer et garder sa valeur.', ['Études architecturales complètes et rendus photoréalistes', 'Optimisation des volumes et de la lumière naturelle', 'Sélection de matériaux nobles et durables']],
+      ['Raffinement intérieur', 'Au-delà de la structure, nous orchestrons le raffinement intérieur avec une exigence absolue.', 'Sélection de mobilier et matériaux auprès de maisons d’excellence italiennes et européennes, coordination complète du chantier et livraison clé en main.', ['Partenariats exclusifs avec des maisons d’excellence italiennes et européennes', 'Cuisines sur-mesure haut de gamme', 'Coordination complète et reporting qualité régulier']],
+      ['Valorisation patrimoniale', `Ce qui nous distingue${NB}: chaque intervention est pensée pour donner de la valeur à votre bien.`, 'Nous l’aménageons selon ce que vous en ferez : location saisonnière haut de gamme, revente ou consolidation de votre patrimoine.', ['Analyse de marché et positionnement optimal du bien', 'Optimisation pour la location haut de gamme (Airbnb Luxe, gestion locative)']],
+    ],
+    etapes: [
+      ['Écoute & Analyse', 'Comprendre votre projet, analyser le potentiel du bien et fixer ensemble vos objectifs : y vivre, le louer ou le revendre.'],
+      ['Conception', 'Plans, vues 3D et matériaux : une architecture méditerranéenne, agréable à vivre au quotidien, qui valorise votre bien.'],
+      ['Réalisation & Raffinement', 'Nos équipes réalisent le second œuvre et coordonnent chaque métier ; mobilier et cuisines viennent de grandes maisons italiennes et européennes.'],
+      ['Valorisation & Livraison', 'Livraison clé en main. Si vous le souhaitez, nous vous accompagnons pour la location haut de gamme ou la revente.'],
+    ],
+    vision: 'Notre vision',
+    visionLead: `SB Design Riviera est née d’une vision${NB}: concevoir des résidences secondaires qui allient excellence architecturale et valeur durable.`,
+    visionSuite: 'Sur la Côte d’Azur, chaque propriété raconte une histoire de lumière, de paysage et d’élégance. Notre rôle est de révéler ce potentiel — et de l’amplifier.',
+    pourQui: `Pour qui${NB}?`, pourQuiAside: 'Nous accompagnons ceux qui voient dans l’immobilier un art de vivre — et un investissement',
+    pq: [
+      ['Propriétaires privés', 'Résidences secondaires haut de gamme', 'Vous possédez une résidence secondaire sur la Côte d’Azur et souhaitez la transformer en un lieu d’exception. Nous concevons des espaces qui reflètent votre art de vivre tout en valorisant durablement votre patrimoine immobilier.'],
+      ['Investisseurs internationaux', 'Valoriser et louer votre bien', 'Vous investissez sur la Riviera française et cherchez le meilleur rendement pour votre bien. Nous le transformons pour qu’il se loue et se revende mieux : location saisonnière haut de gamme, revente ou valorisation complète.'],
+      ['Acquéreurs exigeants', 'Projet clé en main sur-mesure', 'Vous venez d’acquérir un bien d’exception et souhaitez un projet clé en main — de la conception architecturale au raffinement intérieur, avec un accompagnement total, une sélection de mobilier premium et une livraison sans compromis.'],
+      ['Agences immobilières', 'Après la vente, la transformation', 'Vous vendez des biens de prestige sur la Côte d’Azur. Après l’achat, SB Design Riviera peut concevoir et gérer la transformation complète du bien : un argument de plus pour vos clients.'],
+    ],
+    agences: 'Découvrir l’espace agences',
+    projet: 'Votre projet', finT: 'Transformons votre vision en réalité', finTxt: 'Contactez-nous pour un premier échange confidentiel.',
+    ecrire: 'Écrire', rdv: 'Prendre rendez-vous', rdvTxt: 'Une consultation personnalisée et sans engagement', decrire: 'Décrire mon projet',
+    appeler: 'Appeler', heures: `Lundi – samedi${NB}: 10 h – 12 h / 14 h – 18 h 30`, mail: 'E-mail', mailTxt: 'Chaque projet commence par une conversation.', mailGo: 'Écrire un e-mail',
+    var: 'Var', am: 'Alpes-Maritimes',
+  },
+  en: {
+    h1: `Your interior architect on the French${NB}Riviera` /* 08/12 : « interior architect » = mot-clé du H1 d'origine (Interior Architect — French Riviera) */,
+    heroSub: 'We design your villa and manage the whole project, with our own teams for the finishing works, from the first sketch to handing over the keys.' /* À VALIDER */,
+    brefT: 'Welcome to SB Design',
+    bref: [ /* À VALIDER */
+      ['Who we are', 'An interior design studio based on the French Riviera, with a showroom boutique and a design office in Lyon, home to three interior designers.'],
+      ['What we do', 'Design and transformation of high-end secondary residences for private owners and international investors: renovation, construction, bespoke furniture, delivered turnkey.'],
+      ['What we bring', 'Our own teams carry out the finishing works (air conditioning, plumbing, heating, bespoke joinery): one single contact, controlled execution and timelines.'],
+    ],
+    decouvrir: 'Discover our projects',
+    real: 'Our projects' /* À VALIDER */, realAside: 'Discover a selection of our most iconic projects', tous: 'View all our villas' /* À VALIDER */, sf: 'What we do',
+    types: { renovation: 'Renovation', construction: 'Construction' },
+    zonesT: 'From Le Lavandou to Villefranche-sur-Mer' /* À VALIDER */,
+    zonesTxt: 'We design and renovate homes across the Var and the Alpes-Maritimes. Every town has its own architecture, planning rules and craftsmen: these are the areas we work in.',
+    approche: 'Our approach' /* À VALIDER */, approcheAside: 'Three complementary expertises to design, transform and enhance your property assets',
+    suite: 'Read more' /* À VALIDER */, processus: 'Our process', savoirFaire: 'What we do', clim: 'Invisible air conditioning',
+    exp: [
+      ['Architectural design', 'From initial vision to execution plans, we design spaces that combine Mediterranean aesthetics with contemporary standards.', 'From the very first sketch, every project is designed to add value to your property: a home built to last and to keep its value.', ['Complete architectural studies and photorealistic renders', 'Volume and natural light optimisation', 'Selection of premium and sustainable materials']],
+      ['Interior refinement', 'Beyond structure, we orchestrate interior refinement with absolute rigour.', 'Furniture and material selection from Italian and European houses of excellence, complete site coordination and turnkey delivery.', ['Exclusive partnerships with Italian and European houses of excellence', 'Bespoke luxury kitchens', 'Complete coordination and regular quality reporting']],
+      ['Property enhancement', 'What sets us apart: every intervention is designed to add value to your property.', 'We fit it out for what you plan to do with it: luxury seasonal rental, resale or consolidating your assets.', ['Market analysis and optimal property positioning', 'Optimisation for premium rental (Airbnb Luxe, property management)']],
+    ],
+    etapes: [
+      ['Listen & Analyse', 'Understanding your project, analysing the property’s potential and setting your goals together: living there, renting it out or selling it.'],
+      ['Design', 'Plans, 3D views and materials: Mediterranean architecture that is pleasant to live in every day and adds value to your property.'],
+      ['Build & Refinement', 'Our teams carry out the finishing works and coordinate every trade; furniture and kitchens come from leading Italian and European houses.'],
+      ['Enhancement & Delivery', 'Turnkey delivery. If you wish, we support you with luxury rental or resale.'],
+    ],
+    vision: 'Our vision',
+    visionLead: 'SB Design Riviera was founded on a clear vision: to design secondary residences that combine architectural excellence with lasting value.',
+    visionSuite: 'On the French Riviera, every property tells a story of light, landscape and elegance. Our role is to reveal this potential — and amplify it.',
+    pourQui: 'Who we serve' /* À VALIDER */, pourQuiAside: 'We support those who see real estate as an art of living — and an investment',
+    pq: [
+      ['Private owners', 'High-end secondary residences', 'You own a secondary residence on the French Riviera and wish to transform it into an exceptional space. We design environments that reflect your lifestyle while sustainably enhancing your property assets.'],
+      ['International investors', 'Add value and rent out', 'You invest on the French Riviera and want the best return from your property. We transform it so that it rents and sells better: luxury seasonal rental, resale or a complete upgrade.'],
+      ['Discerning buyers', 'Bespoke turnkey project', 'You’ve just acquired an exceptional property and want a turnkey project — from architectural design to interior refinement, with complete support, premium furniture selection and uncompromising delivery.'],
+      ['Real estate agencies', 'After the sale, the transformation', 'You sell prestige properties on the French Riviera. After the purchase, SB Design Riviera can design and manage the complete transformation of the property: one more argument for your clients.'],
+    ],
+    agences: 'Discover the agents’ area',
+    projet: 'Your project', finT: 'Let’s transform your vision into reality', finTxt: 'Contact us for a first confidential discussion.',
+    ecrire: 'Write', rdv: 'Book a consultation', rdvTxt: 'A personalised, no-obligation consultation', decrire: 'Describe my project' /* À VALIDER */,
+    appeler: 'Call', heures: 'Monday – Saturday: 10am – 12pm / 2pm – 6:30pm', mail: 'Email', mailTxt: 'Every project begins with a conversation.', mailGo: 'Send an email' /* À VALIDER */,
+    var: 'Var', am: 'Alpes-Maritimes',
+  },
+  it: {
+    h1: `Il vostro architetto d’interni in Costa${NB}Azzurra` /* À VALIDER */,
+    heroSub: 'Progettiamo la vostra villa e gestiamo tutto il cantiere, con le nostre squadre per le finiture, dal primo schizzo alla consegna delle chiavi.' /* À VALIDER */,
+    brefT: 'Benvenuti da SB Design',
+    bref: [ /* À VALIDER */
+      ['Chi siamo', 'Uno studio di architettura d’interni con sede in Riviera e, a Lione, una boutique showroom e un ufficio di progettazione con tre architetti d’interni.'],
+      ['Cosa facciamo', 'Progettazione e trasformazione di residenze secondarie di lusso per proprietari e investitori internazionali: ristrutturazione, costruzione, arredi su misura, chiavi in mano.'],
+      ['Cosa vi offriamo', 'Le nostre squadre realizzano direttamente le finiture (climatizzazione, idraulica, riscaldamento, arredi su misura): un solo interlocutore, un’esecuzione e tempi sotto controllo.'],
+    ],
+    decouvrir: 'Scopri i nostri progetti',
+    real: 'Le nostre realizzazioni', realAside: 'Scoprite una selezione dei nostri progetti più iconici', tous: 'Vedi tutte le nostre ville' /* À VALIDER */, sf: 'Il nostro savoir-faire',
+    types: { renovation: 'Ristrutturazione', construction: 'Costruzione' },
+    zonesT: 'Da Le Lavandou a Villefranche-sur-Mer' /* À VALIDER */,
+    zonesTxt: 'Progettiamo e ristrutturiamo residenze nel Var e nelle Alpi Marittime. Ogni comune ha la sua architettura, le sue regole urbanistiche e i suoi artigiani: ecco le zone in cui interveniamo.',
+    approche: 'Il nostro approccio' /* À VALIDER */, approcheAside: 'Tre competenze complementari per progettare, trasformare e valorizzare il vostro patrimonio',
+    suite: 'Leggi di più' /* À VALIDER */, processus: 'Il nostro processo', savoirFaire: 'Servizi', clim: 'Climatizzazione invisibile',
+    exp: [
+      ['Concezione architettonica', 'Dalla visione iniziale ai piani esecutivi, progettiamo spazi che coniugano estetica mediterranea ed esigenze contemporanee.', 'Ogni progetto integra fin dalla concezione una riflessione sulla valorizzazione patrimoniale: un luogo di vita pensato per durare e mantenere il suo valore.', ['Studi architettonici completi e render fotorealistici', 'Ottimizzazione dei volumi e della luce naturale', 'Selezione di materiali pregiati e sostenibili']],
+      ['Raffinatezza degli interni' /* À VALIDER */, 'Oltre alla struttura, curiamo la raffinatezza degli interni con un’esigenza assoluta.', 'Selezione di mobili e materiali presso case d’eccellenza italiane ed europee, coordinamento completo del cantiere e consegna chiavi in mano.', ['Partnership esclusivi con case d’eccellenza italiane ed europee', 'Cucine su misura di alta gamma', 'Coordinamento completo e reporting qualità regolare']],
+      ['Valorizzazione patrimoniale', 'Ciò che ci distingue: ogni intervento è pensato per dare valore al vostro bene.', 'Lo allestiamo in base a ciò che ne farete: affitto stagionale di lusso, rivendita o consolidamento del patrimonio.', ['Analisi di mercato e posizionamento ottimale del bene', 'Ottimizzazione per l’affitto di lusso (Airbnb Luxe, gestione locativa)']],
+    ],
+    etapes: [
+      ['Ascolto & Analisi', 'Comprendere il vostro progetto, analizzare il potenziale del bene e fissare insieme gli obiettivi: viverci, affittarlo o rivenderlo.'],
+      ['Progettazione', 'Piante, viste 3D e materiali: un’architettura mediterranea, piacevole da vivere ogni giorno, che valorizza il vostro bene.'],
+      ['Realizzazione & Raffinatezza', 'Le nostre squadre realizzano le finiture e coordinano ogni mestiere; mobili e cucine provengono da grandi case italiane ed europee.'],
+      ['Valorizzazione & Consegna', 'Consegna chiavi in mano. Se lo desiderate, vi accompagniamo per l’affitto di lusso o la rivendita.'],
+    ],
+    vision: 'La nostra visione',
+    visionLead: 'SB Design Riviera nasce da una visione chiara: progettare residenze secondarie che uniscono eccellenza architettonica e valore duraturo.',
+    visionSuite: 'Sulla Costa Azzurra, ogni proprietà racconta una storia di luce, paesaggio ed eleganza. Il nostro ruolo è rivelare questo potenziale — e amplificarlo.',
+    pourQui: 'Per chi?' /* À VALIDER */, pourQuiAside: 'Accompagniamo chi vede nell’immobiliare un’arte del vivere — e un investimento',
+    pq: [
+      ['Proprietari privati', 'Residenze secondarie di lusso', 'Possedete una residenza secondaria sulla Costa Azzurra e desiderate trasformarla in un luogo d’eccezione. Progettiamo spazi che riflettono il vostro stile di vita, valorizzando in modo duraturo il vostro patrimonio immobiliare.'],
+      ['Investitori internazionali', 'Valorizzare e affittare', 'Investite sulla Riviera francese e cercate il miglior rendimento per il vostro bene. Lo trasformiamo perché si affitti e si rivenda meglio: affitto stagionale di lusso, rivendita o valorizzazione completa.'],
+      ['Acquirenti esigenti', 'Progetto chiavi in mano su misura', 'Avete appena acquisito un bene d’eccezione e desiderate un progetto chiavi in mano — dalla concezione architettonica alla raffinatezza degli interni, con un accompagnamento totale, una selezione di mobili premium e una consegna senza compromessi.'],
+      ['Agenzie immobiliari', 'Dopo la vendita, la trasformazione', 'Vendete immobili di prestigio sulla Costa Azzurra. Dopo l’acquisto, SB Design Riviera può progettare e gestire la trasformazione completa del bene: un argomento in più per i vostri clienti.'],
+    ],
+    agences: 'Scoprire l’area agenzie',
+    projet: 'Il vostro progetto', finT: 'Trasformiamo la vostra visione in realtà', finTxt: 'Contattateci per un primo scambio confidenziale.',
+    ecrire: 'Scriveteci', rdv: 'Prenota un appuntamento', rdvTxt: 'Una consulenza personalizzata e senza impegno', decrire: 'Descrivere il mio progetto' /* À VALIDER */,
+    appeler: 'Chiamateci', heures: 'Lunedì – sabato: 10–12 / 14–18:30', mail: 'E-mail', mailTxt: 'Ogni progetto inizia con una conversazione.', mailGo: 'Inviare un’e-mail' /* À VALIDER */,
+    var: 'Var', am: 'Alpi Marittime',
+  },
+}[lang];
+
+/* Villas (projects.ts : titre, lieu, type) avec la photo de la grille U1 (choix de Dino, 04/12) */
+const va = (n: number) => `/images/projets/villa-azur-shooting/villa-azur-shooting-${String(n).padStart(2, '0')}.jpg`;
+const VILLAS: [string, string, 'renovation' | 'construction', string, string][] = [
+  ['Villa Azur', 'Rayol-Canadel-sur-Mer', 'renovation', 'villa-azur', va(36)],
+  ['Villas Bormes-les-Mimosas', 'Bormes-les-Mimosas', 'construction', 'bormes-les-mimosas', '/images/projets/bormes-les-mimosas-7.jpg'],
+  ['Villa Aiguebelle', 'Aiguebelle, Lavandou', 'renovation', 'villa-aiguebelle', '/images/projets/aiguebelle-10.jpeg'],
+  ['Villa Villefranche-sur-Mer', 'Villefranche-sur-Mer', 'renovation', 'villa-villefranche-sur-mer', '/images/projets/villefranche-sur-mer-1.jpg'],
+  ['Villa Pramousquier', 'Pramousquier, Lavandou', 'construction', 'villa-pramousquier', '/images/projets/pramousquier-2.jpg'],
+  ['Villa La Croix-Valmer', 'La Croix-Valmer', 'construction', 'villa-la-croix-valmer', '/images/projets/la-croix-valmer-2.jpg'],
+];
+
+/* 07/12 (Dino) : même photo que la fiche du projet (projects.ts › coverImage), pour que la photo cliquée soit celle qui s'ouvre */
+const COUV = Object.fromEntries(projects.map((p) => [p.slug, p.coverImage]));
+
+/* Photo d'ouverture : paysage sur ordinateur, portrait sur téléphone (photos.json) */
+type M = { w: number; h: number; l: number[]; b: string };
+const PJ = photos as Record<string, M>;
+const ss = (m: M, e: string) => m.l.map((x) => `${m.b}-${x}.${e} ${x}w`).join(', ');
+const O1 = PJ[va(2)], O2 = PJ[va(47)];
+const ALT_O = ['Terrasse et piscine de la Villa Azur face à la mer, au Rayol-Canadel-sur-Mer', 'Villa Azur terrace and pool facing the sea, Rayol-Canadel-sur-Mer', 'Terrazza e piscina di Villa Azur di fronte al mare, a Rayol-Canadel-sur-Mer'][k];
+const ouverture = `<picture><source media="(max-width: 767px)" type="image/avif" srcset="${ss(O2, 'avif')}" sizes="100vw"><source media="(max-width: 767px)" type="image/webp" srcset="${ss(O2, 'webp')}" sizes="100vw">`
+  + `<source type="image/avif" srcset="${ss(O1, 'avif')}" sizes="100vw"><source type="image/webp" srcset="${ss(O1, 'webp')}" sizes="100vw">`
+  + `<img src="${O1.b}-${O1.l[0]}.webp" width="${O1.w}" height="${O1.h}" alt="${ALT_O}" loading="eager" fetchpriority="high" decoding="async"></picture>`;
+
+/* Zones : simple mention des villes, liens gardés pour le référencement (U1) */
+const ZN: Record<string, [string, string, string]> = {
+  'bormes-les-mimosas': ['Bormes-les-Mimosas', 'Bormes-les-Mimosas', 'Bormes-les-Mimosas'],
+  'le-lavandou': ['Le Lavandou', 'Le Lavandou', 'Le Lavandou'],
+  'var': ['Corniche des Maures', 'Corniche des Maures', 'Corniche des Maures'],
+  'rayol-canadel': ['Rayol-Canadel-sur-Mer', 'Rayol-Canadel-sur-Mer', 'Rayol-Canadel-sur-Mer'],
+  'ramatuelle': ['Ramatuelle', 'Ramatuelle', 'Ramatuelle'],
+  'saint-tropez': ['Golfe de Saint-Tropez', 'Gulf of Saint-Tropez', 'Golfo di Saint-Tropez'],
+  'sainte-maxime': ['Sainte-Maxime', 'Sainte-Maxime', 'Sainte-Maxime'],
+  'cannes': ['Cannes', 'Cannes', 'Cannes'],
+  'mougins': ['Mougins', 'Mougins', 'Mougins'],
+  'antibes': ['Antibes', 'Antibes', 'Antibes'],
+  'nice': ['Nice & Villefranche-sur-Mer', 'Nice & Villefranche-sur-Mer', 'Nizza & Villefranche-sur-Mer'],
+  'cap-ferrat': ['Cap-Ferrat', 'Cap-Ferrat', 'Cap-Ferrat'],
+};
+const esc = (t: string) => t.replace(/&/g, '&amp;');
+const villes = Object.keys(ZN).map((z) => `<a class="nw" href="${L(`/architecte-interieur-${z}/`)}">${esc(ZN[z][k])}</a>`).join(`<span aria-hidden="true">${NB}· </span>`);
+const ancres = ['renovation', 'design', 'prestige'];
+const SF: [string, string, string, string[]][] = [
+  [TX.types.renovation, `${L('/projets/')}?type=renovation`, va(17), ['Cuisine rénovée de la Villa Azur', 'Renovated kitchen at Villa Azur', 'Cucina ristrutturata di Villa Azur']],
+  [TX.types.construction, `${L('/projets/')}?type=construction`, '/images/projets/bormes-les-mimosas-7.jpg', ['Villa construite à Bormes-les-Mimosas, à la tombée du jour', 'Villa built in Bormes-les-Mimosas, at dusk', 'Villa costruita a Bormes-les-Mimosas, al tramonto']],
+  [TX.clim, climPaths[lang as ClimLang], '/images/projets/villa-azur-62.jpeg', ['Climatisation invisible intégrée au plafond d’un séjour de la Villa Azur', 'Invisible air conditioning built into the ceiling of a Villa Azur living room', 'Climatizzazione invisibile integrata nel soffitto di un soggiorno di Villa Azur']],
+];
+const AGENCES = { fr: '/partenaires-agences-var/', en: '/en/real-estate-agents/', it: '/it/partner-agenzie-immobiliari/' }[lang];
+const replie = (suite: string, extra = '') => `<details class="suite"><summary><span>${TX.suite}</span></summary><div class="suite-c">${suite ? `<p>${suite}</p>` : ''}${extra}</div></details>`;
+---
+<section class="d-ouv" aria-labelledby="t-h1">
+  <div class="d-ouv-ph" set:html={ouverture} />
+  <div class="wrap d-ouv-txt">
+    <h1 id="t-h1" set:html={TX.h1} />
+    <p class="d-ouv-sous">{TX.heroSub}</p>
+    <a class="d-bas" href="#realisations">{TX.decouvrir} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<section class="section d-bref" aria-labelledby="t-bref"><div class="wrap">
+  <h2 class="filet" id="t-bref">{TX.brefT}</h2>
+  <dl class="d-bref-l" data-reveal-group>
+    {TX.bref.map((b) => <div data-reveal><dt class="label">{b[0]}</dt><dd>{b[1]}</dd></div>)}
+  </dl>
+</div></section>
+
+<section class="section bg-lin" id="realisations" aria-labelledby="t-real"><div class="wrap">
+  <div class="sec-tete" data-reveal-group><h2 class="filet" id="t-real" data-reveal>{TX.real}</h2><p class="sec-aside" data-reveal>{TX.realAside}</p></div>
+  <ul class="d-rg">
+    {VILLAS.map((v) => (
+      <li><a href={L(`/projets/${v[3]}/`)}><div class="d-rg-ph" style={`view-transition-name: photo-${v[3]}; view-transition-class: photo-projet`}><Photo src={COUV[v[3]] ?? v[4]} alt={`${v[0]} — ${v[1]}`} sizes="(min-width: 1300px) 400px, (min-width: 768px) 31vw, 92vw" /></div>
+        <div class="d-rg-txt"><h3>{v[0]} <span class="arr" aria-hidden="true">→</span></h3><p>{v[1]}{NB}· {TX.types[v[2]]}</p></div></a></li>
+    ))}
+  </ul>
+  <p class="d-rg-tous"><a class="btn-link" href={L('/projets/')}><span class="btn-txt">{TX.tous}</span> <Fragment set:html={FL} /></a></p>
+</div></section>
+
+<section class="section d-sf" aria-labelledby="t-sf"><div class="wrap">
+  <div class="sec-tete"><h2 class="filet" id="t-sf">{TX.sf}</h2></div>
+  <ul class="d-sf-liste">
+    {SF.map(([t, h, x, a]) => <li><a href={h}><div class="d-sf-ph"><Photo src={x} alt={a[k]} sizes="(min-width: 1100px) 330px, (min-width: 768px) 31vw, 92vw" /></div><span class="d-sf-t">{t} <Fragment set:html={FL} /></span></a></li>)}
+  </ul>
+</div></section>
+
+<section class="section" id="zones" aria-labelledby="t-zones"><div class="wrap">
+  <div class="media mx-pano mx-pano-2" data-reveal set:html={pic('piscine-baie', '(min-width: 1440px) 1360px, 100vw')} />
+  <div class="grid mx-zones" data-reveal-group>
+    <h2 class="filet mx-z-titre" id="t-zones" data-reveal set:html={nw(TX.zonesT)} />
+    <p class="muted mx-z-intro" data-reveal>{TX.zonesTxt}</p>
+    <p class="d-villes" set:html={villes} />
+  </div>
+</div></section>
+
+<section class="section bg-lin" id="approche" aria-labelledby="t-approche"><div class="wrap">
+  <div class="sec-tete" data-reveal-group><h2 class="filet" id="t-approche" data-reveal>{TX.approche}</h2><p class="sec-aside" data-reveal>{TX.approcheAside}</p></div>
+  <ol class="ap-liste" data-reveal-group>
+    {TX.exp.map((e, i) => (
+      <li data-reveal><h3 class="ap-t"><a href={`${L('/expertise/')}#${ancres[i]}`}><span class="trait">{e[0]}</span></a></h3>
+        <div class="ap-c"><p>{e[1]}</p><Fragment set:html={replie(e[2] as string, '<ul class="pts">' + (e[3] as string[]).map((p) => `<li>${p}</li>`).join('') + '</ul>')} /></div></li>
+    ))}
+  </ol>
+  <div class="proc-court" id="processus" data-reveal-group><h2 class="label proc-h" id="t-processus" data-reveal>{TX.processus}</h2>
+    <ol class="proc-etapes" data-reveal>{TX.etapes.map((e) => <li><h3>{e[0]}</h3><p>{e[1]}</p></li>)}</ol></div>
+</div></section>
+
+<section class="section cr-vision" id="vision" aria-labelledby="t-vision"><div class="wrap">
+  <div class="grid" data-reveal-group>
+    <h2 class="filet cr-v-label" id="t-vision" data-reveal>{TX.vision}</h2>
+    <div class="prose cr-v-txt" data-reveal><p class="prose-encre">{TX.visionLead}</p><Fragment set:html={replie(TX.visionSuite)} /></div>
+  </div>
+  <div class="media mx-pano" data-reveal set:html={pic('piscine-horizon', '(min-width: 1440px) 1360px, 100vw')} />
+</div></section>
+
+<section class="section bg-lin" id="pour-qui" aria-labelledby="t-pourqui"><div class="wrap">
+  <div class="sec-tete" data-reveal-group><h2 class="filet" id="t-pourqui" data-reveal>{TX.pourQui}</h2><p class="sec-aside" data-reveal>{TX.pourQuiAside}</p></div>
+  <ul class="pq pq-4" data-reveal-group>
+    {TX.pq.map((p, i) => <li data-reveal><h3>{p[0]}</h3><p class="label">{p[1]}</p><Fragment set:html={replie(p[2], i === 3 ? `<a class="btn-link" href="${AGENCES}"><span class="btn-txt">${TX.agences}</span> ${FL}</a>` : '')} /></li>)}
+  </ul>
+</div></section>
+
+<section class="section" id="votre-projet" aria-labelledby="t-fin"><div class="wrap">
+  <div class="grid invite" data-reveal-group>
+    <div class="inv-media media r-4-3" data-reveal set:html={pic('chambre-mer', '(min-width: 900px) 56vw, 92vw')} />
+    <div class="inv-txt" data-reveal><p class="label">{TX.projet}</p><h2 id="t-fin">{TX.finT}</h2><p class="muted">{TX.finTxt}</p></div>
+  </div>
+  <ul class="grid trio" data-reveal-group>
+    <li data-reveal><button type="button" data-contact-open="devis" data-suivi="contact_devis"><span class="label">{TX.ecrire}</span><b>{TX.rdv}</b><small>{TX.rdvTxt}</small><span class="trio-go">{TX.decrire} <Fragment set:html={FL} /></span></button></li>
+    <li data-reveal><a data-suivi="click_tel" href="tel:+33609459245"><span class="label">{TX.appeler}</span><b>{TEL}</b><small>{TX.heures}</small><span class="trio-go">{TX.appeler} <Fragment set:html={FL} /></span></a></li>
+    <li data-reveal><a data-suivi="click_email" href="mailto:info@sbdesign.fr"><span class="label">{TX.mail}</span><b>info@sbdesign.fr</b><small>{TX.mailTxt}</small><span class="trio-go">{TX.mailGo} <Fragment set:html={FL} /></span></a></li>
+  </ul>
+</div></section>

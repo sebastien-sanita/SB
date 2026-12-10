@@ -1,0 +1,363 @@
+---
+/**
+ * V3.2 SB (04/12) : copie de sections/AgenceForm.astro où SEULES LES CLASSES changent (habillage V3.2) ; nom, action,
+ * enctype, champs, valeurs, champ caché subject et scripts strictement identiques.
+ * AgenceForm — formulaire « Soumettre un bien » des pages partenaires agences (FR/EN/IT).
+ *
+ * Netlify Forms, formulaire `agence-var`, ENVOI NATIF (pas d'AJAX, pas de TrackingFields) :
+ * un script côté client (Mail) lit la notification e-mail. Ne pas renommer les champs,
+ * ne pas modifier le champ caché `subject` ni les `value` des options : ils sont lus tels quels.
+ * Seuls les libellés visibles sont traduits. Détail : docs/formulaire-pipedrive.md.
+ */
+import { agencesContent, agencesEmail, agencesMerciPaths, type AgencesLang } from '@/data/partenaires-agences';
+
+interface Props { lang: AgencesLang; }
+const { lang } = Astro.props;
+const f = agencesContent[lang].form;
+const o = f.options;
+const fx = f.fichiers;
+
+// Valeurs envoyées (français, identiques dans les deux langues)
+const typeBien = ['Villa', 'Appartement', 'Maison'] as const;
+const etat = ['rafraichir', 'renover', 'lourd', 'bon'] as const;
+const acquereur = ['non', 'oui'] as const;
+const copropriete = ['oui', 'non'] as const;
+const dpeClasses = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+const travaux = ['salle de bain', 'cuisine', 'climatisation', 'menuiseries', 'sols', 'électricité', 'redistribution'] as const;
+
+const labelCls = undefined;
+const inputCls = undefined;
+const selectCls = undefined;
+const fileCls = 'agf-fichier';
+const legendCls = 'cform-titre t-label';
+const fieldsetCls = 'cbloc';
+const gridCls = 'agf-grille';
+const checkLabelCls = 'agf-case';
+const checkCls = undefined;
+const optionalCls = 'opt';
+---
+
+<form
+  class="cform agence-form"
+  id="agence-form"
+  data-msg-toomany={fx.tooMany}
+  data-msg-notpdf={fx.notPdf}
+  data-msg-total={fx.total}
+  data-msg-toobig={fx.tooBig}
+  data-msg-wait={fx.wait}
+  data-email={agencesEmail}
+  data-unit={lang === 'fr' ? 'Mo' : 'MB'}
+  name="agence-var"
+  method="POST"
+  action={agencesMerciPaths[lang]}
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  enctype="multipart/form-data"
+>
+  <input type="hidden" name="form-name" value="agence-var" />
+  <input type="hidden" name="subject" value="[RS.D AGENCE] SB Design Var — Nouveau mandat" />
+  <input type="hidden" name="travaux" id="travaux" value="" />
+  <input type="hidden" name="documents" id="documents" value="" />
+  <p class="hidden" aria-hidden="true">
+    <label>{f.honeypot} <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <fieldset class={fieldsetCls}>
+    <legend class={legendCls}><span class="agf-etape">1&nbsp;/&nbsp;4</span>{f.legendAgence}</legend>
+    <div class={gridCls}>
+      <div class="field">
+        <label for="agence" class={labelCls}>{f.agence}</label>
+        <input type="text" id="agence" name="agence" required autocomplete="organization" class={inputCls} />
+      </div>
+      <div class="field">
+        <label for="agent" class={labelCls}>{f.agent}</label>
+        <input type="text" id="agent" name="agent" required autocomplete="name" class={inputCls} />
+      </div>
+      <div class="field">
+        <label for="telephone" class={labelCls}>{f.telephone}</label>
+        <input type="tel" id="telephone" name="telephone" required autocomplete="tel" class={inputCls} />
+      </div>
+      <div class="field">
+        <label for="email" class={labelCls}>{f.email}</label>
+        <input type="email" id="email" name="email" required autocomplete="email" class={inputCls} />
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class={fieldsetCls}>
+    <legend class={legendCls}><span class="agf-etape">2&nbsp;/&nbsp;4</span>{f.legendBien}</legend>
+    <div class={gridCls}>
+      <div class="field agf-large">
+        <label for="adresse" class={labelCls}>{f.adresse}</label>
+        <input type="text" id="adresse" name="adresse" required class={inputCls} placeholder={f.adressePlaceholder} />
+      </div>
+      <div class="field">
+        <label for="type_bien" class={labelCls}>{f.typeBien}</label>
+        <select id="type_bien" name="type_bien" class={selectCls}>
+          {typeBien.map((v) => <option value={v}>{o.type_bien[v]}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="surface_m2" class={labelCls}>{f.surface}</label>
+        <input type="text" id="surface_m2" name="surface_m2" inputmode="numeric" class={inputCls} />
+      </div>
+      <div class="field">
+        <label for="prix_affiche" class={labelCls}>{f.prix}</label>
+        <input type="text" id="prix_affiche" name="prix_affiche" class={inputCls} />
+      </div>
+      <div class="field">
+        <label for="mois_en_vente" class={labelCls}>{f.mois}</label>
+        <input type="text" id="mois_en_vente" name="mois_en_vente" inputmode="numeric" class={inputCls} />
+      </div>
+      <div class="field">
+        <label for="etat" class={labelCls}>{f.etat}</label>
+        <select id="etat" name="etat" class={selectCls}>
+          {etat.map((v) => <option value={v}>{o.etat[v]}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="acquereur" class={labelCls}>{f.acquereur}</label>
+        <select id="acquereur" name="acquereur" class={selectCls}>
+          {acquereur.map((v) => <option value={v}>{o.ouiNon[v]}</option>)}
+        </select>
+      </div>
+      <div class="field agf-large" role="group" aria-labelledby="travaux-label">
+        <p id="travaux-label" class={labelCls}>{f.travaux}</p>
+        <div id="cases" class="agf-cases">
+          {travaux.map((v) => (
+            <label class={checkLabelCls}><input type="checkbox" value={v} class={checkCls} /><span>{o.travaux[v]}</span></label>
+          ))}
+        </div>
+      </div>
+      <div class="field agf-large">
+        <label for="message" class={labelCls}>{f.message}</label>
+        <textarea id="message" name="message" rows="4" ></textarea>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class={fieldsetCls}>
+    <legend class={legendCls}><span class="agf-etape">3&nbsp;/&nbsp;4</span>{f.legendAnalyse}</legend>
+    <p class="form-note">{f.analyseIntro}</p>
+    <div class={gridCls}>
+      <div class="field">
+        <label for="dpe_numero" class={labelCls}>{f.dpeNumero}</label>
+        <input type="text" id="dpe_numero" name="dpe_numero" maxlength="13" pattern={'[0-9A-Za-z]{13}'} title={f.dpeNumeroTitle} autocomplete="off" class={inputCls} placeholder={f.dpeNumeroPlaceholder} />
+      </div>
+      <div class="field">
+        <label for="dpe_classe" class={labelCls}>{f.dpeClasse}</label>
+        <select id="dpe_classe" name="dpe_classe" class={selectCls}>
+          <option value="">{o.dpeInconnu}</option>
+          {dpeClasses.map((v) => <option value={v}>{v}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="etage" class={labelCls}>{f.etage}</label>
+        <input type="text" id="etage" name="etage" inputmode="numeric" class={inputCls} />
+      </div>
+      <div class="field">
+        <label for="annee_construction" class={labelCls}>{f.annee}</label>
+        <input type="text" id="annee_construction" name="annee_construction" inputmode="numeric" class={inputCls} />
+      </div>
+      <div class="field">
+        <label for="copropriete" class={labelCls}>{f.copropriete}</label>
+        <select id="copropriete" name="copropriete" class={selectCls}>
+          {copropriete.map((v) => <option value={v}>{o.ouiNon[v]}</option>)}
+        </select>
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- Pièces jointes : PDF pour les documents ; une seule zone photos (4 max), réduites dans le navigateur
+       puis réparties dans photo1…photo4 (Netlify : un fichier par champ, 8 Mo par envoi). -->
+  <fieldset class={fieldsetCls}>
+    <legend class={legendCls}><span class="agf-etape">4&nbsp;/&nbsp;4</span>{fx.legend}</legend>
+    <p class="form-note">{fx.intro}</p>
+    <div class="agf-pile">
+      {fx.docs.map((d) => (
+        <div class="field">
+          <label for={d.name} class={labelCls}>{d.label} <span class={optionalCls}>(PDF, {f.optional})</span></label>
+          <input type="file" id={d.name} name={d.name} accept="application/pdf,.pdf" data-pdf class={fileCls} />
+        </div>
+      ))}
+      <div class="field">
+        <label for="photos_choix" class={labelCls}>{fx.photos} <span class={optionalCls}>(JPG, {f.optional})</span></label>
+        <p class="form-note">{fx.photosHint}</p>
+        <input type="file" id="photos_choix" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple class={fileCls} />
+        {[1, 2, 3, 4].map((i) => (
+          <input type="file" name={`photo${i}`} class="hidden" tabindex="-1" aria-hidden="true" />
+        ))}
+        <ul id="photos_liste" class="form-note agf-liste"></ul>
+      </div>
+      <div class="field">
+        <label for="lien_fichiers" class={labelCls}>{f.lienFichiers} <span class={optionalCls}>({f.optional})</span></label>
+        <p class="form-note">{f.lienHint}</p>
+        <input type="url" id="lien_fichiers" name="lien_fichiers" placeholder="https://" inputmode="url" class={inputCls} />
+      </div>
+    </div>
+    <p id="fichiers_total" class="form-note" aria-live="polite"></p>
+  </fieldset>
+
+  <div>
+    <button type="submit" class="btn btn-wide">
+      {f.submit} <span class="arr" aria-hidden="true">→</span>
+    </button>
+    <p class="form-note">
+      {f.filesNote} <a href={`mailto:${agencesEmail}`}>{agencesEmail}</a>.
+    </p>
+    <p class="form-note">{f.draftNote}</p>
+  </div>
+</form>
+
+<!-- Cases cochées « travaux » et « documents » → champs cachés, jointes par « , » (script du modèle client) -->
+<script is:inline>
+  (function () {
+    var form = document.getElementById('agence-form');
+    if (!form) return;
+    var joinChecked = function (id) {
+      return Array.prototype.slice
+        .call(document.querySelectorAll('#' + id + ' input:checked'))
+        .map(function (c) { return c.value; })
+        .join(', ');
+    };
+    form.addEventListener('submit', function () {
+      document.getElementById('travaux').value = joinChecked('cases');
+      /* « Pièces disponibles » (Pipedrive) : déduites des fichiers joints, mêmes valeurs qu'avant. */
+      var pieces = { dpe_fichier: 'dpe', diagnostics_fichier: 'diagnostics', plans_fichier: 'plans', photo1: 'photos', copro_fichier: 'reglement_copro, pv_ag', autre_fichier: 'urbanisme_anterieur, taxe_fonciere, factures_travaux' };
+      document.getElementById('documents').value = Object.keys(pieces).filter(function (n) {
+        var i = form.querySelector('input[name="' + n + '"]');
+        return i && i.files && i.files.length;
+      }).map(function (n) { return pieces[n]; }).join(', ');
+      /* Témoin lu par la page de remerciement pour l'événement GTM `agence_lead`. */
+      try { sessionStorage.setItem('rsd_agence_envoi', '1'); } catch (err) {}
+    });
+  })();
+</script>
+
+<!-- Fichiers : PDF seulement pour les documents, photos réduites (1600 px, JPG) et réparties dans photo1…photo4,
+     total limité à 8 Mo (limite Netlify) : l'envoi est bloqué avec un message au-delà. -->
+<script is:inline>
+  (function () {
+    var form = document.getElementById('agence-form');
+    if (!form || !window.DataTransfer) return;
+    var LIMIT = 8 * 1024 * 1024;
+    var picker = document.getElementById('photos_choix');
+    var slots = [1, 2, 3, 4].map(function (i) { return form.querySelector('input[name="photo' + i + '"]'); });
+    var list = document.getElementById('photos_liste');
+    var totalEl = document.getElementById('fichiers_total');
+    var busy = false;
+    var msg = function (k) { return form.getAttribute('data-msg-' + k); };
+    var fr = form.getAttribute('data-unit') === 'Mo';
+    var size = function (n) { return n < 1024 * 1024 ? Math.round(n / 1024) + (fr ? ' Ko' : ' KB') : (n / 1048576).toFixed(1).replace('.', fr ? ',' : '.') + (fr ? ' Mo' : ' MB'); };
+    var total = function () {
+      var t = 0;
+      form.querySelectorAll('input[type="file"][name]').forEach(function (i) { for (var k = 0; k < i.files.length; k++) t += i.files[k].size; });
+      return t;
+    };
+    var refresh = function () {
+      var t = total();
+      if (!t) { totalEl.textContent = ''; return; }
+      totalEl.textContent = msg('total') + (fr ? '\u00a0: ' : ': ') + size(t) + ' / 8 ' + form.getAttribute('data-unit') + (t > LIMIT ? ' — ' + msg('toobig') : '');
+      totalEl.style.color = t > LIMIT ? '#B4532A' : '';
+    };
+    var compress = function (file) {
+      return new Promise(function (resolve) {
+        if (!/^image\//.test(file.type)) return resolve(file);
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+          var k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+          var c = document.createElement('canvas');
+          c.width = Math.round(img.naturalWidth * k);
+          c.height = Math.round(img.naturalHeight * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          c.toBlob(function (b) {
+            if (!b || b.size >= file.size) return resolve(file);
+            resolve(new File([b], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }));
+          }, 'image/jpeg', 0.82);
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+        img.src = url;
+      });
+    };
+    picker.addEventListener('change', function () {
+      var files = Array.prototype.slice.call(picker.files);
+      var extra = files.length > 4;
+      files = files.slice(0, 4);
+      busy = true;
+      list.innerHTML = '<li>' + msg('wait') + '</li>';
+      Promise.all(files.map(compress)).then(function (out) {
+        slots.forEach(function (slot, i) {
+          var dt = new DataTransfer();
+          if (out[i]) dt.items.add(out[i]);
+          slot.files = dt.files;
+        });
+        list.innerHTML = '';
+        out.forEach(function (f) {
+          var li = document.createElement('li');
+          li.textContent = '✓ ' + f.name + ' · ' + size(f.size);
+          list.appendChild(li);
+        });
+        if (extra) {
+          var li = document.createElement('li');
+          li.textContent = msg('toomany');
+          li.style.color = '#B4532A';
+          list.appendChild(li);
+        }
+        busy = false;
+        refresh();
+      });
+    });
+    form.querySelectorAll('input[data-pdf]').forEach(function (input) {
+      input.addEventListener('change', function () {
+        var f = input.files[0];
+        if (f && !/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') {
+          alert(msg('notpdf'));
+          input.value = '';
+        }
+        refresh();
+      });
+    });
+    form.addEventListener('submit', function (e) {
+      if (busy || total() > LIMIT) {
+        e.preventDefault();
+        refresh();
+        totalEl.scrollIntoView({ block: 'center' });
+      }
+    });
+  })();
+</script>
+
+<!-- Brouillon : les réponses (hors fichiers) sont gardées dans ce navigateur jusqu'à l'envoi. -->
+<script is:inline>
+  (function () {
+    var form = document.getElementById('agence-form');
+    if (!form) return;
+    var KEY = 'sbd-agence-brouillon';
+    var fields = function () {
+      return Array.prototype.slice.call(form.querySelectorAll('input, select, textarea')).filter(function (el) {
+        return el.type !== 'file' && el.type !== 'hidden' && el.name !== 'bot-field' && (el.name || el.closest('#cases'));
+      });
+    };
+    var keyOf = function (el) { return el.name || ('case:' + el.value); };
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (saved) fields().forEach(function (el) {
+        var k = keyOf(el);
+        if (!(k in saved)) return;
+        if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!saved[k]; else el.value = saved[k];
+      });
+    } catch (e) {}
+    var save = function () {
+      var data = {};
+      fields().forEach(function (el) { data[keyOf(el)] = (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value; });
+      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+    };
+    form.addEventListener('input', save);
+    form.addEventListener('change', save);
+    form.addEventListener('submit', function (e) {
+      if (!e.defaultPrevented) { try { localStorage.removeItem(KEY); } catch (err) {} }
+    });
+  })();
+</script>

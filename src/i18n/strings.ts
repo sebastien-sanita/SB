@@ -10,7 +10,7 @@ const strings = {
     projets:    { fr: 'Projets',    en: 'Projects',   it: 'Progetti' },
     studio:     { fr: 'Expertise',   en: 'Expertise',  it: 'Competenze' },
     processus:  { fr: 'À propos',   en: 'About',      it: 'Chi Siamo' },
-    agence:     { fr: 'L\'Agence',   en: 'The Studio',  it: 'L\'Agenzia' },
+    agence:     { fr: 'Bureau d’études',   en: 'Design office',  it: 'Studio di progettazione' },  // 04/12 (Dino) : « Bureau d’études » au lieu de « L’Agence »
     contact:    { fr: 'Contact',    en: 'Contact',    it: 'Contatti' },
     accueil:    { fr: 'Accueil',    en: 'Home',       it: 'Home' },
     rdv:        { fr: 'Rendez-vous', en: 'Book a Call', it: 'Appuntamento' },
@@ -158,7 +158,7 @@ const strings = {
     s3Tag2:     { fr: 'Optimisation Locative', en: 'Rental Optimisation', it: 'Ottimizzazione Locativa' },
     s3Tag3:     { fr: 'Stratégie Patrimoine', en: 'Asset Strategy', it: 'Strategia Patrimoniale' },
     s3Desc: {
-      fr: 'Ce qui nous distingue : chaque intervention est pensée comme un asset enhancement. Nous intégrons une vision stratégique pour maximiser la valeur de votre bien — location saisonnière premium, revente optimisée ou consolidation de patrimoine international.',
+      fr: 'Ce qui nous distingue : chaque intervention est pensée comme une valorisation de votre patrimoine. Nous intégrons une vision stratégique pour maximiser la valeur de votre bien — location saisonnière premium, revente optimisée ou consolidation de patrimoine international.',
       en: 'What sets us apart: every intervention is designed as asset enhancement. We integrate a strategic vision to maximise your property\'s value — premium seasonal rental, optimised resale or international asset consolidation.',
       it: 'Ciò che ci distingue: ogni intervento è pensato come asset enhancement. Integriamo una visione strategica per massimizzare il valore del vostro bene — affitto stagionale premium, rivendita ottimizzata o consolidamento patrimoniale internazionale.',
     },
@@ -188,25 +188,6 @@ const strings = {
     fp3Tag: { fr: 'Rénovation', en: 'Renovation', it: 'Ristrutturazione' },
   },
 
-  // ── Section 03 — Portfolio ──────────────────────────────
-  portfolio: {
-    number:   { fr: '03 — Nos Réalisations', en: '03 — Our Projects', it: '03 — Le Nostre Realizzazioni' },
-    title1:   { fr: 'Nos', en: 'Our', it: 'Le Nostre' },
-    morphWords: {
-      fr: ['Réalisations', 'Projets', 'Créations'],
-      en: ['Projects', 'Works', 'Creations'],
-      it: ['Realizzazioni', 'Progetti', 'Creazioni'],
-    },
-    subtitle: {
-      fr: 'Découvrez une sélection de nos projets les plus emblématiques',
-      en: 'Discover a selection of our most iconic projects',
-      it: 'Scoprite una selezione dei nostri progetti più iconici',
-    },
-    cta: { fr: 'Voir tous nos projets', en: 'View All Projects', it: 'Vedi Tutti i Progetti' },
-    catRenovation:   { fr: 'Rénovation',   en: 'Renovation',   it: 'Ristrutturazione' },
-    catConstruction: { fr: 'Construction', en: 'Construction', it: 'Costruzione' },
-    catAmenagement:  { fr: 'Aménagement', en: 'Interior Design', it: 'Arredamento' },
-  },
 
   // ── Section 04 — Processus ──────────────────────────────
   processus: {
@@ -248,21 +229,6 @@ const strings = {
     },
   },
 
-  // ── Section 05 — Chiffres ───────────────────────────────
-  stats: {
-    number: { fr: '05 — En Chiffres', en: '05 — Key Figures', it: '05 — In Cifre' },
-    title:  { fr: 'En', en: 'Key', it: 'In' },
-    morphWords: {
-      fr: ['chiffres', 'bref', 'résumé'],
-      en: ['figures', 'brief', 'numbers'],
-      it: ['cifre', 'breve', 'numeri'],
-    },
-    stat1Label:    { fr: "Années d'expérience", en: 'Years of Experience', it: 'Anni di Esperienza' },
-    stat2Label:    { fr: 'Projets livrés', en: 'Projects Delivered', it: 'Progetti Consegnati' },
-    stat3Label:    { fr: 'Clients satisfaits', en: 'Client Satisfaction', it: 'Clienti Soddisfatti' },
-    stat4Label:    { fr: 'Valorisation moyenne*', en: 'Average Enhancement*', it: 'Valorizzazione Media*' },
-    stat4Sublabel: { fr: '*des biens rénovés vs état initial', en: '*of renovated properties vs initial state', it: '*dei beni ristrutturati vs stato iniziale' },
-  },
 
   // ── Section 06 — Pour Qui ───────────────────────────────
   pourQui: {
@@ -287,7 +253,7 @@ const strings = {
     card1Tag: { fr: 'Résidences secondaires haut de gamme', en: 'High-end secondary residences', it: 'Residenze secondarie di lusso' },
     card2Title: { fr: 'Investisseurs Internationaux', en: 'International Investors', it: 'Investitori Internazionali' },
     card2Desc: {
-      fr: 'Vous investissez sur la Riviera française et cherchez à maximiser le rendement de vos investment properties. Nous transformons chaque acquisition en actif performant — optimisation locative premium, stratégie de revente ou asset enhancement global.',
+      fr: 'Vous investissez sur la Riviera française et cherchez à maximiser le rendement de vos biens d\'investissement. Nous transformons chaque acquisition en actif performant — optimisation locative premium, stratégie de revente ou asset enhancement global.',
       en: 'You invest on the French Riviera and seek to maximise your investment property returns. We transform every acquisition into a performing asset — premium rental optimisation, resale strategy or global asset enhancement.',
       it: 'Investite sulla Riviera francese e cercate di massimizzare il rendimento delle vostre investment properties. Trasformiamo ogni acquisizione in un asset performante — ottimizzazione locativa premium, strategia di rivendita o asset enhancement globale.',
     },
@@ -395,7 +361,7 @@ const strings = {
     s3Title1: { fr: 'Valorisation', en: 'Property', it: 'Valorizzazione' },
     s3Title2: { fr: 'Patrimoniale', en: 'Enhancement', it: 'Patrimoniale' },
     s3Desc: {
-      fr: 'Chaque intervention est pensée comme un asset enhancement. Nous intégrons une vision stratégique pour maximiser la valeur de votre bien — location premium, revente optimisée ou consolidation de patrimoine.',
+      fr: 'Chaque intervention est pensée comme une valorisation de votre patrimoine. Nous intégrons une vision stratégique pour maximiser la valeur de votre bien — location premium, revente optimisée ou consolidation de patrimoine.',
       en: 'Every intervention is designed as asset enhancement. We integrate a strategic vision to maximise your property\'s value — premium rental, optimised resale or asset consolidation.',
       it: 'Ogni intervento è pensato come asset enhancement. Integriamo una visione strategica per massimizzare il valore del vostro bene — affitto premium, rivendita ottimizzata o consolidamento patrimoniale.',
     },
@@ -443,7 +409,7 @@ const strings = {
     historyTitle2: { fr: '& stratégie', en: '& strategy', it: '& strategia' },
     historyTitle3: { fr: 'au service de votre patrimoine', en: 'at the service of your assets', it: 'al servizio del vostro patrimonio' },
     historyP1: {
-      fr: 'SB Design Riviera est un studio d\'architecture et de property enhancement spécialisé dans les résidences secondaires haut de gamme sur la Côte d\'Azur. Notre approche unique fusionne excellence architecturale, raffinement intérieur et stratégie d\'asset enhancement.',
+      fr: 'SB Design Riviera est un studio d\'architecture et de valorisation immobilière spécialisé dans les résidences secondaires haut de gamme sur la Côte d\'Azur. Notre approche unique fusionne excellence architecturale, raffinement intérieur et stratégie de valorisation patrimoniale.',
       en: 'SB Design Riviera is an architecture and property enhancement studio specialising in high-end secondary residences on the French Riviera. Our unique approach fuses architectural excellence, interior refinement and asset enhancement strategy.',
       it: 'SB Design Riviera è uno studio di architettura e property enhancement specializzato in residenze secondarie di lusso sulla Costa Azzurra. Il nostro approccio unico fonde eccellenza architettonica, interior refinement e strategia di asset enhancement.',
     },
@@ -524,7 +490,7 @@ const strings = {
     formTitle2: { fr: 'un devis', en: 'quote', it: 'preventivo' },
     labelFirstname: { fr: 'Prénom', en: 'First Name', it: 'Nome' },
     labelLastname: { fr: 'Nom', en: 'Last Name', it: 'Cognome' },
-    labelEmail: { fr: 'Email', en: 'Email', it: 'Email' },
+    labelEmail: { fr: 'E-mail', en: 'Email', it: 'Email' },
     labelPhone: { fr: 'Téléphone', en: 'Phone', it: 'Telefono' },
     labelMessage: { fr: 'Votre message', en: 'Your Message', it: 'Il vostro messaggio' },
     placeholderFirstname: { fr: 'Votre prénom', en: 'Your first name', it: 'Il vostro nome' },
@@ -532,7 +498,7 @@ const strings = {
     placeholderEmail: { fr: 'votre@email.fr', en: 'your@email.com', it: 'vostra@email.it' },
     placeholderPhone: { fr: '06 00 00 00 00', en: '+33 6 00 00 00 00', it: '+33 6 00 00 00 00' },
     placeholderMessage: { fr: 'Décrivez votre projet...', en: 'Describe your project...', it: 'Descrivete il vostro progetto...' },
-    selectDefault: { fr: 'Sélectionnez...', en: 'Select...', it: 'Selezionate...' },
+    selectDefault: { fr: 'Sélectionnez…', en: 'Select…', it: 'Selezionate…' },
     /* Qualification commerciale (Pipedrive : Nature des travaux, Statut propriété, Budget déclaré,
        Timeline projet). La valeur envoyée est toujours le libellé FR de même index — cf. docs/formulaire-pipedrive.md. */
     labelNatureTravaux: { fr: 'Nature des travaux', en: 'Type of works', it: 'Tipo di lavori' },
@@ -568,9 +534,9 @@ const strings = {
     labelAddress: { fr: 'Adresse', en: 'Address', it: 'Indirizzo' },
     labelHours: { fr: 'Horaires', en: 'Hours', it: 'Orari' },
     hours: {
-      fr: 'Lundi — Samedi : 10h — 12h / 14h — 18h30\nDimanche : fermé',
-      en: 'Monday — Saturday: 10am — 12pm / 2pm — 6:30pm\nSunday: closed',
-      it: 'Lunedì — Sabato: 10 — 12 / 14 — 18:30\nDomenica: chiuso',
+      fr: 'Lundi – samedi : 10 h – 12 h / 14 h – 18 h 30\nDimanche : fermé',
+      en: 'Monday – Saturday: 10am – 12pm / 2pm – 6:30pm\nSunday: closed',
+      it: 'Lunedì – sabato: 10–12 / 14–18:30\nDomenica: chiuso',
     },
     followUs: { fr: 'Suivez-nous', en: 'Follow Us', it: 'Seguiteci' },
     formSuccess: {

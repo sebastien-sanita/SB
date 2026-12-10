@@ -71,7 +71,7 @@ Recette : un envoi de test depuis la page, vérifier que l’affaire arrive dans
 # Formulaire agences `agence-var` (ajout du 12/11/2026)
 
 Pages `/partenaires-agences-var/` (FR) et `/en/real-estate-agents/` (EN), composant
-`src/components/sections/AgenceForm.astro`. Ce formulaire part en
+`src/components/v32/AgenceFormV32.astro` (habillage V3.2 du 04/12, champs inchangés). Ce formulaire part en
 **envoi natif** (pas d’AJAX, pas de `TrackingFields`) vers Netlify Forms, et c’est la **notification e-mail**
 de Netlify qui est lue par le script de premier avis de Savério (dans Mail, sur son Mac).
 

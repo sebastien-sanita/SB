@@ -1,0 +1,42 @@
+---
+/** En-tête V3.2 SB : logo, 4 rubriques (mêmes liens que l'en-tête actuel, Contact passe dans le bouton), bouton « Prendre rendez-vous », menu mobile. */
+import type { Locale } from '@i18n/languages';
+import { getLocalizedPath, t } from '@i18n/utils';
+import { tv } from '@i18n/v32';
+interface Props { lang: Locale; rubrique?: string | null; langues: { lang: Locale; href: string }[] }
+const { lang, rubrique, langues } = Astro.props;
+const L = (p: string) => getLocalizedPath(p, lang);
+const liens = [
+  { id: 'projets', href: L('/projets/'), txt: t('nav', 'projets', lang) },
+  { id: 'expertise', href: L('/expertise/'), txt: t('nav', 'studio', lang) },
+  { id: 'agence', href: L('/agence/'), txt: t('nav', 'agence', lang) },
+  { id: 'a-propos', href: L('/a-propos/'), txt: t('nav', 'processus', lang) },
+];
+const cur = (id: string) => (rubrique === id ? 'page' : undefined);
+const tel = '+33&nbsp;6&nbsp;09&nbsp;45&nbsp;92&nbsp;45';
+---
+<a class="skip" href="#contenu">{tv('skip', lang)}</a>
+<header class="site-header" id="haut">
+  <div class="wrap header-in">
+    <a class="brand" href={L('/')} aria-label={tv('homeAria', lang)}><img src="/images/logo-sb-design.png" width="453" height="311" alt="SB Design Riviera"></a>
+    <nav class="nav" aria-label={tv('navMain', lang)}>
+      <ul>{liens.map((l) => <li><a href={l.href} aria-current={cur(l.id)}>{l.txt}</a></li>)}</ul>
+    </nav>
+    <div class="header-right">
+      <button class="btn header-contact" type="button" data-contact-open="devis" data-suivi="contact_devis">{tv('rdv', lang)}</button>
+      <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu"><span>{tv('menu', lang)}</span><i aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-label={tv('menu', lang)}>
+  <nav aria-label={tv('navMobile', lang)}>
+    <ol>{liens.map((l) => <li><a href={l.href} data-menu-close aria-current={cur(l.id)}>{l.txt}</a></li>)}</ol>
+  </nav>
+  <div class="menu-foot">
+    <button class="btn" type="button" data-contact-open="devis" data-suivi="contact_devis">{tv('contact', lang)} <span class="arr" aria-hidden="true">→</span></button>
+    <a data-suivi="click_tel" class="btn-link" href="tel:+33609459245" set:html={tel} />
+    <p set:html={`${t('common', 'location', lang)}<br>${tv('hoursShort', lang)}`} />
+    <p class="lang">{langues.map((a) => <a href={a.href} lang={a.lang} hreflang={a.lang} aria-current={a.lang === lang ? 'true' : undefined}>{a.lang.toUpperCase()}</a>)}</p>
+  </div>
+</div>

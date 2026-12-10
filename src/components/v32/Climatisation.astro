@@ -1,0 +1,146 @@
+---
+/**
+ * Climatisation invisible en villa V3.2 SB, FR/EN/IT : contenu src/data/climatisation-villa.ts (inchangé), même ordre que
+ * ClimPage.astro (arguments, formules, étapes, chantiers, FAQ + communes, formulaire de rappel). Numéros décoratifs retirés (§1).
+ * FORMULAIRE DE RAPPEL IDENTIQUE (Netlify Form « contact », source_lead « Page climatisation », champs cachés vides gardés :
+ * Netlify ne retient qu'une définition par nom de formulaire) ; envoi par src/scripts/contact-form.ts (ids contact-form,
+ * form-success, form-error ; classe « hidden »). Seul l'habillage change (classes du formulaire V3.2).
+ */
+import V32 from '@layouts/V32.astro';
+import PageTete from './PageTete.astro';
+import Photo from './Photo.astro';
+import { rangs } from './rangs';
+import TrackingFields from '@components/TrackingFields.astro';
+import type { Locale } from '@i18n/languages';
+import { getLocalizedPath } from '@i18n/index';
+import { faqSchema } from '@utils/seo';
+import { climContentByLang, climPaths, climFormuleValues, type ClimLang } from '@/data/climatisation-villa';
+import publication from '@/data/publication.json';
+interface Props { lang: ClimLang }
+const lang = Astro.props.lang as Locale;
+const c = climContentByLang[Astro.props.lang];
+const heroImage = '/images/projets/villa-azur-62.jpeg';
+const NB = '\u00a0';
+const nb = (s: string) => (lang === 'fr' ? s.replace(/ ([:;!?])/g, `${NB}$1`) : s);
+const climCommunes = [
+  ['/architecte-interieur-le-lavandou', 'Le Lavandou'],
+  ['/architecte-interieur-bormes-les-mimosas', 'Bormes-les-Mimosas'],
+  ['/architecte-interieur-rayol-canadel', 'Rayol-Canadel'],
+  ['/architecte-interieur-sainte-maxime', 'Sainte-Maxime'],
+  ['/architecte-interieur-ramatuelle', 'Ramatuelle'],
+];
+const climCommunesLabel: Record<ClimLang, string> = { fr: 'Nous intervenons notamment à', en: 'We work in particular in', it: 'Interveniamo in particolare a' };
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+<V32 lang={lang} title={c.meta.title} description={c.meta.description} ogImage={heroImage} schema={faqSchema(c.faq.items)} alternates={climPaths} noindex={!publication.agencesClimPubliees} sourceLead="Page climatisation" bodyClass="page-clim">
+  <PageTete lang={lang} label={c.hero.label} h1={`${c.hero.titlePrefix} ${c.hero.titleMorphWords[0]}`} sous={nb(c.hero.subtitle)} photo={heroImage} alt={c.hero.imageAlt} />
+
+  <section class="section" id="arguments" aria-labelledby="t-arguments">
+    <div class="wrap">
+      <div class="sec-tete" data-reveal-group>
+        <h2 class="filet" id="t-arguments" data-reveal>{c.arguments.title1} {c.arguments.title2}</h2>
+        <p class="sec-aside" data-reveal set:html={nb(c.arguments.intro)} />
+      </div>
+      <ul class="grid blocs" data-reveal-group>
+        {c.arguments.items.map((x) => <li data-reveal><p class="label">{x.tag}</p><h3>{x.title}</h3><p set:html={nb(x.text)} /></li>)}
+      </ul>
+      <div class="hero-actions clim-actions" data-reveal>
+        <a class="btn" href="#etude">{c.cta.etude} <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn-link" href="#formules"><span class="btn-txt">{c.cta.formules}</span> <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-lin" id="formules" aria-labelledby="t-formules">
+    <div class="wrap">
+      <div class="sec-tete" data-reveal-group>
+        <h2 class="filet" id="t-formules" data-reveal>{c.formules.title1} {c.formules.title2}</h2>
+        <p class="sec-aside" data-reveal set:html={nb(c.formules.intro)} />
+      </div>
+      <ul class="grid blocs" data-reveal-group>
+        {c.formules.items.map((x) => <li data-reveal><p class="label">{x.tag}</p><h3>{x.title}</h3><p set:html={nb(x.text)} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="etapes" aria-labelledby="t-etapes">
+    <div class="wrap">
+      <div class="sec-tete" data-reveal-group><h2 class="filet" id="t-etapes" data-reveal>{c.etapes.title1} {c.etapes.title2}</h2></div>
+      <ol class="grid blocs etapes" data-reveal-group>
+        {c.etapes.steps.map((s, i) => <li data-reveal><span class="t-num">{pad(i)}</span><h3>{s.title}</h3><p set:html={nb(s.text)} /></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-lin" id="chantiers" aria-labelledby="t-chantiers">
+    <div class="wrap">
+      <div class="sec-tete" data-reveal-group>
+        <h2 class="filet" id="t-chantiers" data-reveal>{c.chantiers.title1} {c.chantiers.title2}</h2>
+        <p class="sec-aside" data-reveal set:html={nb(c.chantiers.intro)} />
+      </div>
+      <div class="ex-photos rang-auto clim-chantiers" data-reveal-group>
+        {c.chantiers.items.map((x, j, t) => { const R = rangs(t.map((y) => y.src)); return (
+          <figure class:list={['ra', { 'ra-seul': R[j].seul }]} style={R[j].style} data-reveal>
+            <div class="media"><Photo src={x.src} alt={x.alt} sizes="(min-width: 900px) 46vw, 92vw" /></div>
+            <figcaption><span class="label">{x.tag}</span> <span set:html={nb(x.caption)} /></figcaption>
+          </figure>
+        ); })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="questions" aria-labelledby="t-faq">
+    <div class="wrap grid faq-grille">
+      <div class="faq-intro" data-reveal><h2 class="filet" id="t-faq">{c.faq.title1} {c.faq.title2}</h2></div>
+      <div class="faq" data-reveal>
+        {c.faq.items.map((f) => <details><summary><h3 set:html={nb(f.q)} /></summary><div class="faq-rep prose"><p set:html={nb(f.a)} /></div></details>)}
+        <p class="muted clim-communes">
+          {climCommunesLabel[Astro.props.lang]}{lang === 'fr' ? '\u00a0:' : ':'}{' '}
+          {climCommunes.map(([path, name], i) => <><a href={getLocalizedPath(path, lang)}>{name}</a>{i < climCommunes.length - 1 ? ' · ' : '.'}</>)}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-lin" id="etude" aria-labelledby="t-etude">
+    <div class="wrap">
+      <div class="grid intro-projet" data-reveal-group>
+        <div data-reveal>
+          <h2 class="filet" id="t-etude">{c.form.title1} {c.form.title2}</h2>
+          <p class="muted clim-form-intro" set:html={nb(c.form.intro)} />
+        </div>
+        <div class="contact contact-page clim-form" data-reveal>
+          <form class="cform" action="/" method="POST" id="contact-form" name="contact" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="contact" />
+            <input type="hidden" name="lang" value={lang} />
+            <input type="hidden" name="marque" value="SB Design" />
+            <input type="hidden" name="source_lead" value="Page climatisation" />
+            <input type="hidden" name="pipeline" value="SB Design" />
+            <input type="hidden" name="firstname" value="" />
+            <input type="hidden" name="statut_propriete" value="" />
+            <input type="hidden" name="budget_travaux" value="" />
+            <input type="hidden" name="echeance" value="" />
+            <p hidden aria-hidden="true"><label>{c.form.honeypot} : <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+            <TrackingFields />
+            <div class="cbloc">
+              <div class="field-duo">
+                <div class="field"><label for="lastname">{c.form.nom}</label><input type="text" id="lastname" name="lastname" required autocomplete="name" /></div>
+                <div class="field"><label for="phone">{c.form.telephone}</label><input type="tel" id="phone" name="phone" required autocomplete="tel" /></div>
+              </div>
+              <div class="field"><label for="email">{c.form.email} <span class="facultatif">({c.form.optional})</span></label><input type="email" id="email" name="email" autocomplete="email" /></div>
+              <div class="field-duo">
+                <div class="field"><label for="nature_travaux">{c.form.formule}</label>
+                  <select id="nature_travaux" name="nature_travaux" required><option value="">{c.form.selectDefault}</option>{c.form.formules.map((v, i) => <option value={climFormuleValues[i]}>{v}</option>)}</select></div>
+                <div class="field"><label for="code_postal">{c.form.ville}</label><input type="text" id="code_postal" name="code_postal" autocomplete="address-level2" placeholder={c.form.villePlaceholder} /></div>
+              </div>
+              <div class="field"><label for="message">{c.form.message} <span class="facultatif">({c.form.optional})</span></label><textarea id="message" name="message" rows="4" placeholder={c.form.messagePlaceholder}></textarea></div>
+            </div>
+            <button class="btn btn-wide" type="submit">{c.form.submit} <span class="arr" aria-hidden="true">→</span></button>
+          </form>
+          <div id="form-success" class="hidden clim-msg" role="status"><p set:html={nb(c.form.success)} /></div>
+          <div id="form-error" class="hidden clim-msg" role="alert"><p>{c.form.error} <a href="mailto:info@sbdesign.fr">info@sbdesign.fr</a>.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</V32>

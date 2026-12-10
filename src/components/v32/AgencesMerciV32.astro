@@ -1,0 +1,36 @@
+---
+/** Remerciement du formulaire agences V3.2 SB (noindex, hors sitemap) : mêmes textes et même suivi `agence_lead` que sections/AgencesMerci.astro. */
+import V32 from '@layouts/V32.astro';
+import PageTete from './PageTete.astro';
+import { agencesContent, agencesEmail, agencesPaths, agencesMerciPaths, type AgencesLang } from '@/data/partenaires-agences';
+import type { Locale } from '@i18n/languages';
+interface Props { lang: AgencesLang }
+const { lang } = Astro.props;
+const m = agencesContent[lang].merci;
+/* 04/12 (vérif Fable) : même tête que toutes les pages (fil d'Ariane 17 px, titre), comme le merci d'Agencements */
+const ACC = { fr: 'Accueil', en: 'Home', it: 'Home' }[lang];
+const AG = { fr: 'Partenaires agences', en: 'Estate agent partners', it: 'Partner agenzie immobiliari' }[lang];
+const fil = [{ nom: ACC, href: lang === 'fr' ? '/' : `/${lang}/` }, { nom: AG, href: agencesPaths[lang] }, { nom: m.title }];
+---
+<V32 lang={lang as Locale} title={m.metaTitle} description={m.metaDescription} alternates={agencesMerciPaths} noindex bodyClass="page-merci">
+  <PageTete lang={lang as Locale} fil={fil} h1={m.title} />
+  <section class="section pt-0" aria-label={m.label}>
+    <div class="wrap">
+      <div class="grid intro-projet">
+        <p class="lead lead-seul">{m.text}</p>
+        <div class="prose prose-encre lead-prose"><p>{m.more} <a href={`mailto:${agencesEmail}`}>{agencesEmail}</a>.</p></div>
+        <div class="lead-prose hero-actions"><a class="btn" href={agencesPaths[lang]}>{m.back} <span class="arr" aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </section>
+</V32>
+<script is:inline>
+  (function () {
+    try {
+      if (sessionStorage.getItem('rsd_agence_envoi') !== '1') return;
+      sessionStorage.removeItem('rsd_agence_envoi');
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'agence_lead', form_id: 'agence-var' });
+    } catch (e) {}
+  })();
+</script>

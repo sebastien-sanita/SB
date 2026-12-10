@@ -1,0 +1,21 @@
+---
+/** Visionneuse plein écran (commun.js) : la photo tient dans l'écran, un clic zoome, Échap ferme. FR/EN/IT selon l'adresse. */
+const l = Astro.url.pathname.startsWith('/en/') ? 'en' : Astro.url.pathname.startsWith('/it/') ? 'it' : 'fr';
+const T = {
+  fr: ['Visionneuse', 'Zoomer', 'Photo précédente', 'Photo suivante', 'Fermer la visionneuse'],
+  en: ['Photo viewer', 'Zoom', 'Previous photo', 'Next photo', 'Close the viewer'],
+  it: ['Visualizzatore di foto', 'Ingrandisci', 'Foto precedente', 'Foto successiva', 'Chiudi il visualizzatore'],
+}[l];
+---
+<dialog class="lb" id="lb" aria-label={T[0]}>
+    <div class="lb-stage"><img class="lb-img" alt=""></div>
+    <div class="lb-ui">
+      <p class="lb-count t-num" aria-live="polite"></p>
+      <div class="lb-btns">
+        <button type="button" class="icon-btn" data-lb-zoom aria-label={T[1]}>+</button>
+        <button type="button" class="icon-btn" data-lb-prev aria-label={T[2]}>←</button>
+        <button type="button" class="icon-btn" data-lb-next aria-label={T[3]}>→</button>
+        <button type="button" class="icon-btn" data-lb-close aria-label={T[4]}>×</button>
+      </div>
+    </div>
+  </dialog>

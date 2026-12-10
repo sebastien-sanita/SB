@@ -17,6 +17,10 @@ export interface Project {
   materials: string[];
   highlights: string[];
   coverImage: string;
+  /** Photo des cartes projets (listes, « Autres réalisations ») si différente de la photo d'ouverture — 04/12 (Dino) */
+  carteImage?: string;
+  /** 07/12 (Dino) : photo d'ouverture sur téléphone (< 768 px), cadrée pour l'écran vertical */
+  mobileImage?: string;
   images: string[];
   featured: boolean;
 }
@@ -50,7 +54,7 @@ export const projects: Project[] = [
       'Pierre naturelle',
       'Marbre veiné',
       'Noyer massif',
-      'Verre securit extra-clair',
+      'Verre trempé extra-clair',
       'Laiton brossé',
       'Béton ciré minéral',
     ],
@@ -61,7 +65,8 @@ export const projects: Project[] = [
       'Escalier en pierre naturelle rétroéclairé',
       'Terrasse panoramique avec cuisine extérieure',
     ],
-    coverImage: '/images/projets/villa-azur-11.jpeg',
+    coverImage: '/images/projets/villa-azur-shooting/villa-azur-shooting-36.jpg',  // 07/12 (Dino) : la photo de l'accueil partout (cartes + ouverture de la fiche) ; avant : 57
+    mobileImage: '/images/projets/villa-azur-shooting/villa-azur-shooting-47.jpg',  // 07/12 (Dino) : ouverture sur téléphone
     images: [
       // Ordre original 1-52 (équipe) + nouvelles photos LE RAYOL (53-68) regroupées par catégorie
       '/images/projets/villa-azur-1.jpeg',
@@ -73,72 +78,28 @@ export const projects: Project[] = [
       '/images/projets/villa-azur-7.jpeg',
       '/images/projets/villa-azur-8.jpeg',
       '/images/projets/villa-azur-9.jpeg',
-      '/images/projets/villa-azur-10.jpeg',
       '/images/projets/villa-azur-11.jpeg',
-      '/images/projets/villa-azur-12.jpeg',
       '/images/projets/villa-azur-13.jpeg',
       '/images/projets/villa-azur-14.jpeg',
-      '/images/projets/villa-azur-15.jpeg',
       '/images/projets/villa-azur-16.jpeg',
-      '/images/projets/villa-azur-17.jpeg',
-      '/images/projets/villa-azur-18.jpeg',
-      '/images/projets/villa-azur-19.jpeg',
       '/images/projets/villa-azur-20.jpeg',
-      '/images/projets/villa-azur-21.jpeg',
       '/images/projets/villa-azur-22.jpeg',
-      '/images/projets/villa-azur-23.jpeg',
-      '/images/projets/villa-azur-25.jpeg',
-      '/images/projets/villa-azur-26.jpeg',
-      '/images/projets/villa-azur-27.jpeg',
-      '/images/projets/villa-azur-28.jpeg',
-      '/images/projets/villa-azur-29.jpeg',
-      '/images/projets/villa-azur-30.jpeg',
-      '/images/projets/villa-azur-31.jpeg',
       '/images/projets/villa-azur-32.jpeg',
-      '/images/projets/villa-azur-33.jpeg',
-      '/images/projets/villa-azur-34.jpeg',
       '/images/projets/villa-azur-35.jpeg',
-      '/images/projets/villa-azur-36.jpeg',
       '/images/projets/villa-azur-37.jpeg',
       '/images/projets/villa-azur-39.jpeg',
       '/images/projets/villa-azur-40.jpeg',
-      '/images/projets/villa-azur-41.jpeg',
-      '/images/projets/villa-azur-42.jpeg',
-      '/images/projets/villa-azur-43.jpeg',
-      '/images/projets/villa-azur-44.jpeg',
-      '/images/projets/villa-azur-45.jpeg',
-      '/images/projets/villa-azur-46.jpeg',
-      '/images/projets/villa-azur-47.jpeg',
-      '/images/projets/villa-azur-48.jpeg',
       '/images/projets/villa-azur-49.jpeg',
-      '/images/projets/villa-azur-50.jpeg',
-      '/images/projets/villa-azur-51.jpeg',
-      '/images/projets/villa-azur-52.jpeg',
       // Extérieurs LE RAYOL
-      '/images/projets/villa-azur-53.jpeg',
-      '/images/projets/villa-azur-54.jpeg',
-      '/images/projets/villa-azur-55.jpeg',
-      '/images/projets/villa-azur-56.jpeg',
-      '/images/projets/villa-azur-57.jpeg',
-      '/images/projets/villa-azur-58.jpeg',
-      '/images/projets/villa-azur-59.jpeg',
-      '/images/projets/villa-azur-61.jpeg',
-      '/images/projets/villa-azur-64.jpeg',
       // Salons LE RAYOL
       '/images/projets/villa-azur-62.jpeg',
-      '/images/projets/villa-azur-63.jpeg',
       // Cuisine LE RAYOL
-      '/images/projets/villa-azur-66.jpeg',
       // SDB LE RAYOL
-      '/images/projets/villa-azur-65.jpeg',
       // Détails LE RAYOL
-      '/images/projets/villa-azur-60.jpeg',
       // Chantier (dernière position : villa-azur-24 et 38 identifiés comme photos rénovation/construction)
       '/images/projets/villa-azur-24.jpeg',
       '/images/projets/villa-azur-38.jpeg',
       // Rendus 3D LE RAYOL
-      '/images/projets/villa-azur-67.jpeg',
-      '/images/projets/villa-azur-68.jpeg',
     ],
     featured: true,
   },
@@ -171,7 +132,7 @@ export const projects: Project[] = [
       'Métal laqué noir',
       'Terrasse bois composite',
       'Béton apparent',
-      'Verre securit',
+      'Verre trempé',
     ],
     highlights: [
       'Construction neuve de deux villas jumelles',
@@ -180,7 +141,7 @@ export const projects: Project[] = [
       'Terrasses panoramiques en bois',
       'Larges baies vitrées ouvrant sur la végétation',
     ],
-    coverImage: '/images/projets/bormes-les-mimosas-1.jpg',
+    coverImage: '/images/projets/bormes-les-mimosas-7.jpg',  // 04/12 (Dino) : photo 6/19 de l'ancienne galerie, carte et ouverture de la fiche
     images: [
       // Extérieur (vue drone cover en 1er)
       '/images/projets/bormes-les-mimosas-1.jpg',
@@ -242,7 +203,7 @@ export const projects: Project[] = [
       'Enduit minéral teinté',
       'Métal laqué noir',
       'Carrelage grand format',
-      'Verre securit',
+      'Verre trempé',
       'Bois composite',
     ],
     highlights: [
@@ -252,14 +213,14 @@ export const projects: Project[] = [
       'Éclairage scénographique nocturne',
       'Terrasses en cascade sur plusieurs niveaux',
     ],
-    coverImage: '/images/projets/aiguebelle-6.jpeg',
+    coverImage: '/images/projets/aiguebelle-10.jpeg',  // 08/12 (Dino) : façade retouchée
+    mobileImage: '/images/projets/aiguebelle-6.jpeg',  // ouverture sur téléphone : la verticale d'avant
     images: [
       // Extérieur (vue maison cover en 1er, puis panoramas/nuit/piscine)
       '/images/projets/aiguebelle-1.jpeg',
       '/images/projets/aiguebelle-10.jpeg',
       '/images/projets/aiguebelle-5.jpeg',
       '/images/projets/aiguebelle-2.jpeg',
-      '/images/projets/aiguebelle-3.jpeg',
       '/images/projets/aiguebelle-6.jpeg',
       '/images/projets/aiguebelle-8.jpeg',
       '/images/projets/aiguebelle-9.jpeg',
@@ -276,11 +237,8 @@ export const projects: Project[] = [
       // Détails (escaliers)
       '/images/projets/aiguebelle-13.jpeg',
       '/images/projets/aiguebelle-14.jpeg',
-      // 3D
-      '/images/projets/aiguebelle-18.jpeg',
       // Chantier
       '/images/projets/aiguebelle-19.jpeg',
-      '/images/projets/aiguebelle-20.jpeg',
       '/images/projets/aiguebelle-21.jpeg',
       '/images/projets/aiguebelle-22.jpeg',
       '/images/projets/aiguebelle-23.jpeg',
@@ -288,8 +246,10 @@ export const projects: Project[] = [
       // Avant rénovation
       '/images/projets/aiguebelle-25.jpeg',
       '/images/projets/aiguebelle-26.jpeg',
-      '/images/projets/aiguebelle-27.jpeg',
       '/images/projets/aiguebelle-28.jpeg',
+      // 08/12 : vues aériennes (ajoutées à la fin pour garder les numéros des textes alternatifs ; ordre affiché : ProjetFiche.astro › AIGUEBELLE)
+      '/images/projets/aiguebelle-29.jpeg',
+      '/images/projets/aiguebelle-30.jpeg',
     ],
     featured: true,
   },
@@ -334,6 +294,7 @@ export const projects: Project[] = [
       'Escalier à éclairage LED intégré',
     ],
     coverImage: '/images/projets/pramousquier-2.jpg',
+    mobileImage: '/images/projets/pramousquier-4.jpg',  // 07/12 (Dino) : ouverture sur téléphone
     images: [
       // Extérieur (piscine terrasse cover en 1er)
       '/images/projets/pramousquier-2.jpg',
@@ -480,7 +441,7 @@ export const projects: Project[] = [
     materials: [
       'Enduit minéral clair',
       'Métal laqué',
-      'Verre securit grand format',
+      'Verre trempé grand format',
       'Bois composite',
       'Béton apparent',
     ],
@@ -492,6 +453,7 @@ export const projects: Project[] = [
       'Terrasses en cascade et larges baies vitrées',
     ],
     coverImage: '/images/projets/la-croix-valmer-2.jpg',
+    mobileImage: '/images/projets/la-croix-valmer-9.jpg',  // 07/12 (Dino) : ouverture sur téléphone
     images: [
       // Extérieur 3D (vue neuve cover en 1er)
       '/images/projets/la-croix-valmer-2.jpg',

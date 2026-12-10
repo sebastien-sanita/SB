@@ -134,6 +134,47 @@ function pushDL(payload: Record<string, unknown>): void {
   window.dataLayer.push(payload);
 }
 
+/**
+ * Refonte V3.2 (04/12) : envoi du panneau Contact et du formulaire de la page Contact V3.2 — même circuit Netlify Forms
+ * → Pipedrive que l'ancien formulaire, mêmes champs cachés et mêmes événements (form_start, generate_lead avec lang).
+ * Appelé par le script commun (window.rsdEnvoi) après sa validation. En aperçu local (127.0.0.1 / localhost) : aucun envoi.
+ */
+export async function envoyerFormulaire(form: HTMLFormElement): Promise<boolean> {
+  try {
+    fillTrackingFields(form);
+    const piiHashes = await hashAndInjectPII(form);
+    if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+      console.info('[aperçu local] formulaire non envoyé', Object.fromEntries(new FormData(form)));
+      return true;
+    }
+    const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+    const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+    if (!res.ok) { console.error('Form submission failed', res.status, res.statusText); return false; }
+    pushDL({
+      event: 'generate_lead',
+      form_id: 'contact',
+      lang: (form.elements.namedItem('lang') as HTMLInputElement | null)?.value ?? '',
+      email_sha256: piiHashes.email_sha256,
+      phone_sha256: piiHashes.phone_sha256,
+    });
+    return true;
+  } catch (err) {
+    console.error('Form submission error', err);
+    return false;
+  }
+}
+
+export function initPanneau(form: HTMLFormElement): void {
+  fillTrackingFields(form);
+  let started = false;
+  form.addEventListener('focusin', () => {
+    if (started) return;
+    started = true;
+    pushDL({ event: 'form_start', form_id: 'contact' });
+  });
+  (window as any).rsdEnvoi = envoyerFormulaire;
+}
+
 function init(): void {
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   if (!form) return;

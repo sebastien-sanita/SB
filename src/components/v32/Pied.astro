@@ -1,0 +1,80 @@
+---
+/** Pied de page V3.2 SB (maquette c-mix) : mêmes liens que le pied actuel (maillage interne), langues en bas, + barre d'actions mobile. */
+import type { Locale } from '@i18n/languages';
+import { getLocalizedPath, t } from '@i18n/utils';
+import { tv } from '@i18n/v32';
+import { zoneGroups, hubZones, zonesTitle } from '@/data/zones-intervention';
+import publication from '@/data/publication.json';
+import { climPaths, type ClimLang } from '@/data/climatisation-villa';
+import { projects } from '@/data/projects';
+interface Props { lang: Locale; langues: { lang: Locale; href: string }[] }
+const { lang, langues } = Astro.props;
+const L = (p: string) => getLocalizedPath(p, lang);
+const LB: Record<Locale, { savoirFaire: string; tous: string; clim: string }> = {
+  fr: { savoirFaire: 'Savoir-faire', tous: 'Tous les projets', clim: 'Climatisation invisible' },
+  en: { savoirFaire: 'What we do', tous: 'All projects', clim: 'Invisible air conditioning' },
+  it: { savoirFaire: 'Servizi', tous: 'Tutti i progetti', clim: 'Climatizzazione invisibile' },
+};
+const agences: Partial<Record<Locale, { href: string; label: string }>> = {
+  fr: { href: '/partenaires-agences-var/', label: 'Partenaires agences' },
+  en: { href: '/en/real-estate-agents/', label: 'Estate agent partners' },
+  it: { href: '/it/partner-agenzie-immobiliari/', label: 'Agenzie partner' },
+};
+const zones = [...hubZones, ...zoneGroups.flatMap((g) => g.zones.filter((z) => !z.hub))];
+const B = LB[lang];
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/images/logo-sb-design.png" width="453" height="311" alt="SB Design Riviera" loading="lazy">
+        <p>{t('footer', 'desc', lang)}</p>
+        <address><a data-suivi="click_tel" href="tel:+33609459245" set:html="+33&nbsp;6&nbsp;09&nbsp;45&nbsp;92&nbsp;45" /><br><a data-suivi="click_email" href="mailto:info@sbdesign.fr">info@sbdesign.fr</a><br>{t('common', 'location', lang)}</address>
+      </div>
+      <div>
+        <h2>{t('footer', 'navTitle', lang)}</h2>
+        <ul>
+          <li><a href={L('/')}>{t('nav', 'accueil', lang)}</a></li>
+          <li><a href={L('/agence/')}>{t('nav', 'agence', lang)}</a></li>
+          <li><a href={L('/a-propos/')}>{t('nav', 'processus', lang)}</a></li>
+          <li><a href={L('/expertise/')}>{t('nav', 'studio', lang)}</a></li>
+          <li><a href={L('/contact/')} data-contact-open="devis" data-suivi="contact_devis">{t('nav', 'contact', lang)}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{B.savoirFaire}</h2>
+        <ul>
+          <li><a href={`${L('/projets/')}?type=renovation`}>{t('footer', 'renovation', lang)}</a></li>
+          <li><a href={`${L('/projets/')}?type=construction`}>{t('footer', 'construction', lang)}</a></li>
+          {climPaths[lang as ClimLang] && <li><a href={climPaths[lang as ClimLang]}>{B.clim}</a></li>}
+          {publication.agencesClimPubliees && agences[lang] && <li><a href={agences[lang]!.href}>{agences[lang]!.label}</a></li>}
+        </ul>
+      </div>
+      <div>
+        <h2>{t('footer', 'projetsTitle', lang)}</h2>
+        <ul>
+          {projects.map((p) => <li><a href={L(`/projets/${p.slug}/`)}>{p.title}</a></li>)}
+          <li><a href={L('/projets/')} set:html={`${B.tous}&nbsp;→`} /></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{zonesTitle[lang]}</h2>
+        <ul>{zones.map((z) => <li><a href={L(z.path + '/')}>{z.label[lang]}</a></li>)}</ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© {new Date().getFullYear()} SB Design Riviera. {t('footer', 'copyright', lang)}</p>
+      <nav class="footer-lang" aria-label={tv('fLang', lang)}>
+        {langues.map((a) => <a href={a.href} lang={a.lang} hreflang={a.lang} aria-current={a.lang === lang ? 'true' : undefined}>{a.lang.toUpperCase()}</a>)}
+      </nav>
+      <nav aria-label={tv('fLegal', lang)}><a href={L('/mentions-legales/')}>{t('footer', 'mentions', lang)}</a> <a href={L('/confidentialite/')}>{t('footer', 'confidentialite', lang)}</a></nav>
+    </div>
+  </div>
+</footer>
+
+<nav class="action-bar" aria-label={tv('actions', lang)}>
+  <a href={L('/projets/')}><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5"/><rect x="13.5" y="3" width="7.5" height="7.5"/><rect x="3" y="13.5" width="7.5" height="7.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5"/></svg>{t('nav', 'projets', lang)}</a>
+  <a href={L('/expertise/')}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-6h4v6"/></svg>{t('nav', 'studio', lang)}</a>
+  <a data-suivi="click_tel" href="tel:+33609459245"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>{tv('appeler', lang)}</a>
+  <button type="button" class="is-main" data-contact-open="devis" data-suivi="contact_devis">{tv('contact', lang)}</button>
+</nav>

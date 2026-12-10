@@ -563,4 +563,3 @@ const it: typeof fr = {
 export const climContentByLang: Record<ClimLang, typeof fr> = { fr, en, it };
 
 /** Compatibilité : contenu français. */
-export const climContent = fr;

@@ -1,0 +1,110 @@
+---
+/**
+ * Page locale V3.2 SB (communes, zones, refonte/CLAUDE.md §22) : tête de page (fil d'Ariane, H1, une ligne, grande photo),
+ * sections à fonds alternés, invitation finale. Tous les textes viennent des pages d'origine, mot pour mot et dans le même ordre
+ * (CommuneV32 pour src/data/communes, pages zones pour Nice, Antibes…). Numéros décoratifs « 01, 02 » retirés (§1).
+ */
+import type { Locale } from '@i18n/languages';
+import { getLocalizedPath } from '@i18n/utils';
+import { projects } from '@/data/projects';
+import PageTete from './PageTete.astro';
+import Invitation from './Invitation.astro';
+import CartesProjets from './CartesProjets.astro';
+
+import type { SecLocale } from './page-locale';
+export type { SecLocale };
+
+interface Props {
+  lang: Locale;
+  tete: { label?: string; h1: string; sous?: string; photo: string; alt: string };
+  sections: SecLocale[];
+  fin: { titre: string; texte?: string };
+}
+const { lang, tete, sections, fin } = Astro.props;
+const L = (p: string) => (p.startsWith('/') && !/^\/(en|it)\//.test(p) ? getLocalizedPath(p, lang) : p);  // chemin déjà localisé (climPaths, agencesPaths) : tel quel
+const NB = '\u00a0';
+const nb = (s: string) => s.replace(/ ([:;!?»])/g, lang === 'fr' ? `${NB}$1` : ' $1').replace(/« /g, `«${NB}`).replace(/(\d) (m²)/g, `$1${NB}$2`);
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+const FLECHE = '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M3.5 12h16.5M15.5 7.5 20 12l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
+const idDe = (i: number) => `t-s${i}`;
+---
+<PageTete lang={lang} label={tete.label} h1={nb(tete.h1)} sous={tete.sous && nb(tete.sous)} photo={tete.photo} alt={tete.alt} />
+
+{sections.map((s, i) => {
+  const fond = i % 2 === 0 ? 'section' : 'section bg-lin';
+  if (s.t === 'texte') return (
+    <section class={fond} aria-labelledby={idDe(i)}>
+      <div class="wrap">
+        <div class="grid intro-projet" data-reveal-group>
+          <h2 class="filet" id={idDe(i)} data-reveal set:html={nb(s.titre)} />
+          <div class="prose prose-encre lead-prose" data-reveal>
+            {s.paras.map((p) => <p set:html={nb(p)} />)}
+            {s.listes?.map((l) => <>{l.titre && <h3 class="label">{l.titre}</h3>}<ul class="pts">{l.items.map((x) => <li set:html={nb(x)} />)}</ul></>)}
+            {s.liens?.map((l) => <>{l.texte && <p set:html={nb(l.texte)} />}<p><a class="btn-link" href={L(l.href)}><span class="btn-txt">{l.label}</span> <span class="arr" aria-hidden="true">→</span></a></p></>)}
+          </div>
+        </div>
+        {s.sous && (
+          <div class="sous-blocs">
+            <h3 class="label" data-reveal>{s.sous.titre}</h3>
+            <ul class="grid blocs" data-reveal-group>{s.sous.blocs.map((b) => <li data-reveal>{b.titre && <h4>{b.titre}</h4>}<p set:html={nb(b.texte)} /></li>)}</ul>
+          </div>
+        )}
+        {s.note && <p class="muted note-sec" data-reveal set:html={nb(s.note)} />}
+      </div>
+    </section>
+  );
+  if (s.t === 'blocs') return (
+    <section class={fond} aria-labelledby={idDe(i)}>
+      <div class="wrap">
+        <div class="sec-tete" data-reveal-group>
+          <h2 class="filet" id={idDe(i)} data-reveal set:html={nb(s.titre)} />
+          {s.intro && <p class="sec-aside" data-reveal set:html={nb(s.intro)} />}
+        </div>
+        <ol class:list={['grid blocs', { etapes: s.num }]} data-reveal-group>
+          {s.items.map((b, j) => (
+            <li data-reveal>
+              {s.num && <span class="t-num">{pad(j)}</span>}
+              {b.label && <p class="label">{b.label}</p>}
+              {b.titre && <h3 set:html={nb(b.titre)} />}
+              <p set:html={nb(b.texte)} />
+            </li>
+          ))}
+        </ol>
+        {s.note && <p class="muted note-sec" data-reveal set:html={nb(s.note)} />}
+      </div>
+    </section>
+  );
+  if (s.t === 'projets') return (
+    <section class={fond} aria-labelledby={idDe(i)}>
+      <div class="wrap">
+        <div class="sec-tete" data-reveal-group>
+          <h2 class="filet" id={idDe(i)} data-reveal set:html={nb(s.titre)} />
+          {s.intro && <p class="sec-aside" data-reveal set:html={nb(s.intro)} />}
+        </div>
+        <CartesProjets lang={lang} cartes={s.cartes} />
+      </div>
+    </section>
+  );
+  if (s.t === 'faq') return (
+    <section class={fond} aria-labelledby={idDe(i)}>
+      <div class="wrap grid faq-grille">
+        <div class="faq-intro" data-reveal><h2 class="filet" id={idDe(i)} set:html={nb(s.titre)} /></div>
+        <div class="faq" data-reveal>
+          {s.items.map((f) => <details><summary><h3 set:html={nb(f.q)} /></summary><div class="faq-rep prose"><p set:html={nb(f.a)} /></div></details>)}
+        </div>
+      </div>
+    </section>
+  );
+  if (s.t === 'liens') return (
+    <section class={fond} aria-labelledby={idDe(i)}>
+      <div class="wrap grid expertises">
+        <div class="exp-intro" data-reveal><h2 class="filet" id={idDe(i)} set:html={nb(s.titre)} /></div>
+        <ol class="index" data-reveal>
+          {s.liens.map((l, j) => <li><a href={L(l.href)}><span class="t-num">{pad(j)}</span><span class="ix-t"><span class="trait" set:html={nb(l.label)} /></span><i aria-hidden="true" set:html={FLECHE} /></a></li>)}
+        </ol>
+      </div>
+    </section>
+  );
+})}
+
+<Invitation lang={lang} titre={nb(fin.titre)} texte={fin.texte && nb(fin.texte)} fond={sections.length % 2 === 1 ? 'pt-0' : ''} />

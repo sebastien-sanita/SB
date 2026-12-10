@@ -1,0 +1,26 @@
+---
+/** Bloc final V3.2 SB (« Votre projet » de l'accueil C · Mix) : photo, titre et phrase de la page, puis écrire / appeler / e-mail. */
+import type { Locale } from '@i18n/languages';
+interface Props { lang: Locale; titre: string; texte?: string; fond?: string; id?: string }
+const { lang, titre, texte, fond = '', id = 't-fin' } = Astro.props;
+const NB = '\u00a0';
+const T = {
+  fr: { projet: 'Votre projet', ecrire: 'Écrire', rdv: 'Prendre rendez-vous', rdvTxt: 'Une consultation personnalisée et sans engagement', decrire: 'Décrire mon projet', appeler: 'Appeler', heures: `Lundi – samedi${NB}: 10 h – 12 h / 14 h – 18 h 30`, mail: 'E-mail', mailTxt: 'Chaque projet commence par une conversation.', mailGo: 'Écrire un e-mail', alt: 'Chambre de la Villa Azur : lit en bois, coussins terre cuite et baie vitrée sur la mer' },
+  en: { projet: 'Your project', ecrire: 'Write', rdv: 'Book a consultation', rdvTxt: 'A personalised, no-obligation consultation', decrire: 'Describe my project', appeler: 'Call', heures: 'Monday – Saturday: 10am – 12pm / 2pm – 6:30pm', mail: 'Email', mailTxt: 'Every project begins with a conversation.', mailGo: 'Send an email', alt: 'Villa Azur bedroom: wooden bed, terracotta cushions and a picture window onto the sea' },
+  it: { projet: 'Il vostro progetto', ecrire: 'Scriveteci', rdv: 'Prenota un appuntamento', rdvTxt: 'Una consulenza personalizzata e senza impegno', decrire: 'Descrivere il mio progetto', appeler: 'Chiamateci', heures: 'Lunedì – sabato: 10–12 / 14–18:30', mail: 'E-mail', mailTxt: 'Ogni progetto inizia con una conversazione.', mailGo: 'Inviare un’e-mail', alt: 'Camera di Villa Azur: letto in legno, cuscini color terracotta e vetrata sul mare' },
+}[lang];
+const TEL = `+33${NB}6${NB}09${NB}45${NB}92${NB}45`;
+const ss = (ext: string) => [800, 1600].map((x) => `/images/v32/villa-azur-chambre-mer-${x}.${ext} ${x}w`).join(', ');
+const S = '(min-width: 900px) 56vw, 92vw';
+---
+<section class:list={['section', fond]} id="votre-projet" aria-labelledby={id}><div class="wrap">
+  <div class="grid invite" data-reveal-group>
+    <div class="inv-media media r-4-3" data-reveal><picture><source type="image/avif" srcset={ss('avif')} sizes={S}><source type="image/webp" srcset={ss('webp')} sizes={S}><img src="/images/v32/villa-azur-chambre-mer-800.webp" width="2303" height="1536" alt={T.alt} loading="lazy" decoding="async"></picture></div>
+    <div class="inv-txt" data-reveal><p class="label">{T.projet}</p><h2 id={id} set:html={titre} />{texte && <p class="muted" set:html={texte} />}</div>
+  </div>
+  <ul class="grid trio" data-reveal-group>
+    <li data-reveal><button type="button" data-contact-open="devis" data-suivi="contact_devis"><span class="label">{T.ecrire}</span><b>{T.rdv}</b><small>{T.rdvTxt}</small><span class="trio-go">{T.decrire} <span class="arr" aria-hidden="true">→</span></span></button></li>
+    <li data-reveal><a data-suivi="click_tel" href="tel:+33609459245"><span class="label">{T.appeler}</span><b>{TEL}</b><small>{T.heures}</small><span class="trio-go">{T.appeler} <span class="arr" aria-hidden="true">→</span></span></a></li>
+    <li data-reveal><a data-suivi="click_email" href="mailto:info@sbdesign.fr"><span class="label">{T.mail}</span><b>info@sbdesign.fr</b><small>{T.mailTxt}</small><span class="trio-go">{T.mailGo} <span class="arr" aria-hidden="true">→</span></span></a></li>
+  </ul>
+</div></section>
