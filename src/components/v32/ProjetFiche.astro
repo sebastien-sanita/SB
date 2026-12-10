@@ -74,6 +74,12 @@ const H2 = { about: h2('aboutTitle1', 'aboutTitle2'), philo: h2('philosophyTitle
 const sommaire = [['projet', H2.about], ...(galerie.length ? [['galerie', H2.galerie]] : []), ['materiaux', H2.mat]];
 const preSrc = info(project.coverImage);
 const preload = preSrc ? { srcset: preSrc.l.map((l) => `${encodeURI(preSrc.b)}-${l}.avif ${l}w`).join(', '), sizes: '100vw', media: project.mobileImage ? '(min-width: 768px)' : undefined } : undefined;
+// 10/12 (Dino, mots-clés) : le lieu du projet mène à la page de sa commune (La Croix-Valmer = golfe de Saint-Tropez)
+const PAGE_LIEU: Record<string, string> = {
+  'Rayol-Canadel-sur-Mer': '/architecte-interieur-rayol-canadel/', 'Bormes-les-Mimosas': '/architecte-interieur-bormes-les-mimosas/',
+  'Aiguebelle, Lavandou': '/architecte-interieur-le-lavandou/', 'Pramousquier, Lavandou': '/architecte-interieur-le-lavandou/',
+  'Villefranche-sur-Mer': '/architecte-interieur-cap-ferrat/', 'La Croix-Valmer': '/architecte-interieur-saint-tropez/',
+};
 ---
 <V32 lang={lang} title={`${project.seoTitle[lang]} | SB Design Riviera`} description={project.seoDescription[lang]} ogImage={project.coverImage} schema={projectSchema} bodyClass="has-hero page-chantier" rubrique="projets" preload={preload}>
   <section class="hero hero-chantier">
@@ -88,7 +94,7 @@ const preload = preSrc ? { srcset: preSrc.l.map((l) => `${encodeURI(preSrc.b)}-$
   <div class="wrap ch-intro">
     <Ariane lang={lang} />
     <dl class="grid fiche">
-      <div><dt class="label">{t(d, 'labelLieu', lang)}</dt><dd>{project.location}</dd></div>
+      <div><dt class="label">{t(d, 'labelLieu', lang)}</dt><dd>{PAGE_LIEU[project.location] ? <a href={getLocalizedPath(PAGE_LIEU[project.location], lang)}>{project.location}</a> : project.location}</dd></div>
       <div><dt class="label">{t(d, 'labelSurface', lang)}</dt><dd set:html={`${project.surface}${NB}m²`} /></div>
       <div><dt class="label">{t(d, 'labelAnnee', lang)}</dt><dd>{project.year}</dd></div>
       <div><dt class="label">{t(d, 'labelStyle', lang)}</dt><dd>{styleLabels[project.style]}</dd></div>
