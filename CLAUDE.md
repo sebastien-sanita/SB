@@ -1,54 +1,77 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Ce fichier guide Claude Code (claude.ai/code) dans ce dépôt : la partie technique d'abord, la partie métier ensuite.
 
-## Project Overview
+## Vue d'ensemble
 
-Astro 5 static site with React integration, Tailwind CSS v3, and TypeScript strict mode. Deployment target: Netlify (`netlify.toml`).
+Site vitrine statique de SB Design Riviera (www.sbdesign.fr), en Astro 7 et TypeScript strict, en trois langues (FR, EN, IT), publié sur Netlify. C'est la refonte « V3.2 » de Dino Bisciglia, en ligne depuis le 10/12/2026.
 
-## Commands
+L'ancien site (Astro 5, Tailwind, React, framer-motion) a été entièrement remplacé : il n'y a plus ni Tailwind, ni React, ni bibliothèque d'animation. Dépendances : `astro`, `@astrojs/sitemap`, `sharp`. L'ancien site reste consultable au tag git `avant-refonte-2026-12-10`.
 
-- `npm run dev` — Start dev server on localhost:4321
-- `npm run build` — Production build to `./dist/`
-- `npm run preview` — Preview production build locally
-- `npm run astro check` — Run TypeScript and Astro diagnostics
+## Commandes
+
+Il faut Node 22.23.4 au minimum (exigence d'Astro 7). Netlify compile avec Node 22 (`netlify.toml`).
+
+- `npm ci` : installer les dépendances
+- `npm run dev` : serveur local sur localhost:4321
+- `npm run build` : compilation dans `./dist/`
+- `npm run preview` : aperçu de la compilation
+
+Il n'y a ni tests ni `astro check` : le contrôle, c'est une compilation sans erreur (88 pages au 15/12/2026).
+
+La variable d'environnement `SB_LOCAL=1` coupe Google Tag Manager, pour un aperçu local qui n'envoie rien aux statistiques (PowerShell : `$env:SB_LOCAL='1'; npm run dev`).
 
 ## Architecture
 
-- **`src/pages/`** — File-based routing. Each `.astro` file becomes a route.
-- **`src/layouts/`** — Reusable page layouts wrapping page content via `<slot />`.
-- **`src/components/ui/`** — Base reusable components (buttons, cards, etc.).
-- **`src/components/sections/`** — Page section components (hero, footer, etc.).
-- **`src/components/react/`** — Interactive React components (use `client:*` directives).
-- **`src/styles/`** — Global CSS and Tailwind directives.
-- **`src/utils/`** — Helpers and custom hooks.
-- **`src/content/`** — Data files (projects, etc.).
-- **`public/images/`** — Static images. **`public/fonts/`** — Custom font files.
+**Pages et gabarit**
+- `src/pages/` : une route par fichier. FR à la racine, EN dans `en/`, IT dans `it/`. Chaque page est courte : un titre, une description et un composant de `src/components/v32/`. Les fiches projets sont générées par `projets/[slug].astro` à partir de `src/data/projects.ts`.
+- `src/layouts/V32.astro` : le seul gabarit. Il pose l'en-tête, le pied de page et le panneau de contact, et confie tout le `<head>` à `src/components/SeoHead.astro` (title, canonical, hreflang, données structurées, Open Graph, GTM).
+- `src/components/v32/` : composants de page (`Accueil`, `Expertise`, `ProjetFiche`, `PageLocale` pour les pages de commune et de zone…) et de structure (`Entete`, `Pied`, `Photo`, `Visionneuse`, formulaires).
 
-## Path Aliases
+**Contenus**
+- `src/data/` : projets (`projects.ts`, traductions dans `projects-i18n.ts`), communes, zones, textes légaux, pages agences et climatisation.
+- `src/data/publication.json` : interrupteur des pages agences et climatisation. Elles sont publiées ; `agencesClimPubliees: false` les repasse hors index, hors sitemap et hors liens.
+- `src/i18n/` : `strings.ts` (textes FR/EN/IT), `v32.ts` (libellés de l'en-tête, du menu et du pied), `utils.ts` (langue courante, chemins traduits, hreflang).
 
-Configured in `tsconfig.json`:
-- `@/*` → `src/*`
-- `@components/*` → `src/components/*`
-- `@layouts/*` → `src/layouts/*`
-- `@utils/*` → `src/utils/*`
-- `@styles/*` → `src/styles/*`
+**Habillage : feuille de style, script, police**
+- `public/refonte/commun/` : `site.min.css`, `js/site.min.js` et la police Hanken Grotesk. Ces fichiers sont produits hors de ce dépôt, dans le système de design que Dino partage avec RS.D Agencements. **Ne pas les modifier ici** : son prochain envoi écraserait la modification.
+- `src/v32-version.txt` : numéro ajouté aux adresses du CSS et du script (`?v=…`) pour que les navigateurs rechargent ces fichiers. Il change avec chaque nouvelle feuille de style.
 
-## Key Conventions
+**Photos**
+- `public/images/` : photos d'origine. `public/photos/` : leurs variantes AVIF et WebP en plusieurs largeurs, répertoriées dans `src/data/photos.json`.
+- `src/components/v32/Photo.astro` sert la bonne variante à partir de l'adresse d'origine (`/images/…`) : passer par lui pour toute photo. Les variantes sont produites par un outil de Dino, hors dépôt. Une photo sans variantes s'affiche quand même, dans son fichier d'origine.
 
-- `.astro` files use a frontmatter script block (between `---` fences) for server-side logic, followed by an HTML-like template.
-- Astro components render to static HTML by default (zero JS shipped). Use `client:*` directives to hydrate React components.
-- Tailwind: use `font-display` for Playfair Display, `font-body` for Inter.
-- Image optimization: use the built-in `<Image />` component from `astro:assets`.
-- Animations: use `framer-motion` in React components.
-- Validation: use `zod` schemas.
-- Conditional classes: use `clsx()`.
+**Traitements après compilation** (`integrations/`, branchés dans `astro.config.mjs`)
+- `typo-fr.mjs` : ponctuation française (espaces insécables), apostrophes typographiques, suppression des tirets cadratins du texte visible.
+- `css-utile.mjs` : retire de la feuille de style publiée les règles qu'aucune page n'utilise.
+
+**Le reste**
+- `public/_redirects`, `public/robots.txt`, `netlify.toml` (cache, en-têtes de sécurité).
+- `functions/_middleware.js` : ne concerne que la copie Cloudflare Pages du dépôt (renvoi des adresses `*.pages.dev` vers le vrai domaine). Sans effet sur Netlify.
+- `outils/pdf-agences/` : source du PDF « dossier de soumission agences » servi depuis `public/docs/`.
+- `docs/formulaire-pipedrive.md` : le formulaire de contact et son envoi vers Pipedrive.
+
+## Alias de chemins
+
+Dans `tsconfig.json` : `@/*` → `src/*`, `@components/*`, `@layouts/*`, `@utils/*`, `@i18n/*`, et `@i18n` → `src/i18n/index.ts`.
+
+## Conventions
+
+- **Trois langues** : toute page et tout texte ajoutés existent en FR, EN et IT. Les adresses sont les mêmes dans les trois langues, sauf pour les pages agences et climatisation (`/en/real-estate-agents/`, `/it/partner-agenzie-immobiliari/`, `/en/air-conditioning-villa-var/`, `/it/climatizzazione-villa-var/`). Dans ce cas, passer les trois adresses au gabarit par la propriété `alternates`.
+- **Styles** : les classes viennent de `site.min.css`. Il n'y a pas de classes utilitaires Tailwind.
+- **Textes** : écrire avec une ponctuation simple, `typo-fr` pose les espaces insécables à la compilation. Pas de tiret cadratin.
+- **Formulaires** : Netlify Forms, deux formulaires (`contact` et `agence-var`). Les champs de suivi viennent de `src/components/TrackingFields.astro` et sont remplis par `src/scripts/contact-form.ts`.
+
+## Publication
+
+- Netlify (projet `sb-design-riviera`) publie la branche **`master`** à chaque push : pousser `master`, c'est mettre en ligne.
+- `refonte-dino-2026-12-10` est la branche sur laquelle Dino prépare ses envois. La pousser seule ne publie rien : ses commits doivent aussi être reportés sur `master`.
 
 ---
 
 # Le projet SB Design Riviera (partie métier)
 
-> Ajouté le 28/10/2026. La partie technique ci-dessus (rédigée par Sébastien) reste valable.
+> Ajouté le 28/10/2026 par Dino. La partie technique ci-dessus a été réécrite le 15/12/2026, après la refonte.
 > Les règles de travail propres à Dino sont dans `CLAUDE.local.md` (non partagé).
 
 ## La marque
