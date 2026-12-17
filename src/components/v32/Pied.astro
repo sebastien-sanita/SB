@@ -80,10 +80,10 @@ const B = LB[lang];
 .footer-social a { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; color: inherit; opacity: .85; text-decoration: none; transition: opacity .2s; }
 .footer-social a:hover, .footer-social a:focus-visible { opacity: 1; }
 .footer-social a:hover span { text-decoration: underline; text-underline-offset: 3px; }
-/* 17/12 (Dino) : survol du pied SB. Le doré clair commun (--c-or #E8D6B6) disparaissait sur le sable : on prend le survol du menu SB (--c-accent #776143)
+/* 17/12 (Dino) : survol du pied SB. Le doré clair commun (--c-or #E8D6B6) disparaissait sur le sable : terre cuite #8E3B22, choisie par Dino (le brun #776143 était trop léger)
    (le thème SB force la couleur de tout le pied avec !important : il faut une règle plus précise, icône et nom compris) */
 html[data-sb] body .site-footer :is(.footer-grid, .footer-bottom) a:is(:hover, :focus-visible),
-html[data-sb] body .site-footer :is(.footer-grid, .footer-bottom) a:is(:hover, :focus-visible) * { color: var(--c-accent) !important; }
+html[data-sb] body .site-footer :is(.footer-grid, .footer-bottom) a:is(:hover, :focus-visible) * { color: #8E3B22 !important; }
 .footer-social svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 </style>
 
