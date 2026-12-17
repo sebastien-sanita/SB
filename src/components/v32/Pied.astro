@@ -31,7 +31,7 @@ const B = LB[lang];
         <p>{t('footer', 'desc', lang)}</p>
         <address><a data-suivi="click_tel" href="tel:+33609459245" set:html="+33&nbsp;6&nbsp;09&nbsp;45&nbsp;92&nbsp;45" /><br><a data-suivi="click_email" href="mailto:info@sbdesign.fr">info@sbdesign.fr</a><br>{t('common', 'location', lang)}</address>
         <p class="footer-social">
-          <a href="https://www.instagram.com/sbdesignriviera/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.instagram.com/sbdesignriviera/" target="_blank" rel="noopener noreferrer" aria-label="@sbdesignriviera sur Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>@sbdesignriviera</span></a>
         </p>
       </div>
       <div>
@@ -75,10 +75,11 @@ const B = LB[lang];
   </div>
 </footer>
 <style is:global>
-/* 17/12 (Dino) : icône Instagram @sbdesignriviera en bas à gauche du pied, comme sur RS.D Agencements et RS.D Bath */
-.footer-social { display: flex; gap: 6px; margin-top: var(--sp-4); margin-left: -9px; }
-.footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; color: inherit; opacity: .85; transition: opacity .2s; }
+/* 17/12 (Dino) : icône Instagram @sbdesignriviera en bas à gauche du pied (17/12 : nom du compte à côté de l’icône), comme sur RS.D Agencements et RS.D Bath */
+.footer-social { display: flex; flex-direction: column; align-items: flex-start; gap: 0; margin-top: var(--sp-4); }
+.footer-social a { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; color: inherit; opacity: .85; text-decoration: none; transition: opacity .2s; }
 .footer-social a:hover, .footer-social a:focus-visible { opacity: 1; }
+.footer-social a:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .footer-social svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 </style>
 
