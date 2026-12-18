@@ -63,8 +63,8 @@ const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const breadcrumbItems = filAriane(Astro.url.pathname, currentLang).map((e) => ({ name: e.nom, url: `${siteBase}${e.chemin}` }));
 const gtm = process.env.SB_LOCAL !== '1';
 ---
-    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/images/SB-icone-32x32.png" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" type="image/png" sizes="96x96" href="/images/SB-icone-96x96.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/images/SB-icone-192x192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/images/SB-icone-180x180.png" />
