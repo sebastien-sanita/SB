@@ -164,8 +164,40 @@ export async function envoyerFormulaire(form: HTMLFormElement): Promise<boolean>
   }
 }
 
+/**
+ * form_view : envoyé une seule fois par page, quand le formulaire devient visible (ouverture du panneau
+ * ou défilement de la page Contact). Sur téléphone, le formulaire dépasse l'écran : il compte aussi
+ * comme vu s'il occupe un quart de la hauteur visible, ou dès qu'on entre dans un champ.
+ */
+function suivreVue(form: HTMLFormElement): void {
+  let envoye = false;
+  const envoyer = () => {
+    if (envoye) return;
+    envoye = true;
+    pushDL({ event: 'form_view', form_id: 'contact' });
+  };
+  // Déclaré avant l'écoute de form_start : form_view part toujours en premier.
+  form.addEventListener('focusin', envoyer, { once: true });
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(
+    (entries) => {
+      const vu = entries.some(
+        (e) =>
+          e.isIntersecting &&
+          (e.intersectionRatio >= 0.5 || e.intersectionRect.height >= window.innerHeight * 0.25),
+      );
+      if (!vu) return;
+      io.disconnect();
+      envoyer();
+    },
+    { threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5] },
+  );
+  io.observe(form);
+}
+
 export function initPanneau(form: HTMLFormElement): void {
   fillTrackingFields(form);
+  suivreVue(form);
   let started = false;
   form.addEventListener('focusin', () => {
     if (started) return;
